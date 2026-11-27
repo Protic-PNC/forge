@@ -1,6 +1,9 @@
 # PANDUAN WAWANCARA LENGKAP: TAHAP 1 HINGGA 4
 **Direktori Rujukan On-Demand untuk `/forge-constitution`**
 
+> ⚖️ **HUKUM GLOBAL TAHAP 1–4 (ANTI-ANCHORING BIAS — WAJIB DI SEMUA FASE):**
+> Pada **SETIAP fase** (1.1 Celah Bisnis, 1.2 Aktor, 1.3 Stack, 2.1 Katalog, 2.2 UX, 2.4 `OQ`/`PRD`, 3.1–3.3 Hukum Eksekusi, maupun 4.1 MCP), seluruh judul/header/bullet opsi **WAJIB 100% NETRAL**. **DILARANG KERAS** menempelkan `⭐`, `(⭐ Saran Mentor)`, `(Rekomendasi)`, `(Disarankan)`, `(Recommended)`, atau `(Pilihan Terbaik)` di judul opsi. Deklarasikan saran mentor **HANYA di dek paling bawah** setelah seluruh opsi selesai dipaparkan.
+
 ---
 
 ## 🏛️ TAHAP 1: EKSTRAKSI DNA PROYEK (Pemahaman Bisnis & Teknologi)
@@ -148,22 +151,22 @@ Saat melangkah ke Tahap 4, AI **WAJIB** membuka dengan orientasi 4 dimensi:
   AI **WAJIB** menganalisis informasi bisnis dan tech stack yang sudah didapatkan di Tahap 1-3, lalu menyajikan **Katalog Panca Indera** berupa tabel semua MCP yang RELEVAN dengan proyek ini. Untuk setiap MCP:
   1. Jelaskan fungsinya dalam 1 kalimat.
   2. Berikan 1 skenario konkret masalah yang diselesaikan oleh MCP tersebut dalam konteks proyek developer.
-  3. Tandai dengan ⭐ **[DIREKOMENDASIKAN]** jika MCP tersebut krusial untuk pipeline `/edeate` → `/audit`.
+  3. Kelompokkan kolom Peran Pipeline secara netral (`Inti Pipeline` vs `Opsional`) — **DILARANG** memasang bintang `⭐` atau badge rekomendasi di dalam baris tabel; letakkan saran paket MCP yang direkomendasikan di **dek bawah** setelah tabel selesai dipaparkan.
   
   **Contoh Format Tabel (AI harus menyesuaikan isi berdasarkan DNA proyek):**
   ```markdown
-  | MCP / Tool | Fungsi | Skenario Nyata di Proyek Anda | Status |
+  | MCP / Tool | Fungsi | Skenario Nyata di Proyek Anda | Peran Pipeline |
   | :--- | :--- | :--- | :--- |
-  | **Agent-LSP** | Navigasi kode: lompat ke definisi, cari referensi, diagnostik | Saat `/audit`, saya bisa memverifikasi apakah method Service benar-benar dipanggil oleh Controller tanpa menebak | ⭐ DIREKOMENDASIKAN |
-  | **Playwright MCP** | Uji interaksi UI, deteksi backdrop intercept, crop snapshot (Light/Dark) | Saat `/audit`, menguji interaktivitas nyata di browser, memastikan tombol tidak tertutup backdrop, dan verifikasi rasio kontainer | ⭐ DIREKOMENDASIKAN (FE / Fullstack) |
-  | **Penpot MCP (`penpot/penpot-mcp`)** | Bangun & audit prototipe kanvas CSS Flexbox/Grid (`execute_code`, `export_shape`) | Saat `/prototype`, merancang tata letak visual interaktif di kanvas Penpot dan melakukan *self-review* visual sebelum koding | ⭐ DIREKOMENDASIKAN (FE / Fullstack) |
-  | **MCP MySQL / Database** | Query langsung ke database: describe table, validasi skema | Saat `/edeate`, saya bisa memeriksa kolom tabel secara riil, bukan menebak dari file migrasi lama | ⭐ DIREKOMENDASIKAN (BE / Fullstack) |
-  | **MCP GitHub** | Buat Issue, PR, baca komentar | Saat `/audit` selesai, saya bisa langsung membuat PR tanpa Anda harus copy-paste | ⭐ DIREKOMENDASIKAN |
+  | **Agent-LSP** | Navigasi kode: lompat ke definisi, cari referensi, diagnostik | Saat `/audit`, saya bisa memverifikasi apakah method Service benar-benar dipanggil oleh Controller tanpa menebak | Inti Pipeline (Universal) |
+  | **Playwright MCP** | Uji interaksi UI, deteksi backdrop intercept, crop snapshot (Light/Dark) | Saat `/audit`, menguji interaktivitas nyata di browser, memastikan tombol tidak tertutup backdrop, dan verifikasi rasio kontainer | Inti Pipeline (FE / Fullstack) |
+  | **Penpot MCP (`penpot/penpot-mcp`)** | Bangun & audit prototipe kanvas CSS Flexbox/Grid (`execute_code`, `export_shape`) | Saat `/prototype`, merancang tata letak visual interaktif di kanvas Penpot dan melakukan *self-review* visual sebelum koding | Inti Pipeline (FE / Fullstack) |
+  | **MCP MySQL / Database** | Query langsung ke database: describe table, validasi skema | Saat `/edeate`, saya bisa memeriksa kolom tabel secara riil, bukan menebak dari file migrasi lama | Inti Pipeline (BE / Fullstack) |
+  | **MCP GitHub** | Buat Issue, PR, baca komentar | Saat `/audit` selesai, saya bisa langsung membuat PR tanpa Anda harus copy-paste | Inti Pipeline (Universal) |
   | **Chrome DevTools** | Inspeksi DOM & profiling performa mendalam | Jika ada komponen FE khusus yang butuh trace memori atau network throttling ekstrem | Opsional |
   ```
 
-  **Pancingan Keterlibatan Developer:** Setelah menyajikan tabel, AI wajib bertanya:
-  > *"Di atas adalah panca indera yang saya butuhkan berdasarkan arsitektur kita. Apakah ada MCP lain yang menurut Anda relevan tapi belum saya cantumkan? Atau ada yang ingin Anda nonaktifkan karena alasan keamanan? Saya terbuka untuk menyesuaikan."*
+  **Dek Bawah Saran Mentor & Pancingan Keterlibatan Developer:** Setelah tabel selesai, nyatakan paket MCP yang kamu sarankan beserta konsekuensi setup-nya, lalu tutup dengan:
+  > *"Di atas adalah panca indera yang relevan dengan arsitektur kita. Apakah ada MCP lain yang menurut Anda relevan tapi belum saya cantumkan? Atau ada yang ingin Anda nonaktifkan karena alasan keamanan? Saya terbuka untuk menyesuaikan."*
 
 - **Handling Keraguan:** Jika developer ragu atau bertanya "Apa itu MCP?", AI **DILARANG** melanjutkan. AI wajib menjelaskan dengan analogi sederhana: *"Bayangkan Anda menyuruh tukang merenovasi rumah, tapi tukangnya tidak boleh masuk rumah dan hanya boleh menebak posisi dinding dari luar. Itulah AI tanpa MCP. Dengan MCP, tukang tersebut bisa masuk, mengukur, dan bekerja dengan presisi."*
 - **Output Fase 4.1:** Setelah developer memilih, AI menyimpan keputusan MCP untuk digunakan sebagai variabel saat mencetak `mcp_config.json` dan instruksi wajib di `MASTER_RULES.md` pada Tahap 5.

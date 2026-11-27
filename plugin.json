@@ -1,12 +1,20 @@
 {
   "name": "forge-constitution",
   "description": "Enterprise Constitution Scaffolder Plugin",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "skills": [
     "forge-constitution",
     "forge-update"
   ],
   "releases": {
+    "2.1.1": {
+      "updated_blueprints": [
+        "persona_mentor.template.md",
+        "references/dual_track_protocol.md",
+        "references/grill_cards_and_guards.md"
+      ],
+      "summary": "Perbaikan Akar Masalah v2.1.1 (Anti-Anchoring Bias Total): Menanamkan Poin 7 Deferred Recommendation & Netralitas Header secara global di skills/forge-constitution/SKILL.md (berlaku untuk seluruh Tahap 1-5 termasuk Celah Bisnis, OQ, & MCP) + Pre-Send Self-Check, membersihkan polusi pola ⭐ DIREKOMENDASIKAN pada tabel MCP Fase 4.1 interview_guide.md menjadi klasifikasi fungsi netral (Inti Pipeline / Opsional), serta menutup celah sinonim halus seperti '(⭐ Saran Mentor)', '(Disarankan)', '(Recommended)', dan '(Pilihan Terbaik)' pada persona_mentor.template.md, dual_track_protocol.md, dan grill_cards_and_guards.md."
+    },
     "2.1.0": {
       "updated_blueprints": [
         "00-router.template.md",
