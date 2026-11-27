@@ -211,4 +211,4 @@ Setelah seluruh berkas terdampak selesai dirender ulang:
 | **Menebak DNA dari Riwayat Chat** | Halusinasi variabel, salah nama DB/stack | Wajib membaca data murni dari `.agents/forge_manifest.json` |
 | **Membaca Seluruh Blueprint Sekaligus** | Menghabiskan token, memicu *lost in the middle* | Wajib hanya membaca blueprint yang ada di daftar `updated_blueprints` rilis |
 | **Mencetak Lebih dari 1 File per Turn** | *Summarization bias*, AI memotong tabel SOP | Wajib Hard Stop setelah mencetak 1 berkas dan menunggu konfirmasi |
-| **Menyentuh Berkas Non-Blueprint** | Menimpa Roadmap, Onboarding, atau MCP config | DILARANG menyentuh `DEVELOPMENT_ROADMAP.md`, `ONBOARDING.md`, atau `mcp_config.json` |
+| **Menyentuh Berkas Non-Blueprint** | Menimpa PRD, Roadmap, Onboarding, atau MCP config | DILARANG menyentuh `PRD.md`, `DEVELOPMENT_ROADMAP.md`, `ONBOARDING.md`, atau `mcp_config.json` |

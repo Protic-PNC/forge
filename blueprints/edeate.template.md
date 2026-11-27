@@ -14,6 +14,7 @@ project_name: "{{PROJECT_NAME}}"
 | :--- | :--- | :--- |
 | Sesi Ideasi (`/edeate`) | Spesifikasi Tiket Level 3 | In-Chat Markdown Response / GitHub Issue via MCP |
 | Penautan Roadmap Induk | Sub-poin terhubung (`- [ ] (Issue #[Nomor])`) | `DEVELOPMENT_ROADMAP.md` (root proyek) |
+| Log Revisi Bisnis *(Kondisional jika ada perubahan aturan makro)* | Entri `[BDR-YYYY-MM-DD]` di `PRD_REVISION_LOG` | `PRD.md` (root proyek, hanya atas ACC developer) |
 
 ---
 
@@ -61,6 +62,7 @@ IDE MENTAH ➔ GATEWAY 1 (Hulu: /edeate) ➔ TIKET LEVEL 3 (GitHub Issue) ➔ GA
    - Fondasi / Toolchain / Config / Refactor / Test $\rightarrow$ ⚡ **TRACK B ([ARCH]/[REFACTOR]/[INFRA])** (NFR Fast-Track 1 Ketukan, No Fictional Persona).
 2. **Pre-Flight Codebase, Architecture, & Roadmap Audit (Silent Inspection + Confidence Tagging):**
    AI WAJIB memeriksa fisik repositori (`view_file` / tool LSP) secara senyap sebelum bertanya:
+   - **Silent Inspection `PRD.md` *(jika tersedia di root proyek)*:** Serap `Vision`, `Glossary`, `Users and Journeys (UJ-N)`, `Rules (RULE-N)`, `Non-Goals`, dan `Decisions` secara diam-diam. **DILARANG** menanyakan ulang aturan bisnis atau melanggar `Non-Goals` yang sudah terkunci di `PRD.md` (*Gap-Only Questioning*). Jika diskusi tiket melahirkan **perubahan atau aturan bisnis makro baru** dan developer menyetujuinya, AI **diizinkan langsung mencatat 1 entri `[BDR-YYYY-MM-DD]`** ke zona `<!-- PRD_REVISION_LOG_START -->` di `PRD.md` (sejajar izin `[ADR]` di `ARCHITECTURE.md`).
    - **Silent Inspection `.agents/rules/ARCHITECTURE.md`:** Serap tech stack, peta aktor, pola FE/BE, keamanan, dan riwayat ADR secara diam-diam. **DILARANG** menanyakan ulang hal mendasar yang sudah terjawab di `ARCHITECTURE.md` (*Gap-Only Questioning*). Jika ditemukan ketidaksinkronan antara `ARCHITECTURE.md` dan kode fisik (atau muncul keputusan arsitektur makro baru), laporkan 1 baris untuk konfirmasi — **dan jika developer menyetujuinya, AI diizinkan langsung mencatat 1 entri `[ADR-YYYY-MM-DD]` ke `.agents/rules/ARCHITECTURE.md`** (pengecualian resmi di luar `DEVELOPMENT_ROADMAP.md` agar celah arsitektur tertutup permanen).
    - **Audit `DEVELOPMENT_ROADMAP.md`:** Validasi Epik [X] dan sub-poin `- [ ]` mana yang dibahas.
    - **Audit Kode Eksisting:** Baca modul terkait untuk pijakan fakta riil.

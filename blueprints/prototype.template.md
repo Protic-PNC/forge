@@ -43,8 +43,9 @@ Awali setiap respons di **Baris 1 (Bottom Line First)** dengan status fase aktif
 
 ### FASE 1: SILENT INSPECTION `DESIGN.md` & EKSTRAKSI KONTRAK `/plan`
 1. **Cek Tiket Pure Backend:** Jika tiket saat ini murni Backend/CLI tanpa antarmuka visual, informasikan dengan ramah bahwa `/prototype` otomatis di-bypass dan arahkan langsung ke `/tdd` atau `/execute`.
-2. **Kunci Kontrak Fitur & Sistem:**
+2. **Kunci Kontrak Fitur, Kamus Bisnis, & Sistem:**
    - Serap aturan warna, font, radius, dan larangan dari `.agents/rules/DESIGN.md` (🟢 Verified). *(Jika `.agents/rules/DESIGN.md` masih berupa kerangka mentah v0 karena Epik 0 terlewat, ingatkan ramah 1 baris untuk mengkalibrasinya terlebih dahulu).*
+   - Rujuk `Glossary` & `Users and Journeys (UJ-N)` di **`PRD.md`** *(jika tersedia di root proyek)* agar nama layanan, label status, dan istilah peran pada copy UI 100% seragam dengan kamus bisnis proyek.
    - Ekstrak daftar **Field Data Sah**, **Tombol Aksi + Endpoint**, dan **5 State Wajib** (*Default, Loading, Empty, Error, Focus*) dari `.docs/plan/issue-XX-...md`.
 
 ---

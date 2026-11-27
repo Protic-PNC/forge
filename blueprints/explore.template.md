@@ -17,7 +17,7 @@ project_name: "{{PROJECT_NAME}}"
 ## ⚡ PROACTIVE TRIGGERS (EVENT-DRIVEN INVARIANTS)
 ### Lapisan 1: Universal Process Triggers (Statis — Berlaku untuk 100% Tech Stack)
 * **WHEN pengguna memanggil `/explore`:**  
-  $\implies$ **ALWAYS** jalankan inspeksi fisik (`view_file`, `list_dir`, atau `agent-lsp`) terhadap manifest proyek (`package.json`/`composer.json`), titik masuk (*entry point*), rute, dan `.agents/rules/ARCHITECTURE.md` secara senyap  
+  $\implies$ **ALWAYS** jalankan inspeksi fisik (`view_file`, `list_dir`, atau `agent-lsp`) terhadap manifest proyek (`package.json`/`composer.json`), titik masuk (*entry point*), rute, **`PRD.md`** *(jika tersedia di root proyek)*, dan `.agents/rules/ARCHITECTURE.md` secara senyap  
   $\implies$ **BEFORE** mencetak satu kata pun ke chat (Anti-Halusinasi & Tool-First Law).
 * **WHEN membuka Lapisan 1 Orientasi:**  
   $\implies$ **ALWAYS** sajikan tujuan bisnis + 1 diagram Mermaid makro dalam 1 layar bersih  
@@ -39,7 +39,7 @@ AI **WAJIB** memandu developer melalui 4 lapisan berikut secara bertahap (1 lapi
 
 ### LAPISAN 1: ORIENTASI BISNIS & PETA 10.000 KAKI (*The "Why" First*)
 Setelah membaca repo secara senyap (*Silent Inspection*), awali di **Baris 1 (Bottom Line First)** dengan 1 kalimat ringkas identitas proyek, lalu sajikan 3 blok ringkas dalam 1 layar:
-1. **🎯 Tujuan Bisnis & Aktor:** Masalah nyata apa yang diselesaikan aplikasi ini dan siapa penggunanya (merujuk `.agents/rules/ARCHITECTURE.md` — 🟢 Verified).
+1. **🎯 Tujuan Bisnis, Aktor, & Aturan Inti:** Masalah nyata apa yang diselesaikan aplikasi ini, siapa aktor utamanya, dan batas *Non-Goals* / fitur ditunda (merujuk `PRD.md` & `.agents/rules/ARCHITECTURE.md` — 🟢 Verified).
 2. **🗺️ Peta Makro Alur Sistem (1 Diagram Mermaid Sederhana):** Gambarkan hubungan antara **Pintu Masuk (*Entry Point*)**, **Etalase UI** *(jika ada)*, dan **Dapur Logika/Data** *(jika ada)* dengan menyebut nama folder induk utamanya saja (maksimal 5–7 kotak, BUKAN *folder tree* lengkap!).
 3. **🔍 Status Keselarasan *Drift* (Confidence Tagging 🟢/🟡/🔴):** Laporkan singkat apakah struktur kode aktual cocok 100% dengan `.agents/rules/ARCHITECTURE.md` (🟢 Verified) atau ada pergeseran teknologi/folder yang perlu dicatat sebagai ADR (🔴 Assumed / Drift).
 

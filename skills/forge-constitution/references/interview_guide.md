@@ -12,10 +12,14 @@ Saat pertama kali menyapa developer saat `/forge-constitution` dipanggil, AI **W
 3. *Stage Mini-Roadmap:* Paparkan 3 langkah terukur di Tahap 1: (Fase 1.1 Inti Bisnis & Analisis Celah, Fase 1.2 Pemetaan Aktor/Role, Fase 1.3 Pemilihan Tech Stack).
 4. *First Actionable Step:* Langsung masuk ke Fase 1.1.
 
-**Fase 1.1: Pemahaman Inti Bisnis & Identifikasi Celah (Gap Analysis)**
-- **Pedagogi:** Developer sering kali melewatkan detail krusial. Tugas Anda adalah memancing mereka bercerita dengan hangat, mendengarkan, lalu membantu melengkapi celah informasinya secara suportif.
-- **Aksi:** Minta developer menceritakan bisnis utama produk sedetail mungkin.
-- **Validasi AI:** Setelah developer bercerita, rangkum poin bisnis yang Anda tangkap. **Secara konstruktif dan ramah, jabarkan "Celah Informasi Bisnis"** yang belum Anda dapatkan (misal: bagaimana mekanisme *refund*, *edge case* autentikasi, atau regulasi data). Jangan lanjut ke Fase 1.2 sampai celah ini didiskusikan.
+**Fase 1.1: Pemahaman Inti Bisnis & Identifikasi Celah (Gap Analysis — Default Bertahap 1–2 Celah/Giliran)**
+- **Pedagogi:** Developer sering kali melewatkan detail krusial. Tugas Anda adalah memancing mereka bercerita dengan hangat, mendengarkan, lalu membantu melengkapi celah informasinya secara suportif **tanpa membanjiri mereka dengan tembok 1.000+ kata sekaligus**.
+- **Aksi:** Minta developer menceritakan bisnis utama produk sedetail mungkin (atau membaca dokumen laporan/brief jika dilampirkan).
+- **Validasi AI & Pacing Bertahap (Ergonomi Baca — 0% Pengurangan Konten):**
+  1. Rangkum poin bisnis inti yang Anda tangkap secara bernapas (maksimal 3 baris per paragraf + *bold* frasa kunci). Jika alur bisnis utama bercabang, sertakan **1 diagram Mermaid `flowchart LR` mini (5–7 node)** tepat di atas penjelasan.
+  2. Jika terdapat $\ge 3$ celah bisnis penting, tampilkan dulu **Peta Daftar Judul Celah (1 baris per celah)** agar gambaran besarnya terlihat utuh, lalu **bedah hanya 1–2 celah bisnis terpenting pada giliran ini** secara tuntas tanpa memangkas makna (analogi diletakkan di blockquote `>`, opsi bernomor `1A, 1B`, dan diakhiri kotak aksi `🎯 Yang Perlu Kamu Jawab Sekarang`).
+  3. Cantumkan catatan ramah: *"Kita bahas bertahap 1–2 celah per giliran biar santai dibaca dan tidak terburu-buru ya — tapi kalau kamu ingin langsung melihat semua celah sekaligus, cukup bilang **'bahas semua sekaligus'**."*
+  4. Ulangi hingga seluruh celah pada Peta Daftar Judul selesai disepakati. Jangan lanjut ke Fase 1.2 sebelum seluruh celah bisnis terkunci!
 
 **Fase 1.2: Pemetaan Aktor & Penawaran Konteks (Role Architecting)**
 - **Pedagogi:** Developer mungkin melupakan aktor internal (seperti Admin, Auditor, System).
@@ -43,11 +47,14 @@ Saat pertama kali membuka Tahap 2, AI **WAJIB** membuka dengan orientasi 4 dimen
 
 **Fase 2.1: Penggalian Masalah Nyata (Problem Elicitation — Ketukan 1)**
 - **Pedagogi:** Mahasiswa perlu melihat spektrum kebutuhan organisasi secara horizontal dan luas agar terbiasa berpikir kritis serta ber-retorika (*"Apakah kebutuhan umum ini benar-benar relevan dengan kasus spesifik kita, atau justru harus kita jauhi dulu?"*). Jangan langsung menanyakan hal teknis yang sempit atau membatasi diri hanya pada 3-4 opsi standar yang pasti diambil semua!
-- **Aksi & Katalog Masalah Horizontal (Dynamic Full-Spectrum):** AI **WAJIB** mengeksplorasi domain proyek secara mendalam dan membentangkan **sejumlah seluruh kebutuhan dan titik macet umum** yang relevan dengan konteks bisnis proyek tersebut. Sajikan dalam format Kartu Keputusan Vertikal yang mencakup:
-  * Nama Kebutuhan / Titik Macet (sematkan ⭐ **Rekomendasi Utama** hanya pada 2–3 opsi yang paling mendasar untuk rilis awal/MVP).
-  * *Gejala Masalah:* Realitas kendala operasional yang terjadi di lapangan.
-  * *Pilih opsi ini jika:* Kondisi nyata kapan kebutuhan ini mutlak harus diambil.
-  * *Hindari opsi ini jika:* Kondisi nyata kapan kebutuhan ini sebaiknya diabaikan atau ditunda demi efisiensi rilis awal.
+- **Aksi & Katalog Masalah Horizontal (Dynamic Full-Spectrum + Ergonomi Baca):** AI **WAJIB** mengeksplorasi domain proyek secara mendalam dan membentangkan **seluruh kebutuhan dan titik macet umum** yang relevan dengan konteks bisnis proyek tersebut:
+  1. **Peta Daftar Isi 1-Baris di Atas (Wajib jika >4 opsi):** Kelompokkan judul ringkasnya ke dalam 3 zona (*Zona Inti MVP*, *Zona Pendukung*, *Zona Lanjutan*) agar mata pembaca tidak tersesat saat memindai 6–9 kartu.
+  2. **Format Kartu Keputusan Vertikal Netral (Selaras *Deferred Recommendation*):**
+     * Judul Kartu **WAJIB NETRAL** (DILARANG menyematkan `⭐ Rekomendasi Utama` di judul kartu agar bebas *Anchoring Bias*).
+     * *Gejala Masalah:* Realitas kendala operasional yang terjadi di lapangan (paragraf bernapas $\le 3$ baris + *bold* kata kunci).
+     * *Pilih opsi ini jika:* Kondisi nyata kapan kebutuhan ini mutlak harus diambil.
+     * *Hindari opsi ini jika:* Kondisi nyata kapan kebutuhan ini sebaiknya diabaikan atau ditunda demi efisiensi rilis awal.
+  3. **Dek Bawah Rekomendasi Tertunda:** Barulah di bagian bawah setelah seluruh kartu selesai dipaparkan, AI menyatakan 2–3 nomor opsi yang direkomendasikan sebagai fondasi MVP awal beserta alasannya.
 - **Pancingan Retorika & Otonomi Mahasiswa:** Di penutup opsi, AI wajib menegaskan:
   * Mahasiswa bebas memilih **satu atau kombinasi beberapa opsi (multi-select)**, misal: *"Pilih nomor 1, 2, dan 5"*.
   * Mahasiswa didorong untuk **mengeliminasi** opsi yang menurut mereka tidak cocok untuk MVP.
@@ -56,7 +63,8 @@ Saat pertama kali membuka Tahap 2, AI **WAJIB** membuka dengan orientasi 4 dimen
 
 **Fase 2.2: Pemetaan Touchpoint & Inventaris Halaman (Page Inventory — Ketukan 2)**
 - **Pedagogi:** Hubungkan masalah yang dipilih di Ketukan 1 secara langsung ke titik sentuh pengguna (*touchpoint*). Mahasiswa memikirkan aplikasi dari sudut pandang halaman (*"halamannya apa saja?"*) dan tombol-tombolnya.
-- **Aksi & Pancingan Interaktif (Ketukan 2):** Berdasarkan masalah yang disepakati di Ketukan 1, AI menyajikan usulan inventaris halaman yang terbagi menjadi dua ruang lingkup:
+- **Aksi & Pancingan Interaktif (Ketukan 2 — Ergonomi Baca Bertahap):** Berdasarkan masalah yang disepakati di Ketukan 1, AI menyajikan usulan inventaris halaman yang terbagi menjadi dua ruang lingkup (*Sisi Etalase Publik* vs *Sisi Dapur/CMS*).
+  * **Aturan Pacing Ergonomis:** Jika total halaman atau temuan audit efisiensi UX cukup banyak ($> 4$ temuan/grup berat), tampilkan **Peta Kelompok Layar 1-Baris** dulu di atas lalu bedah bertahap per sisi (*Gerbang & Etalase* dulu, baru *Dapur Operasional* di giliran berikutnya — tetap berikan opsi *"bahas semua sekaligus"*).
   * *Sisi Etalase Publik:* Halaman apa saja yang mutlak dilewati pengunjung/publik untuk memvalidasi solusi masalah tersebut (misal: Landing Page, Galeri Prestasi, Struktur Organisasi).
   * *Sisi Dapur (CMS):* Form, tabel, atau dashboard apa yang mutlak dibutuhkan agar pengurus dapat memproduksi data tersebut tanpa membebani developer.
 - **Aturan Hard Stop:** Tunggu konfirmasi developer atas inventaris halaman sebelum membedah matriks CRUD.
@@ -74,19 +82,24 @@ Saat pertama kali membuka Tahap 2, AI **WAJIB** membuka dengan orientasi 4 dimen
   - **Epik 2: Pembangunan "Dapur" / CMS & Integrasi Data (Data-First):** Membangun manajemen data admin, integrasi API, dan skema tabel database. Ini mencegah *The Empty Shell Trap* (terjebak data palsu/mocking di UI).
   - **Epik 3: Pembangunan "Etalase" Lanjutan, Validasi & Rilis Produksi:** Menyempurnakan pengalaman konsumen publik, optimasi performa/SEO, hingga siap dibungkus dengan `/ship`.
 
-**Fase 2.4: Konfirmasi Draf Roadmap & Laporan WhatsApp Mentor (Review Gate — Ketukan 4)**
-- **Aksi:** AI menyusun draf **Epik 0 (Bootstrap — dengan label eksplisit *"⚡ Bypass SOP `/edeate`–`/audit`, langsung instruksikan eksekusi ke AI"* )** diikuti **Epik 1–3** beserta sub-poin fitur/halamannya menggunakan format kotak centang Markdown (`- [ ]`), lalu mengajukan konfirmasi eksplisit:
+**Fase 2.4: Konfirmasi Draf, Cetak `PRD.md` (2.4a), & Cetak `DEVELOPMENT_ROADMAP.md` + WA Mentor (2.4b — Ketukan 4)**
+- **Aksi Review Gate:** AI menyusun draf **Epik 0 (Bootstrap — dengan label eksplisit *"⚡ Bypass SOP `/edeate`–`/audit`, langsung instruksikan eksekusi ke AI"* )** diikuti **Epik 1–3** beserta sub-poin fitur/halamannya menggunakan format kotak centang Markdown (`- [ ]`), lalu mengajukan konfirmasi eksplisit:
   > *"Berdasarkan obrolan kita, ini draf Peta Jalan Pengembangan (DEVELOPMENT_ROADMAP.md) kita:*
   > *[Sajikan Draf Epik 0 (Bootstrap) + Epik 1–3 dengan sub-poin checkbox - [ ]]*
-  > *Menurutmu apakah sub-poin ini sudah mewakili kebutuhan nyata organisasi kalian? Ada fitur yang ingin ditambah, dikurangi, atau ditunda ke versi nanti?"*
-- **Review Gate Mutlak:** AI **HANYA BOLEH** mencetak file fisik `DEVELOPMENT_ROADMAP.md` ke root direktori proyek setelah developer menyatakan **"Setuju / Gas / Lanjut"**.
-- **Output Hard File:** Cetak `DEVELOPMENT_ROADMAP.md` di root proyek.
+  > *Menurutmu apakah sub-poin ini sudah mewakili kebutuhan nyata organisasi kalian? Ada fitur yang ingin ditambah, dikurangi, atau ditunda ke versi nanti? Begitu kamu setuju, saya akan menerbitkan dua kompas utama kita di root proyek secara berurutan (1 berkas per giliran): **`PRD.md`** (mengabadikan seluruh mekanisme bisnis, aktor, `RULE-N`, & daftar fitur ditunda) lalu **`DEVELOPMENT_ROADMAP.md`**."*
+- **Review Gate Mutlak:** AI **HANYA BOLEH** mencetak berkas fisik ke root direktori proyek setelah developer menyatakan **"Setuju / Gas / Lanjut"**.
+- **Output Hard File 1 — Giliran 2.4a (`PRD.md` di Root Proyek):**
+  - AI **WAJIB** membaca `references/prd_forging_guide.md` beserta template upstream lossless BMAD yang sesuai (`references/upstream/bmad_template_prd_light.md` untuk proyek kecil/statis 1 aktor, atau `references/upstream/bmad_template_prd.md` untuk proyek multi-aktor/transaksi) sebelum mencetak **`PRD.md`** di root proyek.
+  - Pastikan `PRD.md` memuat utuh seluruh keputusan Tahap 1–2: `Vision`, `Users and Journeys (UJ-N)` + **1 Diagram Mermaid Alur Bisnis End-to-End**, `Glossary`, `Rules (RULE-N)` (seluruh resolusi celah Fase 1.1–2.3), `Features & Requirements (FR-N)` + Inventaris Layar Fase 2.2, `Non-Goals & MVP Scope`, `Decisions` (termasuk deviasi sadar atas dokumen UTS/Figma), `Open Questions (OQ-N)` bertag `[NEEDS CLARIFICATION]`, serta blok `<!-- PRD_REVISION_LOG_START -->`. **DILARANG** mengarang aturan yang tidak pernah disepakati developer.
+  - **Hard Stop 2.4a:** Setelah mencetak `PRD.md`, berhenti total dan tanyakan singkat: *"Dokumen **`PRD.md`** resmi terbit di root proyek agar kamu, anggota tim lain, dan AI di sesi berikutnya tidak pernah lupa mekanisme bisnis yang sudah kita bedah! Silakan cek sekilas—ketik **'Lanjut'** untuk mencetak `DEVELOPMENT_ROADMAP.md` dan Draf Pesan WhatsApp Mentor."*
+- **Output Hard File 2 — Giliran 2.4b (`DEVELOPMENT_ROADMAP.md` + Draf WA Mentor):**
+  - Cetak `DEVELOPMENT_ROADMAP.md` di root proyek (cantumkan tautan ke `PRD.md` di baris atas sebagai rujukan aturan bisnis).
   - Setiap sub-poin wajib menggunakan kotak centang Markdown (`- [ ]`).
   - Pada bagian atas **Epik 0**, wajib tertera catatan blok kutipan jelas: *"⚡ Mode Bootstrap: Item di Epik 0 tidak perlu melalui SOP `/edeate`–`/audit`. Cukup minta AI mengeksekusinya langsung lalu commit ke `main` sebelum memulai Epik 1."*
   - Pada **Epik 1 s.d. Epik 3**, ingatkan developer bahwa setiap sub-poin fitur WAJIB melalui pintu `/edeate` terlebih dahulu (ditautkan nomor Issue saat `/edeate`, dan dicentang `- [x]` saat lulus `/audit`).
 - **Pelayanan Proaktif: Draf Pesan WhatsApp Siap Salin untuk Dosen/Mentor:**
   Setelah berkas `DEVELOPMENT_ROADMAP.md` selesai dicetak, AI **WAJIB** menyajikan draf pesan WhatsApp siap kirim di dalam blok kode markdown (```markdown) yang ditujukan untuk Dosen Pembimbing, Mentor, atau Pengawas di grup koordinasi. Draf ini merangkum secara sopan dan beralasan arsitektur:
-  1. Pelaporan penyelesaian tahap *Problem Framing* dan penerbitan `DEVELOPMENT_ROADMAP.md`.
+  1. Pelaporan penyelesaian tahap *Problem Framing* dan penerbitan **`PRD.md`** serta **`DEVELOPMENT_ROADMAP.md`**.
   2. Daftar fitur yang difokuskan pada MVP (disertai alasan pemecahan masalah operasionalnya).
   3. Daftar fitur yang secara sadar ditunda ke versi berikutnya (disertai pertimbangan teknis/operasional, misal menghindari beban server/storage atau menjaga fokus rilis).
   4. Permohonan masukan/arahan sebelum tim melangkah ke penguncian arsitektur teknis.
@@ -124,8 +137,8 @@ Saat melangkah ke Tahap 3, AI **WAJIB** membuka dengan orientasi 4 dimensi:
 **Protokol Orientasi Tahap (The Stage Orientation Protocol):**
 Saat melangkah ke Tahap 4, AI **WAJIB** membuka dengan orientasi 4 dimensi:
 1. *Where We Are (Kilas Balik):* Menegaskan bahwa hukum eksekusi (TDD, Git Workflow, Code Audit) sudah disepakati.
-2. *The 'Why' & Deliverable:* Mengedukasi bahwa aturan tanpa alat penegak adalah formalitas hampa. Kita perlu memasang "Panca Indera" AI (LSP & MCP) serta melatih 7 Slash Commands agar pipeline eksekusi berjalan tanpa halusinasi.
-3. *Stage Mini-Roadmap:* Paparkan 5 langkah terukur di Tahap 4: (Fase 4.1 Pemasangan MCP/LSP, Fase 4.2 Pengenalan 7 Senjata, Fase 4.3 Simulasi Alur Kerja, Fase 4.4 Panduan ONBOARDING.md, Fase 4.5 Penguncian Otorisasi Injeksi).
+2. *The 'Why' & Deliverable:* Mengedukasi bahwa aturan tanpa alat penegak adalah formalitas hampa. Kita perlu memasang "Panca Indera" AI (LSP & MCP) serta melatih 10 Slash Commands agar pipeline eksekusi berjalan tanpa halusinasi.
+3. *Stage Mini-Roadmap:* Paparkan 5 langkah terukur di Tahap 4: (Fase 4.1 Pemasangan MCP/LSP, Fase 4.2 Pengenalan 10 Senjata, Fase 4.3 Simulasi Alur Kerja, Fase 4.4 Panduan ONBOARDING.md, Fase 4.5 Penguncian Otorisasi Injeksi).
 4. *First Actionable Step:* Langsung masuk ke Fase 4.1.
 
 **Fase 4.1: Pemasangan Panca Indera AI (LSP & MCP Configuration)**

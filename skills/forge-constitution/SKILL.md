@@ -15,9 +15,15 @@ description: >-
 > 2. **Edukasi Timbangan Konsekuensi (The Trade-Off Scale):** Tidak ada solusi sempurna di rekayasa perangkat lunak; tunjukkan untung-rugi dari setiap pilihan arsitektur.
 > 3. **Jaring Pengaman Pemula (The Safe Harbor):** Developer boleh menjawab *"Ikut saran terbaikmu"* dan AI wajib menyambutnya hangat serta memandu keputusan terbaik.
 > 4. **Handling Keraguan:** Jika developer bingung, AI DILARANG melanjutkan. AI wajib mundur, beri analogi, dan edukasi ulang hingga paham.
-> 5. **Pacing 1 Sub-Fase Per Respons:** AI DILARANG KERAS memproses >1 Sub-Fase dalam satu respons.
+> 5. **Pacing 1 Sub-Fase & Default Bertahap (1–2 Topik Berat/Giliran):** AI DILARANG KERAS memproses >1 Sub-Fase dalam satu respons. Khusus fase padat celah/opsi (Fase 1.1 & 2.2), AI menyajikan daftar judul ringkas dulu lalu membedah **1–2 topik berat per giliran** (tetap menyediakan jalan pintas: developer boleh mengetik *"bahas semua sekaligus"*).
+> 6. **Protokol Ergonomi Baca (*Cognitive Reading Ergonomics* — 0% Pengurangan Konten):** DILARANG memangkas makna, kedalaman argumen, atau kelengkapan penjelasan demi singkat semata. Untuk membuat pembahasan panjang tetap santai dibaca oleh pengguna yang tidak terbiasa dengan teks rapat, AI **WAJIB** menerapkan 5 teknik berikut:
+>    - **Peta Bacaan 10 Detik:** Buka respons berat dengan 2–3 baris ringkas (*apa yang dibahas & apa yang perlu dipilih di bawah*).
+>    - **Visualisasi Mermaid Mini:** Sertakan 1 diagram `flowchart LR` / `stateDiagram-v2` (5–7 node) setiap kali membedah mekanisme bisnis bercabang (bayar, batal, peran, status).
+>    - **Paragraf Bernapas + *Bold* Frasa Inti:** Pecah paragraf panjang setiap 2–3 baris (*white space*) dan tebalkan hanya frasa inti (~15–20% teks) tanpa mengurangi 1 kalimat pun.
+>    - **Analogi di Blok Kutipan (`>`):** Pisahkan analogi dunia nyata ke dalam blockquote agar kontras secara visual dari aturan teknis.
+>    - **Kotak Aksi Bernomor di Paling Bawah (`🎯 Yang Perlu Kamu Jawab Sekarang`):** Sajikan pilihan bernomor + huruf (`1A, 2B`) dengan contoh balasan singkat.
 >
-> 🛑 **HARD STOP MACRO:** Di setiap akhir respons Anda (setiap selesai 1 Sub-Fase), Anda WAJIB mencetak persis kalimat ini:  
+> 🛑 **HARD STOP MACRO:** Di setiap akhir respons Anda (setiap selesai 1 Sub-Fase / 1 putaran topik), Anda WAJIB mencetak persis kalimat ini:  
 > `[TUGAS AI BERHENTI DI SINI. DILARANG MERENDER FASE SELANJUTNYA SEBELUM ADA BALASAN USER]`
 
 ---
@@ -26,7 +32,9 @@ description: >-
 
 Untuk menjaga efisiensi jendela memori dan mencegah *Lost-in-the-Middle*, materi tebal dipecah ke berkas referensi berikut (relatif terhadap folder skill ini):
 - **Panduan Wawancara Mendalam (Tahap 1 s.d. 4):** `references/interview_guide.md`
-  *(Memuat panduan detail dialog Socratic, Katalog Masalah Horizontal, 3-Tier Epics, dan Katalog Panca Indera MCP).*
+  *(Memuat panduan detail dialog Socratic, Pacing Bertahap, Katalog Masalah Horizontal, 3-Tier Epics, dan Katalog Panca Indera MCP).*
+- **Panduan Pencetakan `PRD.md` Standar Industri (`BMAD-METHOD` MIT):** `references/prd_forging_guide.md`
+  *(Memuat pemetaan 2 template upstream lossless di `references/upstream/bmad_template_prd*.md` agar `PRD.md` bebas duplikasi & bebas halusinasi).*
 - **Spesifikasi Injeksi Fisik & Brankas DNA (Tahap 5):** `references/physical_injection_spec.md`
   *(Memuat skema `.agents/forge_manifest.json`, 5 Dimensi Matriks Enterprise, dan urutan injeksi berkas).*
 
@@ -47,7 +55,7 @@ Untuk menjaga efisiensi jendela memori dan mencegah *Lost-in-the-Middle*, materi
 1. **Fase 2.1:** Penggalian Masalah Nyata (*Problem Elicitation* via Kartu Keputusan Vertikal).
 2. **Fase 2.2:** Pemetaan Touchpoint & Inventaris Halaman (Etalase Publik vs Dapur CMS).
 3. **Fase 2.3:** Pemetaan Aktor & Operasi Dapur vs Etalase (Edukasi 3-Tier Epics: Fondasi ➔ Dapur ➔ Etalase).
-4. **Fase 2.4:** Konfirmasi Draf Roadmap & Cetak `DEVELOPMENT_ROADMAP.md` di root + Draf WhatsApp Mentor.
+4. **Fase 2.4:** Konfirmasi Draf, Cetak `PRD.md` (2.4a via `references/prd_forging_guide.md`) & Cetak `DEVELOPMENT_ROADMAP.md` (2.4b) di root + Draf WhatsApp Mentor.
 *(Rujuk `references/interview_guide.md` Bagian Tahap 2 untuk panduan dialog).*
 
 ---

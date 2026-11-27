@@ -1,12 +1,26 @@
 {
   "name": "forge-constitution",
   "description": "Enterprise Constitution Scaffolder Plugin",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "skills": [
     "forge-constitution",
     "forge-update"
   ],
   "releases": {
+    "2.1.0": {
+      "updated_blueprints": [
+        "00-router.template.md",
+        "master_rules.template.md",
+        "persona_mentor.template.md",
+        "architecture.template.md",
+        "explore.template.md",
+        "edeate.template.md",
+        "grill-me.template.md",
+        "plan.template.md",
+        "prototype.template.md"
+      ],
+      "summary": "Pembaruan v2.1.0 (Hasil UAT Nyata — PRD.md Berbasis BMAD-METHOD MIT & Hukum 9 Ergonomi Baca): (1) Penerbitan PRD.md di root proyek pada Fase 2.4a /forge-constitution menggunakan referensi 100% lossless bmad_template_prd.md & bmad_template_prd_light.md (MIT, terpantau /upstream-sync) + prd_forging_guide.md anti-duplikasi untuk mengabadikan Vision, Users & Journeys (UJ-N) + Mermaid Flow, Glossary, Global Business Rules (RULE-N), FR-N, Non-Goals, Decisions, Open Questions ([NEEDS CLARIFICATION]), dan PRD_REVISION_LOG (BDR); (2) Koherensi Penuh Lintas Flow — rujukan on-demand PRD.md di 00-router.md (0 byte tambahan Always-On), pointer anti-duplikasi di ARCHITECTURE.md, Silent Inspection PRD.md di /explore, /edeate (+ izin tulis [BDR]), /grill-me, /plan, & /prototype, serta proteksi anti-overwrite PRD.md di /forge-update; (3) Hukum 9 Ergonomi Keterbacaan Visual (Cognitive Reading Ergonomics — 0% Pengurangan Konten) di PERSONA_MENTOR.md & /forge-constitution (Peta 10 Detik, Mermaid mini untuk alur bercabang, Paragraf Bernapas <=3 baris + bold frasa inti, analogi di blockquote, Kotak Aksi bernomor, serta default pacing bertahap 1-2 topik berat/giliran di Fase 1.1 & 2.2 dengan jalan pintas 'bahas semua sekaligus'); (4) Sinkronisasi minor interview_guide.md (netralitas judul kartu Fase 2.1 selaras Deferred Recommendation & jumlah 10 Slash Commands di Tahap 4)."
+    },
     "2.0.0": {
       "updated_blueprints": [
         "00-router.template.md",

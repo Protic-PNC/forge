@@ -48,7 +48,7 @@ DILARANG memasukkan trigger Database/SQL atau OpenAPI jika proyek adalah Fronten
 
 ## PROTOKOL PERENCANAAN (`/plan`) & GERBANG ANTI-AUTO-EXECUTE
 Saat pengguna menjalankan perintah `/plan`:
-1. **Tugas Terisolasi & Validasi Pramodifikasi (LSP):** Sebelum menyusun rencana, AI **WAJIB** memvalidasi *class*, parameter, dan *interface* yang akan disentuh menggunakan tool `agent-lsp` (seperti `go_to_definition` atau `get_signature_help`). Jangan merancang rencana berdasarkan asumsi nama fungsi atau parameter. AI HANYA menyusun dan memperbarui artefak rencana berdasarkan konsensus arsitektur dan kepastian struktur kode dari LSP.
+1. **Tugas Terisolasi & Validasi Pramodifikasi (LSP + `PRD.md`):** Sebelum menyusun rencana, AI **WAJIB** (a) memvalidasi *class*, parameter, dan *interface* yang akan disentuh menggunakan tool `agent-lsp` (`go_to_definition`, `get_signature_help`), serta (b) memeriksa keselarasan terhadap `RULE-N`, `FR-N`, dan `Non-Goals` di **`PRD.md`** *(jika tersedia di root proyek)* agar langkah implementasi & *Kontrak Antarmuka* tidak menyimpang dari aturan bisnis resmi. Jangan merancang rencana berdasarkan asumsi. AI HANYA menyusun dan memperbarui artefak rencana berdasarkan konsensus arsitektur dan kepastian struktur kode dari LSP.
 2. **📁 Protokol Dual-Storage & Arsip Permanen Rencana (`.docs/plan/`):**
    - **Inisialisasi Direktori Arsip:** Pastikan folder `.docs/plan/` tersedia di root repositori.
    - **Penyimpanan Berkas Fisik Permanen (Hard File):** AI **WAJIB** menyimpan dokumen rencana secara permanen ke direktori `.docs/plan/` menggunakan format penamaan resmi gabungan nomor issue, prefix tipe, dan deskripsi slug:

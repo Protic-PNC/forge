@@ -20,6 +20,8 @@ project_name: "{{PROJECT_NAME}}"
 ## 4. Penanganan Celah Bisnis & Edge Cases
 {{BUSINESS_GAPS_AND_RESOLUTIONS}}
 
+*(Catatan Sumber Kebenaran Bisnis: Rincian lengkap aturan bisnis `RULE-N`, kamus istilah `Glossary`, `User Journeys (UJ-N)`, batas `Non-Goals`, dan log revisi bisnis `BDR` hidup di berkas **`PRD.md`** di root proyek—dokumen ini fokus pada arsitektur teknis & ADR.)*
+
 ## 5. Integrasi Eksternal & Layanan Pihak Ketiga
 {{INFRASTRUCTURE_AND_3RD_PARTY_INTEGRATIONS}}
 

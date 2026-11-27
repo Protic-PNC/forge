@@ -101,7 +101,7 @@ Jika otorisasi Tahap 4.4 diberikan, AI bertransformasi menjadi "Injector".
 
 - **Urutan Injeksi (Pastikan path menggunakan standar Antigravity Workspace Customizations):**
   0. Cetak `.agents/forge_manifest.json` (Brankas DNA Fisik). Tunggu izin.
-  1. Cetak `DEVELOPMENT_ROADMAP.md` (di *root* proyek). Tunggu izin.
+  1. Verifikasi keberadaan `PRD.md` dan `DEVELOPMENT_ROADMAP.md` di *root* proyek (keduanya seharusnya sudah tercetak di Fase 2.4; hanya cetak bila belum ada di disk). Tunggu izin.
   2. Cetak `.agents/rules/00-router.md` (Router Induk Penangkal Attention Dilution). Tunggu izin.
   3. Cetak `.agents/rules/MASTER_RULES.md`. Tunggu izin.
   3b. Cetak `.agents/rules/PERSONA_MENTOR.md` (Identitas Jiwa *Kakak Tingkat Senior* — *WHO*, Always-On dari `blueprints/persona_mentor.template.md`). Tunggu izin.
