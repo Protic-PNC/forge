@@ -83,10 +83,10 @@ Untuk menjaga efisiensi jendela memori dan mencegah *Lost-in-the-Middle*, materi
 
 ---
 
-### TAHAP 5: INJEKSI FISIK PROGRESIF (The Grand Scaffolding)
-*AI bertransformasi menjadi Injector dengan aturan ketat:*
-1. **Artefak Ke-0 Mutlak:** Cetak `.agents/forge_manifest.json` (Brankas DNA Fisik) terlebih dahulu.
-2. **One-File-Per-Turn:** AI membaca template blueprint dan mencetak SATU FILE PER RESPONS.
-3. **Wawancara Celah Keputusan:** Ajukan pertanyaan mikro jika ada detail implementasi spesifik yang belum diputuskan.
-4. **Urutan Injeksi Berkas:** Ikuti urutan baku (termasuk berkas kondisional `DESIGN.md` & `/prototype` khusus FE/Fullstack) pada spesifikasi rujukan.
-*(Rujuk `references/physical_injection_spec.md` untuk skema manifest, 5 Dimensi Enterprise, dan urutan file).*
+### TAHAP 5: INJEKSI FISIK DETERMINISTIK (The 3-Step Engine — Wajib Python 3.8+)
+*AI bertransformasi menjadi Injector dengan alur **3 Langkah Ringkas** (menggantikan 20× `"lanjut"` manual, 0% *summarization bias*, hemat ~85% token):*
+0. **Prasyarat Mutlak Python 3.8+ (Tanpa Fallback LLM):** Cek `python --version`. Jika Python belum terpasang di laptop developer, **BERHENTI TOTAL** dan pandu instalasi 1 perintah (`winget install Python.Python.3.12` / `brew install python3`) hingga aktif.
+1. **Langkah 1 — Cetak Brankas DNA (`.agents/forge_manifest.json`):** Lakukan wawancara celah mikro (bila ada), isi 100% `dna` & `directives` secara mendalam, lalu uji dengan `validate_manifest.py` $\rightarrow$ **Hard Stop #1**.
+2. **Langkah 2 — Eksekusi 3 Skrip Mesin (< 1 Detik, 100% Verbatim Lossless):** Jalankan berurutan `render_constitution.py` (merender 15–18 berkas `.agents/rules/*.md` & `.agents/skills/*/SKILL.md` langsung dari blueprint), `copy_static_assets.py` (salinan SHA-256 `references/` & `scripts/`), dan `validate_constitution.py --target-root "."` (**Wajib Exit Code 0** — 8 Invariant Antigravity) $\rightarrow$ **Hard Stop #2**.
+3. **Langkah 3 — 2 Berkas Kustom Non-Template:** Cetak `.agents/mcp_config.json` & `ONBOARDING.md`, serta pastikan `PRD.md` & `DEVELOPMENT_ROADMAP.md` hasil Fase 2.4 lengkap di root $\rightarrow$ **Tahap 5 Selesai!**
+*(Rujuk `references/physical_injection_spec.md` untuk skema manifest, 5 Dimensi Enterprise, dan perintah 3 skrip deterministik).*

@@ -1,0 +1,333 @@
+#!/usr/bin/env python3
+"""
+render_constitution.py
+Deterministik Blueprint Renderer Engine untuk FORGE Constitution (Pure Stdlib, 0 pip install).
+
+Kegunaan:
+Merender seluruh berkas konstitusi (`.agents/rules/*.md` dan `.agents/skills/*/SKILL.md`)
+dari `blueprints/*.template.md` menggunakan `.agents/forge_manifest.json` secara:
+1. 100% Verbatim Lossless pada seluruh zona statis (0% LLM summarization bias / truncation).
+2. Otomatis memelihara indentasi Markdown saat menyuntikkan blok `<!-- GENERATION_DIRECTIVE: ... -->`.
+3. Otomatis mempreservasi zona kustom lokal (`ADR_LOG`, `DDR_LOG`) saat mode `--update` (`/forge-update`).
+4. 100% bebas UTF-8 BOM, 100% menghormati Strict Official YAML Frontmatter pada `.agents/rules/*.md`.
+5. Fail-Fast: menolak menulis ke disk jika ada variabel `dna` atau `directives` yang hilang/kosong.
+
+Contoh Pemakaian:
+  python render_constitution.py --target-root "." --profile fullstack
+  python render_constitution.py --target-root "." --profile fe --dry-run
+  python render_constitution.py --target-root "." --profile be --update --only master_rules.template.md audit.template.md
+"""
+
+import argparse
+import datetime
+import json
+import os
+import re
+import sys
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
+# Pemetaan lengkap 18 blueprint -> (path target lokal, tag profil, jenis)
+# Tag profil: "all" (semua proyek), "fe" (khusus fe & fullstack)
+BLUEPRINT_MAP = [
+    ("00-router.template.md", ".agents/rules/00-router.md", "all", "rule"),
+    ("master_rules.template.md", ".agents/rules/MASTER_RULES.md", "all", "rule"),
+    ("persona_mentor.template.md", ".agents/rules/PERSONA_MENTOR.md", "all", "rule"),
+    ("meta_rules.template.md", ".agents/rules/META_RULES.md", "all", "rule"),
+    ("architecture.template.md", ".agents/rules/ARCHITECTURE.md", "all", "rule"),
+    ("design.template.md", ".agents/rules/DESIGN.md", "fe", "rule"),
+    ("git_workflow.template.md", ".agents/rules/GIT_WORKFLOW.md", "all", "rule"),
+    ("edeate.template.md", ".agents/skills/project-edeate/SKILL.md", "all", "skill"),
+    ("grill-me.template.md", ".agents/skills/project-grill-me/SKILL.md", "all", "skill"),
+    ("plan.template.md", ".agents/skills/project-plan/SKILL.md", "all", "skill"),
+    ("prototype.template.md", ".agents/skills/project-prototype/SKILL.md", "fe", "skill"),
+    ("tdd.template.md", ".agents/skills/project-tdd/SKILL.md", "all", "skill"),
+    ("execute.template.md", ".agents/skills/project-execute/SKILL.md", "all", "skill"),
+    ("audit.template.md", ".agents/skills/project-audit/SKILL.md", "all", "skill"),
+    ("debug.template.md", ".agents/skills/project-debug/SKILL.md", "all", "skill"),
+    ("epic_persistence.template.md", ".agents/skills/project-epic-persistence/SKILL.md", "all", "skill"),
+    ("explore.template.md", ".agents/skills/project-explore/SKILL.md", "all", "skill"),
+    ("ship.template.md", ".agents/skills/project-ship/SKILL.md", "all", "skill"),
+]
+
+PRESERVED_ZONES = {
+    "architecture.template.md": [("<!-- ADR_LOG_START -->", "<!-- ADR_LOG_END -->")],
+    "design.template.md": [("<!-- DDR_LOG_START -->", "<!-- DDR_LOG_END -->")],
+}
+
+DIRECTIVE_RE = re.compile(
+    r"(?m)^([ \t]*)<!--\s*GENERATION_DIRECTIVE:\s*([A-Z0-9_]+)\b.*?-->",
+    re.DOTALL,
+)
+VAR_RE = re.compile(r"\{\{([A-Z0-9_]+)\}\}")
+
+
+def active_tags(profile):
+    return {"all", "fe"} if profile in ("fe", "fullstack") else {"all"}
+
+
+def indent_block(text, indent):
+    text = text.strip("\r\n")
+    if not indent:
+        return text
+    out = []
+    for ln in text.splitlines():
+        if ln.strip():
+            # Jangan dobel-indent bila sudah dimulai dengan indent yang sama
+            out.append(ln if ln.startswith(indent) else indent + ln)
+        else:
+            out.append("")
+    return "\n".join(out)
+
+
+def extract_zone(content, start_tag, end_tag):
+    pattern = re.compile(re.escape(start_tag) + r"(.*?)" + re.escape(end_tag), re.DOTALL)
+    m = pattern.search(content)
+    return m.group(1) if m else None
+
+
+def inject_zone(content, start_tag, end_tag, inner_text):
+    pattern = re.compile(re.escape(start_tag) + r"(.*?)" + re.escape(end_tag), re.DOTALL)
+    return pattern.sub(lambda _: f"{start_tag}{inner_text}{end_tag}", content, count=1)
+
+
+def apply_update_timestamp(rendered, kind, updated_at):
+    if kind == "rule":
+        # Update komentar <!-- forge_meta: ... --> tepat di bawah YAML frontmatter (0 unknown YAML keys!)
+        def _upd_meta(m):
+            tag = m.group(0)
+            if 'updated_at="' in tag:
+                return re.sub(r'updated_at="[^"]*"', f'updated_at="{updated_at}"', tag)
+            return tag.replace(" -->", f' updated_at="{updated_at}" -->')
+
+        return re.sub(r"<!--\s*forge_meta:.*?-->", _upd_meta, rendered, count=1)
+    else:
+        # Untuk SKILL.md, sisipkan updated_at tepat di bawah forged_at pada frontmatter
+        if re.search(r"^updated_at:", rendered, flags=re.M):
+            return re.sub(r'^updated_at:.*$', f'updated_at: "{updated_at}"', rendered, count=1, flags=re.M)
+        return re.sub(
+            r'^(forged_at:\s*.*)$',
+            lambda m: f'{m.group(1)}\nupdated_at: "{updated_at}"',
+            rendered,
+            count=1,
+            flags=re.M,
+        )
+
+
+def render_single(bp_name, bp_path, dst_path, kind, manifest, global_version, update_mode, today):
+    template = open(bp_path, "r", encoding="utf-8").read().replace("\r\n", "\n")
+
+    dna = manifest.get("dna") or {}
+    directives = manifest.get("directives") or {}
+
+    meta_vars = {
+        "FORGE_VERSION": global_version or str(manifest.get("forge_version", "")),
+        "FORGED_AT": str(manifest.get("forged_at") or today),
+        "PROJECT_NAME": str(manifest.get("project_name") or ""),
+    }
+
+    missing_vars = []
+    missing_dirs = []
+
+    # 1. Substitusi blok <!-- GENERATION_DIRECTIVE: ... -->
+    def _replace_dir(match):
+        indent = match.group(1)
+        dname = match.group(2)
+        val = directives.get(dname)
+        if val is None or not str(val).strip():
+            missing_dirs.append(dname)
+            return match.group(0)
+        return indent_block(str(val), indent)
+
+    rendered = DIRECTIVE_RE.sub(_replace_dir, template)
+
+    # 2. Substitusi variabel {{VAR}}
+    def _replace_var(match):
+        vname = match.group(1)
+        if vname in meta_vars:
+            val = meta_vars[vname]
+        else:
+            val = dna.get(vname)
+        if val is None or not str(val).strip():
+            missing_vars.append(vname)
+            return match.group(0)
+        return str(val)
+
+    rendered = VAR_RE.sub(_replace_var, rendered)
+
+    # 3. Preservasi zona kustom (ADR_LOG / DDR_LOG) jika file tujuan sudah ada di disk
+    preserved = []
+    if os.path.isfile(dst_path) and bp_name in PRESERVED_ZONES:
+        existing = open(dst_path, "r", encoding="utf-8", errors="replace").read().replace("\r\n", "\n")
+        for start_tag, end_tag in PRESERVED_ZONES[bp_name]:
+            inner = extract_zone(existing, start_tag, end_tag)
+            if inner is not None and inner.strip():
+                rendered = inject_zone(rendered, start_tag, end_tag, inner)
+                preserved.append(start_tag.strip("<!- >"))
+
+    # 4. Timestamp update bila mode --update
+    if update_mode:
+        rendered = apply_update_timestamp(rendered, kind, today)
+
+    # Pastikan diakhiri newline tunggal
+    if not rendered.endswith("\n"):
+        rendered += "\n"
+
+    return rendered, sorted(set(missing_vars)), sorted(set(missing_dirs)), preserved
+
+
+def render_all(forge_root, target_root, profile, manifest_path=None, only=None, update_mode=False, dry_run=False):
+    mpath = manifest_path or os.path.join(target_root, ".agents", "forge_manifest.json")
+    if not os.path.isfile(mpath):
+        return {"ok": False, "error": f"MANIFEST_NOT_FOUND: {mpath}", "rendered": [], "missing": []}
+
+    try:
+        manifest = json.load(open(mpath, "r", encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        return {"ok": False, "error": f"MANIFEST_INVALID_JSON: {e}", "rendered": [], "missing": []}
+
+    plugin_json = os.path.join(forge_root, "plugin.json")
+    global_version = None
+    if os.path.isfile(plugin_json):
+        try:
+            global_version = json.load(open(plugin_json, "r", encoding="utf-8")).get("version")
+        except Exception:
+            global_version = None
+
+    tags = active_tags(profile)
+    only_set = set(only) if only else None
+    today = datetime.date.today().isoformat()
+
+    staged = []
+    missing_report = []
+
+    for bp_name, dst_rel, tag, kind in BLUEPRINT_MAP:
+        if tag not in tags:
+            continue
+        if only_set is not None and bp_name not in only_set:
+            continue
+        bp_path = os.path.join(forge_root, "blueprints", bp_name)
+        dst_path = os.path.join(target_root, dst_rel)
+        if not os.path.isfile(bp_path):
+            missing_report.append({"blueprint": bp_name, "error": f"BLUEPRINT_NOT_FOUND: {bp_path}"})
+            continue
+
+        rendered, m_vars, m_dirs, preserved = render_single(
+            bp_name, bp_path, dst_path, kind, manifest, global_version, update_mode, today
+        )
+        if m_vars or m_dirs:
+            missing_report.append({
+                "blueprint": bp_name,
+                "missing_dna": m_vars,
+                "missing_directives": m_dirs,
+            })
+        else:
+            staged.append((bp_name, dst_rel, dst_path, kind, rendered, preserved))
+
+    # Strict Fail-Fast: JANGAN menulis berkas setengah jadi jika ada variabel/directive kurang!
+    if missing_report:
+        return {
+            "ok": False,
+            "error": "MISSING_MANIFEST_FIELDS",
+            "profile": profile,
+            "missing": missing_report,
+            "rendered": [],
+        }
+
+    results = []
+    for bp_name, dst_rel, dst_path, kind, content, preserved in staged:
+        if not dry_run:
+            os.makedirs(os.path.dirname(dst_path), exist_ok=True)
+            with open(dst_path, "w", encoding="utf-8", newline="\n") as f:
+                f.write(content)
+        results.append({
+            "blueprint": bp_name,
+            "target": dst_rel,
+            "kind": kind,
+            "bytes": len(content.encode("utf-8")),
+            "preserved_zones": preserved,
+            "status": "DRY_RUN" if dry_run else "RENDERED_LOSSLESS",
+        })
+
+    return {
+        "ok": True,
+        "profile": profile,
+        "version": global_version or manifest.get("forge_version"),
+        "count": len(results),
+        "rendered": results,
+        "missing": [],
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="FORGE Deterministic Blueprint Renderer (100% Verbatim Lossless, Pure Stdlib)."
+    )
+    parser.add_argument(
+        "--forge-root",
+        default=os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..")),
+        help="Path ke root direktori repositori FORGE global",
+    )
+    parser.add_argument("--target-root", required=True, help="Path ke root direktori proyek target")
+    parser.add_argument(
+        "--profile",
+        choices=["fe", "be", "fullstack", "minimal"],
+        required=True,
+        help="Profil stack proyek: fe, be, fullstack, atau minimal",
+    )
+    parser.add_argument("--manifest", help="Path kustom ke forge_manifest.json (opsional)")
+    parser.add_argument(
+        "--only",
+        nargs="+",
+        help="Render hanya daftar nama blueprint tertentu (mis. untuk /forge-update Targeted Invalidation)",
+    )
+    parser.add_argument(
+        "--update",
+        action="store_true",
+        help="Mode /forge-update: sisipkan timestamp updated_at secara aman & preservasi ADR/DDR log",
+    )
+    parser.add_argument("--dry-run", action="store_true", help="Validasi & simulasi render tanpa menulis ke disk")
+    parser.add_argument("--json", action="store_true", help="Output format JSON")
+    args = parser.parse_args()
+
+    report = render_all(
+        forge_root=args.forge_root,
+        target_root=args.target_root,
+        profile=args.profile,
+        manifest_path=args.manifest,
+        only=args.only,
+        update_mode=args.update,
+        dry_run=args.dry_run,
+    )
+
+    if args.json:
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+        sys.exit(0 if report["ok"] else 1)
+
+    if not report["ok"]:
+        print(f"**Vonis Render Konstitusi ({args.profile.upper()}): ❌ GAGAL ({report.get('error')})**\n")
+        for m in report.get("missing", []):
+            print(f"  - 🚨 `{m['blueprint']}`:")
+            if m.get("error"):
+                print(f"      {m['error']}")
+            if m.get("missing_dna"):
+                print(f"      DNA kurang: {m['missing_dna']}")
+            if m.get("missing_directives"):
+                print(f"      Directives kurang: {m['missing_directives']}")
+        print("\n💡 Lengkapi entri di `.agents/forge_manifest.json` terlebih dahulu lalu jalankan ulang.")
+        sys.exit(1)
+
+    mode_lbl = "DRY-RUN" if args.dry_run else "100% LOSSLESS RENDERED"
+    print(f"**Vonis Render Konstitusi ({args.profile.upper()} — FORGE v{report['version']}): ✅ {mode_lbl}**")
+    print(f"- Total Berkas Dirender: {report['count']}\n")
+    for item in report["rendered"]:
+        pz = f" [preserved: {', '.join(item['preserved_zones'])}]" if item["preserved_zones"] else ""
+        print(f"  - [{item['status']}] `{item['target']}` ({item['bytes']} B){pz}")
+    sys.exit(0)
+
+
+if __name__ == "__main__":
+    main()

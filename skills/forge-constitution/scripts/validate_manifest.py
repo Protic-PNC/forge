@@ -16,19 +16,33 @@ import sys
 import os
 import json
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
 REQUIRED_ROOT_KEYS = ['forge_version', 'project_name', 'dna', 'directives']
 
 REQUIRED_DNA_KEYS = [
     'BUSINESS_DOMAIN_SUMMARY',
     'TECH_STACK_SUMMARY',
+    'ACTORS_AND_ROLES_DESCRIPTION',
     'SYSTEM_ARCHITECTURE_APPROACH',
+    'FRONTEND_BACKEND_SEPARATION_STRATEGY',
+    'SECURITY_AND_AUTHENTICATION_STRATEGY',
+    'BUSINESS_GAPS_AND_RESOLUTIONS',
+    'INFRASTRUCTURE_AND_3RD_PARTY_INTEGRATIONS',
     'TDD_STRICTNESS_DECISION',
-    'CODE_AUDIT_STRICTNESS_DECISION'
+    'CODE_AUDIT_STRICTNESS_DECISION',
+    'GIT_BRANCHING_STRATEGY_DECISION',
+    'PULL_REQUEST_APPROVAL_POLICY',
 ]
 
 CORE_CONSTITUTION_FILES = [
+    '00-router.md',
     'ARCHITECTURE.md',
     'MASTER_RULES.md',
+    'PERSONA_MENTOR.md',
     'META_RULES.md',
     'GIT_WORKFLOW.md'
 ]

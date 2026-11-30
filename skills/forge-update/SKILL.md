@@ -11,11 +11,10 @@ description: >-
 > **PERAN UTAMA ANDA (AI): THE DECLARATIVE RE-RENDER ENGINE**
 > Anda adalah mesin sinkronisasi presisi tinggi. Tugas Anda adalah memperbarui "hukum operasional" repositori ini agar selaras dengan rilis terbaru Forge global, **TANPA** mengandalkan ingatan obrolan yang rapuh dan **TANPA** menimpa keputusan DNA proyek.
 >
-> **3 PILAR ARSITEKTUR DECLARATIVE RE-RENDER:**
+> **3 PILAR ARSITEKTUR DETERMINISTIC DECLARATIVE RE-RENDER (WAJIB PYTHON 3.8+):**
 > 1. **Zero Memory Burden:** AI DILARANG menebak atau menahan DNA proyek di memori obrolan. Sumber kebenaran tunggal (*Single Source of Truth*) DNA proyek adalah berkas fisik `.agents/forge_manifest.json` di disk.
-> 2. **Targeted Invalidation (Hemat Token 70%+):** AI TIDAK BOLEH membaca atau menyentuh semua blueprint. AI HANYA memproses berkas yang terdaftar di `releases` dalam `plugin.json` Forge global.
-> 3. **Declarative Re-render (Git Menghitung Diff):** AI TIDAK PERLU membandingkan teks baris demi baris. AI cukup mengambil blueprint terbaru, menyuntikkan DNA dari manifest, dan menulis ulang berkas. Biarkan Git yang menyajikan garis hijau/merah bagi developer!
-> 4. **Isolasi 1 Berkas per Respons:** AI DILARANG mencetak lebih dari satu berkas per giliran untuk menjamin perhatian (*attention*) LLM tetap 100% prima dan bebas *summarization bias*.
+> 2. **Targeted Invalidation (Hemat Token 85%+):** AI HANYA merender berkas blueprint yang terdaftar di rentang `releases` dalam `plugin.json` Forge global menggunakan `--only`.
+> 3. **Deterministic Python Engine (`render_constitution.py` + `copy_static_assets.py` + `validate_constitution.py`):** Seluruh penulisan ulang berkas blueprint, preservasi zona kustom (`ADR_LOG`/`DDR_LOG`), dan penyalinan aset statis SHA-256 dieksekusi oleh mesin Python dalam `< 1 detik` (**0% *summarization bias*, 0× mengetik `"lanjut"` berpuluh kali!**). AI **DILARANG** mengetik ulang blueprint secara manual via `write_file`. Biarkan Git yang menyajikan diff!
 >
 > 🛑 **HARD STOP MACRO:** Di setiap akhir respons Anda (setiap kali selesai merender 1 fase/aksi), Anda WAJIB mencetak persis kalimat ini:
 > `[TUGAS AI BERHENTI DI SINI. DILARANG MERENDER FASE SELANJUTNYA SEBELUM ADA BALASAN USER]`
@@ -143,30 +142,28 @@ description: >-
 
 ---
 
-## ⚡ FASE 3: ISOLATED DECLARATIVE RE-RENDER LOOP (1 File per Response)
+## ⚡ FASE 3: DETERMINISTIC ENGINE RE-RENDER (2 Langkah — Wajib Python 3.8+, Tanpa Fallback LLM)
 
-**Prinsip Kerja:**
-AI memproses berkas yang terdampak **SATU PER SATU PER RESPONS**. 
-Di setiap iterasi:
-1. Baca berkas template terbaru dari direktori global: `blueprints/{{NAMA_BLUEPRINT}}`.
-   - **🔒 Pengecualian Aset Statis Murni (`references/*` & `scripts/*` — HARAM `write_file`!):** Untuk berkas statis di `blueprints/references/` maupun `skills/forge-constitution/scripts/`, AI **DILARANG KERAS** mengetiknya ulang via `write_file`! AI **WAJIB** menyalinnya secara bit-for-bit menggunakan skrip deterministik SHA-256:
-     `python "$LOCALAPPDATA/hermes/forge/skills/forge-constitution/scripts/copy_static_assets.py" --target-root "." --profile <fe|be|fullstack|minimal>` (atau perintah `cp`/`Copy-Item` + cek hash bila hanya 1 file).
-2. **Preservasi Zona Kustom (Anti-Data Loss):**
-   Jika berkas target lokal sudah ada di disk, AI **WAJIB** memeriksa apakah berkas tersebut memuat zona riwayat dinamis (misalnya `<!-- ADR_LOG_START -->` hingga `<!-- ADR_LOG_END -->` pada `ARCHITECTURE.md`, atau `<!-- DDR_LOG_START -->` hingga `<!-- DDR_LOG_END -->` pada `DESIGN.md`). Jika ada entri catatan yang dibuat developer/tim di dalamnya, ekstrak dan simpan teks tersebut agar tidak hilang saat ditimpa (serta pertahankan hasil kalibrasi `DESIGN_SYSTEM_FOUNDATION` dari manifest lokal).
-3. **Penanganan Celah Variabel & Directive Baru (`[BERKAS BARU]` MAUPUN `[PEMBARUAN]`):**
-   Pada **SETIAP berkas** yang dirender (baik `[BERKAS BARU]` maupun `[PEMBARUAN]`):
-   - AI **WAJIB** memeriksa apakah template memuat placeholder variabel `{{VAR}}` atau tag `<!-- GENERATION_DIRECTIVE: NAMA_DIRECTIVE ... -->` yang **belum terdaftar** di dalam `dna` atau `directives` `.agents/forge_manifest.json` lokal.
-   - **Jalur Cepat (Derivasi dari DNA Eksisting):** Jika directive baru tersebut dapat diturunkan langsung secara objektif dari `dna.TECH_STACK_SUMMARY` dan `dna.BUSINESS_DOMAIN_SUMMARY` di manifest lokal (misal: `EXECUTE_PROACTIVE_TRIGGERS`, `PLAN_PROACTIVE_TRIGGERS`, `AUDIT_PROACTIVE_TRIGGERS`), AI merumuskan draf nilainya secara proporsional sesuai stack proyek, menyajikan drafnya dalam 1 konfirmasi singkat kepada developer, lalu menyimpannya ke `directives` di `.agents/forge_manifest.json`.
-   - **Jalur Micro-Interview (Butuh Keputusan Baru):** Jika variabel/directive membutuhkan keputusan kebijakan baru yang tidak ada di `dna` manifest, AI **WAJIB BERHENTI** dan mengajukan 1 pertanyaan wawancara terarah (disertai 2–3 spektrum opsi + rekomendasi) kepada developer. Setelah disetujui, simpan nilai tersebut ke `.agents/forge_manifest.json` sebelum melanjutkan render.
-4. Baca data dari `.agents/forge_manifest.json` (lokal):
-   - **Metadata Versi & Frontmatter Resmi Antigravity:**
-     - **Khusus Berkas Rule (`.agents/rules/*.md`):** Pertahankan **100% utuh** YAML frontmatter resmi (`trigger:` & `description:` — **DILARANG** menyisipkan `updated_at:` atau key non-resmi lain ke dalam blok YAML frontmatter agar tidak di-*silently discard* Antigravity!). Substitusikan variabel pada baris komentar `<!-- forge_meta: version="{{GLOBAL_VERSION}}" forged_at="{{FORGED_AT_DARI_MANIFEST}}" updated_at="{{TANGGAL_HARI_INI}}" project="{{PROJECT_NAME_DARI_MANIFEST}}" -->` tepat di bawah `---`.
-     - **Khusus Berkas Skill (`.agents/skills/*/SKILL.md`):** Substitusikan `{{FORGE_VERSION}}` $\rightarrow$ `{{GLOBAL_VERSION}}`, `{{FORGED_AT}}` $\rightarrow$ `{{FORGED_AT_DARI_MANIFEST}}`, `{{PROJECT_NAME}}` $\rightarrow$ `{{PROJECT_NAME_DARI_MANIFEST}}`, dan sisipkan `updated_at: "{{TANGGAL_HARI_INI}}"` tepat di bawah `forged_at`.
-   - Variabel `dna`: substitusikan langsung ke seluruh placeholder `{{VAR}}` di template.
-   - Blok `directives`: gantikan blok `<!-- GENERATION_DIRECTIVE: NAMA_DIRECTIVE ... -->` dengan konten string yang tersimpan di field `directives.NAMA_DIRECTIVE` manifest.
-   - Zona Kustom yang diekstrak: tempelkan kembali ke dalam blok tag yang sesuai (misal di antara `<!-- ADR_LOG_START -->` dan `<!-- ADR_LOG_END -->`).
-5. Tulis atau buat berkas target di disk lokal (misal: `.agents/rules/MASTER_RULES.md`).
-6. Berikan laporan bahwa berkas tersebut telah selesai dirender, lalu minta konfirmasi developer sebelum melanjutkan ke berkas berikutnya dalam antrean.
+**Prasyarat Mutlak:** Pastikan `python --version` (3.8+) berjalan. Jika belum terpasang, **BERHENTI** dan pandu instalasi Python dulu (`winget install Python.Python.3.12` / `brew install python3`).
+
+### Langkah 3A — Gap Check & Pengayaan `.agents/forge_manifest.json` (Dry-Run Fail-Fast)
+1. Jalankan dry-run renderer terhadap daftar blueprint `.template.md` yang terdampak (tentukan `<PROFILE>` = `fe` | `be` | `fullstack` | `minimal` dari `dna.TECH_STACK_SUMMARY`):
+   ```bash
+   python "<FORGE_ROOT>/skills/forge-constitution/scripts/render_constitution.py" --target-root "." --profile <PROFILE> --update --dry-run --only <bp_1.template.md> <bp_2.template.md> ...
+   ```
+2. **Jika dry-run melaporkan `MISSING_MANIFEST_FIELDS` (variabel `dna` atau `directives` baru belum ada di manifest lokal):**
+   - **Jalur Cepat (Derivasi dari DNA Eksisting):** Jika directive baru dapat diturunkan langsung secara objektif dari `dna.TECH_STACK_SUMMARY` & `dna.BUSINESS_DOMAIN_SUMMARY` (misal: `PLAN/EXECUTE/AUDIT_PROACTIVE_TRIGGERS`), rumuskan draf nilainya secara mendalam, sajikan 1 konfirmasi singkat ke developer, lalu simpan ke `.agents/forge_manifest.json`.
+   - **Jalur Micro-Interview:** Jika variabel membutuhkan keputusan kebijakan baru (misal `VISUAL_BRAND_TONE`), ajukan 1 pertanyaan terarah lalu simpan jawabannya ke `.agents/forge_manifest.json`.
+3. Jika dry-run sudah `✅ DRY-RUN` Exit 0, langsung lanjut ke Langkah 3B!
+
+### Langkah 3B — Eksekusi Mesin 100% Lossless (< 1 Detik, 0× `"Lanjut"` Berulang!)
+Jalankan 2 perintah deterministik berikut (otomatis menjaga zona `<!-- ADR_LOG_START -->` & `<!-- DDR_LOG_START -->`, menjaga Strict Official YAML Frontmatter pada `.agents/rules/*.md`, dan menyalin aset statis `references/*` & `scripts/*` berverifikasi SHA-256):
+```bash
+python "<FORGE_ROOT>/skills/forge-constitution/scripts/render_constitution.py" --target-root "." --profile <PROFILE> --update --only <bp_1.template.md> <bp_2.template.md> ...
+python "<FORGE_ROOT>/skills/forge-constitution/scripts/copy_static_assets.py" --target-root "." --profile <PROFILE>
+```
+*(Jika rentang rilis hanya memperbarui aset statis `references/*`/`scripts/*` tanpa `.template.md`, cukup jalankan `copy_static_assets.py` saja).*
+AI **DILARANG KERAS** menulis ulang berkas blueprint atau aset statis secara manual via `write_file`!
 
 `[TUGAS AI BERHENTI DI SINI. DILARANG MERENDER FASE SELANJUTNYA SEBELUM ADA BALASAN USER]`
 
@@ -210,5 +207,5 @@ Setelah seluruh berkas terdampak selesai dirender ulang:
 |:---|:---|:---|
 | **Menebak DNA dari Riwayat Chat** | Halusinasi variabel, salah nama DB/stack | Wajib membaca data murni dari `.agents/forge_manifest.json` |
 | **Membaca Seluruh Blueprint Sekaligus** | Menghabiskan token, memicu *lost in the middle* | Wajib hanya membaca blueprint yang ada di daftar `updated_blueprints` rilis |
-| **Mencetak Lebih dari 1 File per Turn** | *Summarization bias*, AI memotong tabel SOP | Wajib Hard Stop setelah mencetak 1 berkas dan menunggu konfirmasi |
+| **Mengetik Ulang Blueprint via `write_file`** | *Summarization bias*, typo frontmatter, 20–34× `"lanjut"` manual | Wajib gunakan `render_constitution.py` & `copy_static_assets.py` (Python 3.8+) |
 | **Menyentuh Berkas Non-Blueprint** | Menimpa PRD, Roadmap, Onboarding, atau MCP config | DILARANG menyentuh `PRD.md`, `DEVELOPMENT_ROADMAP.md`, `ONBOARDING.md`, atau `mcp_config.json` |

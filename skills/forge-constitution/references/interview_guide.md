@@ -203,5 +203,5 @@ Saat melangkah ke Tahap 4, AI **WAJIB** membuka dengan orientasi 4 dimensi:
 - **Pertanyaan Keputusan:** Tanyakan: *"Apakah Anda ingin saya membuatkan file `ONBOARDING.md` nantinya, yang berisi panduan copy-paste langkah demi langkah bagi tim tentang verifikasi Python 3.8+, setup LSP, MCP, serta kakas spesifik stack proyek kita untuk dieksekusi langsung di Epik 0?"*
 
 **Fase 4.5: Penguncian Komitmen (The Architect's Oath)**
-- **Aksi:** Rangkum seluruh kesepakatan (Tahap 1-4). Tegaskan bahwa kedisiplinan ini akan mengunci repositori.
-- **Pertanyaan Keputusan:** *"Apakah Anda siap memberikan otorisasi kepada saya untuk memulai TAHAP 5 (Injeksi Fisik), di mana saya akan menciptakan seluruh file konstitusi dan onboarding secara nyata ke repositori Anda?"*
+- **Aksi:** Rangkum seluruh kesepakatan (Tahap 1-4). Tegaskan bahwa kedisiplinan ini akan mengunci repositori, dan jelaskan bahwa **Tahap 5 kini berjalan cepat hanya dalam 3 langkah deterministik** menggunakan mesin Python 3.8+ (*0 `pip install`*, 100% bebas *summarization bias*, tanpa harus mengetik `"lanjut"` 20 kali).
+- **Pertanyaan Keputusan:** *"Apakah Anda siap memberikan otorisasi kepada saya untuk memulai TAHAP 5 (Injeksi Fisik Deterministik 3-Langkah), di mana saya akan menyusun `.agents/forge_manifest.json` lalu merender seluruh konstitusi, skill, dan `ONBOARDING.md` secara presisi ke repositori Anda?"*
