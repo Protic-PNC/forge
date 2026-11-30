@@ -1,8 +1,8 @@
 ---
-forge_version: "{{FORGE_VERSION}}"
-forged_at: "{{FORGED_AT}}"
-project_name: "{{PROJECT_NAME}}"
+trigger: model_decision
+description: "Load whenever creating or naming Git branches, committing changes, opening Pull Requests, enforcing main branch protection, or checking PR approval and merge policies for {{PROJECT_NAME}}."
 ---
+<!-- forge_meta: version="{{FORGE_VERSION}}" forged_at="{{FORGED_AT}}" project="{{PROJECT_NAME}}" -->
 # GIT WORKFLOW PROTOCOL: {{PROJECT_NAME}}
 
 > Dokumen ini mendikte bagaimana kode dikelola, diamankan, dan digabungkan oleh tim di repositori ini.

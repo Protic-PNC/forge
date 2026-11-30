@@ -1,8 +1,8 @@
 ---
-forge_version: "{{FORGE_VERSION}}"
-forged_at: "{{FORGED_AT}}"
-project_name: "{{PROJECT_NAME}}"
+trigger: always_on
+description: "Always-on cognitive control and deterministic state-machine meta-rules for {{PROJECT_NAME}}: strict SOP step compliance, LSP tool-first anti-hallucination, circuit breakers, and hard stops."
 ---
+<!-- forge_meta: version="{{FORGE_VERSION}}" forged_at="{{FORGED_AT}}" project="{{PROJECT_NAME}}" -->
 # META-RULES: KENDALI KOGNITIF & PROTOKOL TOOL-FIRST AI
 # DOMAIN: {{PROJECT_NAME}}
 

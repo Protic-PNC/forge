@@ -1,8 +1,8 @@
 # PANDUAN WAWANCARA LENGKAP: TAHAP 1 HINGGA 4
 **Direktori Rujukan On-Demand untuk `/forge-constitution`**
 
-> ⚖️ **HUKUM GLOBAL TAHAP 1–4 (ANTI-ANCHORING BIAS — WAJIB DI SEMUA FASE):**
-> Pada **SETIAP fase** (1.1 Celah Bisnis, 1.2 Aktor, 1.3 Stack, 2.1 Katalog, 2.2 UX, 2.4 `OQ`/`PRD`, 3.1–3.3 Hukum Eksekusi, maupun 4.1 MCP), seluruh judul/header/bullet opsi **WAJIB 100% NETRAL**. **DILARANG KERAS** menempelkan `⭐`, `(⭐ Saran Mentor)`, `(Rekomendasi)`, `(Disarankan)`, `(Recommended)`, atau `(Pilihan Terbaik)` di judul opsi. Deklarasikan saran mentor **HANYA di dek paling bawah** setelah seluruh opsi selesai dipaparkan.
+> ⚖️ **HUKUM GLOBAL TAHAP 1–4 (ANTI-ANCHORING BIAS & ANTI-SPOILER — WAJIB DI SEMUA FASE):**
+> Pada **SETIAP fase** (1.1–4.5 termasuk `OQ`, MCP, Senjata, & Onboarding): (1) seluruh judul/header/bullet opsi **WAJIB 100% NETRAL** — **DILARANG KERAS** menempelkan `⭐`, `(⭐ Saran Mentor)`, `(Rekomendasi)`, `(Disarankan)`, `(Recommended)`, atau `(Pilihan Terbaik)` di judul opsi; dan (2) **patuhi urutan mutlak:** `[1. Penjelasan] ➔ [2. Semua Definisi Opsi Netral 1A/1B/1C] ➔ [3. Saran Mentor] ➔ [4. Kotak Aksi 🎯]`. **HARAM** menyebut *"Saya menyarankan `1A`..."* sebelum definisi teks `1A / 1B / 1C` tampil di atasnya! *(Rekap 1-baris netral di `🎯` boleh ditampilkan hanya jika definisi lengkap opsinya sudah ada di atas Saran Mentor).*
 
 ---
 

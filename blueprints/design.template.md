@@ -1,8 +1,8 @@
 ---
-forge_version: "{{FORGE_VERSION}}"
-forged_at: "{{FORGED_AT}}"
-project_name: "{{PROJECT_NAME}}"
+trigger: model_decision
+description: "Load whenever designing UI layouts, styling CSS/Tailwind/Flutter themes, selecting color tokens, typography, spacing, running /prototype, auditing visual UI quality, or recording Design Decision Records (DDR) for {{PROJECT_NAME}}."
 ---
+<!-- forge_meta: version="{{FORGE_VERSION}}" forged_at="{{FORGED_AT}}" project="{{PROJECT_NAME}}" -->
 # DESIGN CONSTITUTION: {{PROJECT_NAME}}
 
 > 🎨 **KONSTITUSI VISUAL TUNGGAL PROYEK (KHUSUS FRONTEND / FULLSTACK)**

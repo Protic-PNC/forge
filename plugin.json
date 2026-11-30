@@ -1,12 +1,24 @@
 {
   "name": "forge-constitution",
   "description": "Enterprise Constitution Scaffolder Plugin",
-  "version": "2.1.1",
+  "version": "2.2.0",
   "skills": [
     "forge-constitution",
     "forge-update"
   ],
   "releases": {
+    "2.2.0": {
+      "updated_blueprints": [
+        "00-router.template.md",
+        "master_rules.template.md",
+        "persona_mentor.template.md",
+        "meta_rules.template.md",
+        "architecture.template.md",
+        "git_workflow.template.md",
+        "design.template.md"
+      ],
+      "summary": "Pembaruan Kritis v2.2.0 (Antigravity Native Rules Compliance — Opsi R1 + Validator 8-Invariant + Anti-Spoiler Urutan 4-Lapis): (1) Menutup bug silent-discard Google Antigravity pada seluruh 7 berkas .agents/rules/*.md dengan menerapkan Strict Official YAML Frontmatter (trigger: + description: saja, memindahkan metadata FORGE ke komentar <!-- forge_meta: ... --> di bawah ---): 4 berkas always_on (00-router, MASTER_RULES, PERSONA_MENTOR, META_RULES) dan 3 berkas model_decision (ARCHITECTURE, GIT_WORKFLOW, DESIGN — menghemat ~9.7 KB beban Always-On secara native); (2) Menambahkan skrip validator deterministik pure-stdlib validate_constitution.py (8 Invariant: Zero UTF-8 BOM, Strict Official YAML Keys, Valid snake_case Trigger, Quoted Description, Zero Placeholder Bocor, <24 KB/file, <20k token always_on, Zero Nested Rules) yang wajib lulus Exit 0 di Langkah Akhir Tahap 5 /forge-constitution & Fase 4 /forge-update; (3) Menutup bug urutan Kasus B (Anti-Spoiler: dilarang menyebut saran kode opsi 1A/1B sebelum definisi teks opsinya tampil di atas Saran Mentor) sambil tetap mempertahankan rekap 1-baris netral di Kasus A."
+    },
     "2.1.1": {
       "updated_blueprints": [
         "persona_mentor.template.md",

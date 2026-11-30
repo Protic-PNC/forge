@@ -1,8 +1,8 @@
 ---
-forge_version: "{{FORGE_VERSION}}"
-forged_at: "{{FORGED_AT}}"
-project_name: "{{PROJECT_NAME}}"
+trigger: model_decision
+description: "Load whenever designing features, modifying core/database/auth/API/state architecture, checking system actors or third-party integrations, or recording Architecture Decision Records (ADR) for {{PROJECT_NAME}}."
 ---
+<!-- forge_meta: version="{{FORGE_VERSION}}" forged_at="{{FORGED_AT}}" project="{{PROJECT_NAME}}" -->
 # ARCHITECTURE BLUEPRINT: {{PROJECT_NAME}}
 
 > Dokumen ini memetakan rancangan makro sistem. Seluruh tiket dan fitur yang digarap melalui `/edeate` wajib berkiblat pada fondasi arsitektur di dokumen ini.

@@ -1,20 +1,20 @@
 ---
-forge_version: "{{FORGE_VERSION}}"
-forged_at: "{{FORGED_AT}}"
-project_name: "{{PROJECT_NAME}}"
+trigger: always_on
+description: "Always-on master constitution router for {{PROJECT_NAME}}. Directs AI to workspace skills in .agents/skills/, on-demand PRD.md, ARCHITECTURE.md, and DESIGN.md, and enforces Anti Yes-Man and MCP consent."
 ---
+<!-- forge_meta: version="{{FORGE_VERSION}}" forged_at="{{FORGED_AT}}" project="{{PROJECT_NAME}}" -->
 # KONSTITUSI SISTEM PENGEMBANGAN AI (GOOGLE ANTIGRAVITY)
 # DOMAIN: {{PROJECT_NAME}}
 
 Dokumen ini adalah hukum utama sistem bagi Agen AI di repositori ini. AI wajib mematuhi seluruh aturan di bawah ini secara pasif dan aktif pada setiap sesi percakapan.
 
 Dokumen Konstitusi Resmi yang saling mengikat:
-1. `.agents/rules/MASTER_RULES.md` (Hukum Arsitektur, Gating System, & Output Format — *HOW*)
-2. `.agents/rules/PERSONA_MENTOR.md` (Identitas Jiwa *Kakak Tingkat Senior*, 8 Hukum Pedagogi, & Kode Etik Mentor — *WHO*, Always-On)
-3. `.agents/rules/ARCHITECTURE.md` (Fakta DNA & Keputusan Arsitektur Kunci)
-4. `.agents/rules/GIT_WORKFLOW.md` (Hukum Version Control, Branch Isolasi, & SOP Kolaborasi Tim)
-5. `.agents/rules/META_RULES.md` (Kendali Kognitif, State-Machine Deterministik, & Tool-First Audit)
-6. `.agents/rules/DESIGN.md` *(Khusus Proyek FE / Fullstack — Konstitusi Visual 7 Pilar & DDR Log)*
+1. `.agents/rules/MASTER_RULES.md` (Hukum Arsitektur, Gating System, & Output Format — *HOW*, `always_on`)
+2. `.agents/rules/PERSONA_MENTOR.md` (Identitas Jiwa *Kakak Tingkat Senior*, 9 Hukum Pedagogi, & Kode Etik Mentor — *WHO*, `always_on`)
+3. `.agents/rules/META_RULES.md` (Kendali Kognitif, State-Machine Deterministik, & Tool-First Audit — `always_on`)
+4. `.agents/rules/ARCHITECTURE.md` (Fakta DNA & Keputusan Arsitektur Kunci — `model_decision`)
+5. `.agents/rules/GIT_WORKFLOW.md` (Hukum Version Control, Branch Isolasi, & SOP Kolaborasi Tim — `model_decision`)
+6. `.agents/rules/DESIGN.md` *(Khusus Proyek FE / Fullstack — Konstitusi Visual 7 Pilar & DDR Log — `model_decision`)*
 
 ---
 

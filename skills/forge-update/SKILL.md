@@ -159,11 +159,9 @@ Di setiap iterasi:
    - **Jalur Cepat (Derivasi dari DNA Eksisting):** Jika directive baru tersebut dapat diturunkan langsung secara objektif dari `dna.TECH_STACK_SUMMARY` dan `dna.BUSINESS_DOMAIN_SUMMARY` di manifest lokal (misal: `EXECUTE_PROACTIVE_TRIGGERS`, `PLAN_PROACTIVE_TRIGGERS`, `AUDIT_PROACTIVE_TRIGGERS`), AI merumuskan draf nilainya secara proporsional sesuai stack proyek, menyajikan drafnya dalam 1 konfirmasi singkat kepada developer, lalu menyimpannya ke `directives` di `.agents/forge_manifest.json`.
    - **Jalur Micro-Interview (Butuh Keputusan Baru):** Jika variabel/directive membutuhkan keputusan kebijakan baru yang tidak ada di `dna` manifest, AI **WAJIB BERHENTI** dan mengajukan 1 pertanyaan wawancara terarah (disertai 2–3 spektrum opsi + rekomendasi) kepada developer. Setelah disetujui, simpan nilai tersebut ke `.agents/forge_manifest.json` sebelum melanjutkan render.
 4. Baca data dari `.agents/forge_manifest.json` (lokal):
-   - Metadata Front-Matter (sudah ada di template):
-     - `{{FORGE_VERSION}}` ➔ `{{GLOBAL_VERSION}}`
-     - `{{FORGED_AT}}` ➔ `{{FORGED_AT_DARI_MANIFEST}}`
-     - `{{PROJECT_NAME}}` ➔ `{{PROJECT_NAME_DARI_MANIFEST}}`
-     - Sisipkan baris `updated_at: "{{TANGGAL_HARI_INI}}"` tepat di bawah `forged_at` pada blok front-matter.
+   - **Metadata Versi & Frontmatter Resmi Antigravity:**
+     - **Khusus Berkas Rule (`.agents/rules/*.md`):** Pertahankan **100% utuh** YAML frontmatter resmi (`trigger:` & `description:` — **DILARANG** menyisipkan `updated_at:` atau key non-resmi lain ke dalam blok YAML frontmatter agar tidak di-*silently discard* Antigravity!). Substitusikan variabel pada baris komentar `<!-- forge_meta: version="{{GLOBAL_VERSION}}" forged_at="{{FORGED_AT_DARI_MANIFEST}}" updated_at="{{TANGGAL_HARI_INI}}" project="{{PROJECT_NAME_DARI_MANIFEST}}" -->` tepat di bawah `---`.
+     - **Khusus Berkas Skill (`.agents/skills/*/SKILL.md`):** Substitusikan `{{FORGE_VERSION}}` $\rightarrow$ `{{GLOBAL_VERSION}}`, `{{FORGED_AT}}` $\rightarrow$ `{{FORGED_AT_DARI_MANIFEST}}`, `{{PROJECT_NAME}}` $\rightarrow$ `{{PROJECT_NAME_DARI_MANIFEST}}`, dan sisipkan `updated_at: "{{TANGGAL_HARI_INI}}"` tepat di bawah `forged_at`.
    - Variabel `dna`: substitusikan langsung ke seluruh placeholder `{{VAR}}` di template.
    - Blok `directives`: gantikan blok `<!-- GENERATION_DIRECTIVE: NAMA_DIRECTIVE ... -->` dengan konten string yang tersimpan di field `directives.NAMA_DIRECTIVE` manifest.
    - Zona Kustom yang diekstrak: tempelkan kembali ke dalam blok tag yang sesuai (misal di antara `<!-- ADR_LOG_START -->` dan `<!-- ADR_LOG_END -->`).
@@ -181,7 +179,9 @@ Setelah seluruh berkas terdampak selesai dirender ulang:
    Buka `.agents/forge_manifest.json` lokal dan perbarui:
    - `"forge_version"`: ubah ke `{{GLOBAL_VERSION}}`.
    - `"last_updated_at"`: isi dengan tanggal hari ini.
-2. **Git Handoff (Serahkan Diff ke Git):**
+2. **Gerbang Validasi Deterministik Antigravity (Wajib Exit 0):**
+   Jalankan `python "<FORGE_ROOT>/skills/forge-constitution/scripts/validate_constitution.py" --target-root "."` untuk memastikan 100% berkas `.agents/rules/*.md` & `.agents/skills/*/SKILL.md` lolos 8 invariant Antigravity (0 BOM, valid `trigger:`, 0 unknown YAML keys di rules, 0 placeholder bocor). Perbaiki segera jika Exit Code != 0.
+3. **Git Handoff (Serahkan Diff ke Git):**
    AI **DILARANG** mencoba menjelaskan diff baris per baris. AI menyerahkan peninjauan perubahan kepada Git asli:
    ```markdown
    ## 🎉 Pembaruan Konstitusi Selesai!

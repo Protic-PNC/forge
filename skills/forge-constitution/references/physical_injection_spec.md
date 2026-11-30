@@ -49,13 +49,16 @@ Jika otorisasi Tahap 4.4 diberikan, AI bertransformasi menjadi "Injector".
   }
   ```
 
-- **Protokol Metadata Versi (Version Stamping Terintegrasi):**
-  Seluruh berkas blueprint di direktori `blueprints/` kini telah memiliki blok front-matter YAML bawaan di baris paling atas. Saat melakukan injeksi, AI **WAJIB** mensubstitusikan variabel metadata tersebut secara deterministik:
-  - `{{FORGE_VERSION}}`: Diambil dari field `version` di file `plugin.json` Forge global.
-  - `{{FORGED_AT}}`: Tanggal hari ini saat injeksi dilakukan (format `YYYY-MM-DD`).
-  - `{{PROJECT_NAME}}`: Nama proyek yang didapatkan dari Tahap 1.
-  
-  Metadata ini digunakan oleh `/forge-update` untuk mendeteksi apakah konstitusi lokal perlu disinkronkan dengan versi Forge terbaru. AI **DILARANG KERAS** menghapus blok front-matter ini saat mencetak berkas apa pun.
+- **Protokol Frontmatter Resmi Antigravity & Metadata Versi (Anti-Silent Discard Mutlak):**
+  1. **Untuk 7 Berkas Rule (`.agents/rules/*.md` — STRICT OFFICIAL YAML KEYS ONLY):**
+     Google Antigravity mewajibkan setiap berkas di `.agents/rules/*.md` diawali blok YAML frontmatter (baris 1 tepat `---`, **0 UTF-8 BOM**) dengan **HANYA key resmi** (`trigger:` berformat `snake_case` persis `always_on` atau `model_decision`, dan `description:` dalam tanda kutip ganda `"..."`). AI **DILARANG KERAS** menghapus `trigger:`, mengubahnya jadi `camelCase` (`alwaysOn`), atau memasukkan key asing (`forge_version`/`forged_at`/`updated_at`) ke dalam YAML frontmatter `.agents/rules/*.md` karena berisiko di-*silently discard*. Metadata versi FORGE pada berkas rule disubstitusikan pada baris komentar HTML tepat di bawah `---`:
+     `<!-- forge_meta: version="{{FORGE_VERSION}}" forged_at="{{FORGED_AT}}" project="{{PROJECT_NAME}}" -->`
+  2. **Untuk Berkas Skill (`.agents/skills/*/SKILL.md`):**
+     Pertahankan penuh YAML frontmatter (`name`, `description`, `forge_version`, `forged_at`, `project_name`) dengan substitusi variabel deterministik:
+     - `{{FORGE_VERSION}}`: Diambil dari field `version` di file `plugin.json` Forge global.
+     - `{{FORGED_AT}}`: Tanggal hari ini saat injeksi dilakukan (format `YYYY-MM-DD`).
+     - `{{PROJECT_NAME}}`: Nama proyek yang didapatkan dari Tahap 1.
+  AI **DILARANG KERAS** menghapus blok frontmatter atau komentar `forge_meta` saat mencetak berkas apa pun.
 
 - **Aturan Injeksi & Analisis Celah (Gap Analysis):** 
   1. AI TIDAK BOLEH mencetak semua file sekaligus. AI harus membaca template, menyuntikkan variabel, dan mencetak **SATU FILE PER RESPONS** ke repositori lokal.
@@ -126,3 +129,9 @@ Jika otorisasi Tahap 4.4 diberikan, AI bertransformasi menjadi "Injector".
   17. Cetak file `.agents/skills/project-explore/SKILL.md` (Gerbang Tur Pedagogi Codebase 1x di hari pertama). Tunggu izin.
   18. Cetak file `.agents/skills/project-ship/SKILL.md` beserta salinan skrip `scripts/changelog_generator.py` via `copy_static_assets.py` (Gerbang Kesiapan Rilis & Demo UAS). Tunggu izin.
   19. *(Khusus Proyek FE / Fullstack; lewati untuk proyek Pure Backend)* Cetak file `.agents/skills/project-prototype/SKILL.md` beserta rujukan `references/anti_slop_design_guide.md`, 3 berkas upstream lossless (`references/upstream/*`), dan 3 skrip UI (`design_token_generator.py`, `finish_lint.py`, `state_matrix_checker.py`) via `copy_static_assets.py`. Tunggu izin.
+  20. **🛡️ GERBANG VERIFIKASI AKHIR DETERMINISTIK (WAJIB EXIT 0 SEBELUM MENYATAKAN TAHAP 5 SELESAI):**
+      Jalankan validator 8-invariant kepatuhan Google Antigravity terhadap seluruh konstitusi yang baru dicetak:
+      ```bash
+      python "<FORGE_ROOT>/skills/forge-constitution/scripts/validate_constitution.py" --target-root "."
+      ```
+      Pastikan keluarannya **`✅ PASS — 100% ANTIGRAVITY COMPLIANT`** (Exit Code 0: 0 UTF-8 BOM, 100% `trigger:` valid, 0 unknown YAML keys di `.agents/rules/`, 0 placeholder `{{VAR}}`/`GENERATION_DIRECTIVE` bocor, semua rule `< 24 KB`, & `always_on` `< 20.000` token). Jika ada 1 error saja, perbaiki segera dan jalankan ulang sampai Exit Code 0, lalu ingatkan developer bahwa seluruh rule aktif bisa diverifikasi visual melalui **Antigravity → Customizations → Installed → Rules**.

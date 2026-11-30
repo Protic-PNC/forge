@@ -1,0 +1,301 @@
+#!/usr/bin/env python3
+"""
+validate_constitution.py
+Validator Deterministik 8-Invariant Kepatuhan Google Antigravity Rules & Skills (Pure Stdlib, 0 pip install).
+Bagian dari FORGE Constitution Engine.
+
+Kegunaan:
+1. Mode Proyek Mahasiswa (--target-root "."):
+   Memastikan 100% berkas `.agents/rules/*.md` dan `.agents/skills/*/SKILL.md` hasil
+   `/forge-constitution` atau `/forge-update` akan TERBACA RESMI oleh Google Antigravity
+   (0% risiko silent discard, 0% UTF-8 BOM, 0% unknown YAML keys pada rules, 0% placeholder bocor,
+   < 24 KB/file, < 20.000 token agregat always_on, dan 0 subdirektori bersarang di rules/).
+2. Mode Blueprint FORGE (--blueprint-mode):
+   Memvalidasi seluruh 7 rule template dan seluruh skill template di direktori `blueprints/`.
+
+Contoh Pemakaian:
+  python validate_constitution.py --target-root "."
+  python validate_constitution.py --blueprint-mode --forge-root "."
+  python validate_constitution.py --target-root "." --json
+"""
+
+import argparse
+import json
+import os
+import re
+import sys
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
+OFFICIAL_RULE_KEYS = {"trigger", "description", "globs", "glob"}
+VALID_TRIGGERS = {"always_on", "model_decision", "glob", "manual"}
+MAX_RULE_BYTES = 24000
+WARN_RULE_BYTES = 20000
+MAX_ALWAYS_ON_TOKENS = 20000
+WARN_ALWAYS_ON_TOKENS = 16000
+
+RULE_BLUEPRINT_NAMES = {
+    "00-router.template.md",
+    "master_rules.template.md",
+    "persona_mentor.template.md",
+    "meta_rules.template.md",
+    "architecture.template.md",
+    "git_workflow.template.md",
+    "design.template.md",
+}
+
+
+def parse_frontmatter(raw_bytes):
+    """Parse YAML frontmatter secara deterministik tanpa dependensi eksternal."""
+    errors = []
+    if raw_bytes.startswith(b"\xef\xbb\xbf"):
+        errors.append("UTF8_BOM_DETECTED: Byte pertama mengandung BOM (\\xef\\xbb\\xbf) yang merusak parser frontmatter.")
+
+    text = raw_bytes.lstrip(b"\xef\xbb\xbf").decode("utf-8", errors="replace")
+    lines = text.splitlines()
+    if not lines or lines[0].strip() != "---":
+        errors.append("MISSING_FRONTMATTER: Baris 1 wajib tepat '---'.")
+        return None, "", errors
+
+    end_idx = None
+    for i in range(1, len(lines)):
+        if lines[i].strip() == "---":
+            end_idx = i
+            break
+
+    if end_idx is None:
+        errors.append("UNCLOSED_FRONTMATTER: Tidak ditemukan penutup '---'.")
+        return None, "", errors
+
+    fm_lines = lines[1:end_idx]
+    body = "\n".join(lines[end_idx + 1 :])
+    data = {}
+    i = 0
+    while i < len(fm_lines):
+        ln = fm_lines[i]
+        stripped = ln.strip()
+        if not stripped or stripped.startswith("#"):
+            i += 1
+            continue
+        m = re.match(r"^([A-Za-z0-9_-]+)\s*:\s*(.*)$", ln)
+        if not m:
+            errors.append(f"INVALID_YAML_LINE (L{i+2}): '{ln}'")
+            i += 1
+            continue
+        key, val = m.group(1), m.group(2).strip()
+        if val in (">-", ">", "|", "|-"):
+            block = []
+            i += 1
+            while i < len(fm_lines) and (fm_lines[i].startswith("  ") or fm_lines[i].strip() == ""):
+                block.append(fm_lines[i].strip())
+                i += 1
+            data[key] = " ".join(x for x in block if x).strip()
+            continue
+        # Cek nilai unquoted mengandung ': ' yang berbahaya di YAML
+        if val and not ((val.startswith('"') and val.endswith('"')) or (val.startswith("'") and val.endswith("'"))):
+            if ": " in val:
+                errors.append(f"UNQUOTED_COLON_IN_YAML ({key}): Nilai mengandung ': ' tanpa tanda kutip.")
+        if (val.startswith('"') and val.endswith('"')) or (val.startswith("'") and val.endswith("'")):
+            val = val[1:-1]
+        data[key] = val
+        i += 1
+
+    return data, body, errors
+
+
+def check_rule_file(path, check_placeholders=True):
+    raw = open(path, "rb").read()
+    size_bytes = len(raw)
+    fm, body, errors = parse_frontmatter(raw)
+    warnings = []
+    trigger = None
+
+    if fm is not None:
+        unknown = sorted(set(fm.keys()) - OFFICIAL_RULE_KEYS)
+        if unknown:
+            errors.append(
+                f"UNKNOWN_RULE_YAML_KEYS: {unknown} (Gunakan hanya key resmi Antigravity: {sorted(OFFICIAL_RULE_KEYS)}; pindahkan metadata FORGE ke <!-- forge_meta: ... --> di bawah '---')."
+            )
+        trigger = fm.get("trigger")
+        if not trigger:
+            errors.append("MISSING_TRIGGER: Key 'trigger' wajib ada agar tidak di-silently discard oleh Antigravity.")
+        elif trigger not in VALID_TRIGGERS:
+            errors.append(f"INVALID_TRIGGER: '{trigger}' tidak valid (wajib snake_case: {sorted(VALID_TRIGGERS)}).")
+
+        desc = (fm.get("description") or "").strip()
+        if not desc:
+            errors.append("MISSING_DESCRIPTION: Key 'description' wajib diisi non-kosong (wajib untuk model_decision & fallback budget always_on).")
+
+        if trigger == "glob" and not (fm.get("globs") or fm.get("glob")):
+            errors.append("MISSING_GLOBS: Rule bertipe 'glob' wajib mendefinisikan key 'globs'.")
+
+    if size_bytes > MAX_RULE_BYTES:
+        errors.append(f"RULE_OVER_24KB: Ukuran {size_bytes} B melebihi batas keras Antigravity ({MAX_RULE_BYTES} B).")
+    elif size_bytes > WARN_RULE_BYTES:
+        warnings.append(f"RULE_NEAR_24KB: Ukuran {size_bytes} B mendekati batas 24 KB.")
+
+    if check_placeholders:
+        full_text = raw.decode("utf-8", errors="replace")
+        if re.search(r"\{\{[A-Z0-9_]+\}\}", full_text):
+            errors.append("UNRENDERED_PLACEHOLDER: Masih ditemukan placeholder '{{VAR}}' yang belum disubstitusi.")
+        if "<!-- GENERATION_DIRECTIVE:" in full_text:
+            errors.append("UNRENDERED_DIRECTIVE: Masih ditemukan blok '<!-- GENERATION_DIRECTIVE:' yang belum dirender.")
+
+    return {
+        "file": path,
+        "kind": "rule",
+        "trigger": trigger,
+        "bytes": size_bytes,
+        "est_tokens": max(1, size_bytes // 4),
+        "errors": errors,
+        "warnings": warnings,
+    }
+
+
+def check_skill_file(path, check_placeholders=True):
+    raw = open(path, "rb").read()
+    size_bytes = len(raw)
+    fm, body, errors = parse_frontmatter(raw)
+    warnings = []
+
+    if fm is not None:
+        if not (fm.get("name") or "").strip():
+            errors.append("MISSING_SKILL_NAME: Key 'name' wajib ada di SKILL.md.")
+        if not (fm.get("description") or "").strip():
+            errors.append("MISSING_SKILL_DESCRIPTION: Key 'description' wajib ada di SKILL.md.")
+
+    if check_placeholders:
+        full_text = raw.decode("utf-8", errors="replace")
+        if re.search(r"\{\{[A-Z0-9_]+\}\}", full_text):
+            errors.append("UNRENDERED_PLACEHOLDER: Masih ditemukan placeholder '{{VAR}}' yang belum disubstitusi.")
+        if "<!-- GENERATION_DIRECTIVE:" in full_text:
+            errors.append("UNRENDERED_DIRECTIVE: Masih ditemukan blok '<!-- GENERATION_DIRECTIVE:' yang belum dirender.")
+
+    return {
+        "file": path,
+        "kind": "skill",
+        "trigger": "on_demand",
+        "bytes": size_bytes,
+        "est_tokens": max(1, size_bytes // 4),
+        "errors": errors,
+        "warnings": warnings,
+    }
+
+
+def validate_blueprints(forge_root):
+    bp_dir = os.path.join(forge_root, "blueprints")
+    results = []
+    global_errors = []
+
+    if not os.path.isdir(bp_dir):
+        return {"ok": False, "mode": "blueprint", "results": [], "global_errors": [f"BLUEPRINTS_DIR_NOT_FOUND: {bp_dir}"]}
+
+    for fn in sorted(os.listdir(bp_dir)):
+        if not fn.endswith(".template.md"):
+            continue
+        fp = os.path.join(bp_dir, fn)
+        if fn in RULE_BLUEPRINT_NAMES:
+            results.append(check_rule_file(fp, check_placeholders=False))
+        else:
+            results.append(check_skill_file(fp, check_placeholders=False))
+
+    always_on_tokens = sum(r["est_tokens"] for r in results if r["kind"] == "rule" and r["trigger"] == "always_on")
+    if always_on_tokens > MAX_ALWAYS_ON_TOKENS:
+        global_errors.append(f"ALWAYS_ON_BUDGET_EXCEEDED: Estimasi ~{always_on_tokens} token > batas {MAX_ALWAYS_ON_TOKENS}.")
+
+    total_errors = len(global_errors) + sum(len(r["errors"]) for r in results)
+    return {
+        "ok": total_errors == 0,
+        "mode": "blueprint",
+        "always_on_est_tokens": always_on_tokens,
+        "checked_files": len(results),
+        "global_errors": global_errors,
+        "results": results,
+    }
+
+
+def validate_project(target_root):
+    rules_dir = os.path.join(target_root, ".agents", "rules")
+    skills_dir = os.path.join(target_root, ".agents", "skills")
+    results = []
+    global_errors = []
+    global_warnings = []
+
+    if not os.path.isdir(rules_dir):
+        global_errors.append(f"RULES_DIR_NOT_FOUND: {rules_dir}")
+    else:
+        for entry in sorted(os.listdir(rules_dir)):
+            full = os.path.join(rules_dir, entry)
+            if os.path.isdir(full):
+                # Cek apakah ada .md bersarang (diabaikan Antigravity flat scan!)
+                for dp, _, fns in os.walk(full):
+                    for fn in fns:
+                        if fn.endswith(".md"):
+                            global_errors.append(f"NESTED_RULE_IGNORED_BY_AGY: {os.path.join(dp, fn)} (Antigravity hanya memindai 1 level di .agents/rules/*.md).")
+            elif entry.endswith(".md"):
+                results.append(check_rule_file(full, check_placeholders=True))
+
+    if os.path.isdir(skills_dir):
+        for entry in sorted(os.listdir(skills_dir)):
+            sk_md = os.path.join(skills_dir, entry, "SKILL.md")
+            if os.path.isfile(sk_md):
+                results.append(check_skill_file(sk_md, check_placeholders=True))
+
+    always_on_tokens = sum(r["est_tokens"] for r in results if r["kind"] == "rule" and r["trigger"] == "always_on")
+    if always_on_tokens > MAX_ALWAYS_ON_TOKENS:
+        global_errors.append(f"ALWAYS_ON_BUDGET_EXCEEDED: Estimasi ~{always_on_tokens} token > batas {MAX_ALWAYS_ON_TOKENS}.")
+    elif always_on_tokens > WARN_ALWAYS_ON_TOKENS:
+        global_warnings.append(f"ALWAYS_ON_BUDGET_HIGH: Estimasi ~{always_on_tokens} token mendekati batas {MAX_ALWAYS_ON_TOKENS}.")
+
+    total_errors = len(global_errors) + sum(len(r["errors"]) for r in results)
+    return {
+        "ok": total_errors == 0,
+        "mode": "project",
+        "always_on_est_tokens": always_on_tokens,
+        "checked_files": len(results),
+        "global_errors": global_errors,
+        "global_warnings": global_warnings,
+        "results": results,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description="FORGE Antigravity Constitution 8-Invariant Validator (Stdlib Only).")
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--target-root", help="Validasi proyek mahasiswa (.agents/rules/*.md & .agents/skills/*/SKILL.md)")
+    group.add_argument("--blueprint-mode", action="store_true", help="Validasi seluruh template di direktori blueprints/ repo FORGE")
+    parser.add_argument("--forge-root", default=os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..")),
+                        help="Path root repositori FORGE (untuk --blueprint-mode)")
+    parser.add_argument("--json", action="store_true", help="Output format JSON")
+    args = parser.parse_args()
+
+    report = validate_blueprints(args.forge_root) if args.blueprint_mode else validate_project(args.target_root)
+
+    if args.json:
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+        sys.exit(0 if report["ok"] else 1)
+
+    verdict = "✅ PASS — 100% ANTIGRAVITY COMPLIANT" if report["ok"] else "❌ FAIL — DITEMUKAN CACAT KONSTITUSI"
+    print(f"**Vonis Validasi Konstitusi ({report['mode'].upper()}): {verdict}**")
+    print(f"- Total Berkas Diperiksa: {report['checked_files']} | Estimasi `always_on`: ~{report['always_on_est_tokens']} / {MAX_ALWAYS_ON_TOKENS} token\n")
+    for ge in report.get("global_errors", []):
+        print(f"🚨 [GLOBAL ERROR] {ge}")
+    for gw in report.get("global_warnings", []):
+        print(f"⚠️  [GLOBAL WARN] {gw}")
+    for r in report["results"]:
+        icon = "✅" if not r["errors"] else "❌"
+        rel = os.path.basename(r["file"]) if report["mode"] == "blueprint" else os.path.relpath(r["file"], args.target_root)
+        print(f"  - {icon} [{r['kind'].upper():5s} | {str(r['trigger']):14s}] `{rel}` ({r['bytes']} B)")
+        for e in r["errors"]:
+            print(f"      🚨 {e}")
+        for w in r["warnings"]:
+            print(f"      ⚠️  {w}")
+
+    sys.exit(0 if report["ok"] else 1)
+
+
+if __name__ == "__main__":
+    main()
