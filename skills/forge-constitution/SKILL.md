@@ -40,6 +40,8 @@ Untuk menjaga efisiensi jendela memori dan mencegah *Lost-in-the-Middle*, materi
   *(Memuat panduan detail dialog Socratic, Pacing Bertahap, Katalog Masalah Horizontal, 3-Tier Epics, dan Katalog Panca Indera MCP).*
 - **Panduan Pencetakan `PRD.md` Standar Industri (`BMAD-METHOD` MIT):** `references/prd_forging_guide.md`
   *(Memuat pemetaan 2 template upstream lossless di `references/upstream/bmad_template_prd*.md` agar `PRD.md` bebas duplikasi & bebas halusinasi).*
+- **Panduan Pencetakan `DEVELOPMENT_ROADMAP.md` (`BMAD` + `spec-kit` MIT):** `references/roadmap_forging_guide.md`
+  *(Memuat 5 aturan wajib roadmap: Chunky Vertical Story, `[Covers: FR-XX]`, `[P]` & `Depends`, `🏁 Checkpoint Demo Epik`, & Zero Duplication dengan `PRD.md`).*
 - **Spesifikasi Injeksi Fisik & Brankas DNA (Tahap 5):** `references/physical_injection_spec.md`
   *(Memuat skema `.agents/forge_manifest.json`, 5 Dimensi Matriks Enterprise, dan urutan injeksi berkas).*
 
@@ -60,7 +62,7 @@ Untuk menjaga efisiensi jendela memori dan mencegah *Lost-in-the-Middle*, materi
 1. **Fase 2.1:** Penggalian Masalah Nyata (*Problem Elicitation* via Kartu Keputusan Vertikal).
 2. **Fase 2.2:** Pemetaan Touchpoint & Inventaris Halaman (Etalase Publik vs Dapur CMS).
 3. **Fase 2.3:** Pemetaan Aktor & Operasi Dapur vs Etalase (Edukasi 3-Tier Epics: Fondasi ➔ Dapur ➔ Etalase).
-4. **Fase 2.4:** Konfirmasi Draf, Cetak `PRD.md` (2.4a via `references/prd_forging_guide.md`) & Cetak `DEVELOPMENT_ROADMAP.md` (2.4b) di root + Draf WhatsApp Mentor.
+4. **Fase 2.4:** Konfirmasi Draf, Cetak `PRD.md` (2.4a via `references/prd_forging_guide.md`) & Cetak `DEVELOPMENT_ROADMAP.md` (2.4b via `references/roadmap_forging_guide.md`) di root + Draf WhatsApp Mentor.
 *(Rujuk `references/interview_guide.md` Bagian Tahap 2 untuk panduan dialog).*
 
 ---

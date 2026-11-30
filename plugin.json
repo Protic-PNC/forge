@@ -1,12 +1,16 @@
 {
   "name": "forge-constitution",
   "description": "Enterprise Constitution Scaffolder Plugin",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "skills": [
     "forge-constitution",
     "forge-update"
   ],
   "releases": {
+    "2.4.0": {
+      "updated_blueprints": [],
+      "summary": "Pembaruan Standar Roadmap v2.4.0 (roadmap_forging_guide.md Berbasis BMAD-METHOD + github/spec-kit MIT — 0% Konflik Instruksi): Menambahkan panduan on-demand Fase 2.4b yang menegakkan 5 aturan mutakhir untuk DEVELOPMENT_ROADMAP.md: (1) Altitude Chunky Vertical Story (anti mega-bullet & anti file-path mikro), (2) 100% Requirement Coverage Traceability [Covers: FR-XX, RULE-XX] ke PRD.md, (3) Penanda paralel tim [P] + dependensi (Depends: ...) + seksi Parallel Team Strategy, (4) Independent Demo Checkpoint per Epik + Riskiest Path First, serta (5) Zero Duplication dengan PRD.md."
+    },
     "2.3.0": {
       "updated_blueprints": [],
       "summary": "Pembaruan Mesin v2.3.0 (Deterministic 3-Step Render Engine — Wajib Python 3.8+, Tanpa Fallback LLM): Menambahkan skrip pure-stdlib render_constitution.py yang merender seluruh 15-18 berkas .agents/rules/*.md & .agents/skills/*/SKILL.md secara 100% verbatim lossless (< 1 detik, 0% LLM summarization bias, hemat ~85% token, preservasi otomatis zona ADR_LOG & DDR_LOG, serta fail-fast jika ada DNA/directive kurang). Menggantikan 20x 'lanjut' manual pada Tahap 5 /forge-constitution menjadi hanya 3 langkah (Manifest -> 3 Skrip Mesin render/copy/validate -> mcp_config & ONBOARDING.md) serta mempercepat /forge-update dari puluhan giliran manual menjadi eksekusi Targeted Invalidation 1 detik."
