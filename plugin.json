@@ -1,12 +1,16 @@
 {
   "name": "forge-constitution",
   "description": "Enterprise Constitution Scaffolder Plugin",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "skills": [
     "forge-constitution",
     "forge-update"
   ],
   "releases": {
+    "2.4.1": {
+      "updated_blueprints": [],
+      "summary": "Perbaikan Kualitas Render v2.4.1 (WYSIWYG Rich-Markdown Directives Guard): Menambahkan Hukum WYSIWYG Rich-Markdown Directives pada Langkah 1 physical_injection_spec.md (mewajibkan penggunaan '\\n', sub-heading, bullet, & tabel pada directives.* di forge_manifest.json) serta menambahkan flag --strict-markdown pada validate_manifest.py untuk memblokir directive paragraf datar sebelum render_constitution.py dijalankan."
+    },
     "2.4.0": {
       "updated_blueprints": [],
       "summary": "Pembaruan Standar Roadmap v2.4.0 (roadmap_forging_guide.md Berbasis BMAD-METHOD + github/spec-kit MIT — 0% Konflik Instruksi): Menambahkan panduan on-demand Fase 2.4b yang menegakkan 5 aturan mutakhir untuk DEVELOPMENT_ROADMAP.md: (1) Altitude Chunky Vertical Story (anti mega-bullet & anti file-path mikro), (2) 100% Requirement Coverage Traceability [Covers: FR-XX, RULE-XX] ke PRD.md, (3) Penanda paralel tim [P] + dependensi (Depends: ...) + seksi Parallel Team Strategy, (4) Independent Demo Checkpoint per Epik + Riskiest Path First, serta (5) Zero Duplication dengan PRD.md."

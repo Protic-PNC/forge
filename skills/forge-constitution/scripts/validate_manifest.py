@@ -47,6 +47,20 @@ CORE_CONSTITUTION_FILES = [
     'GIT_WORKFLOW.md'
 ]
 
+STRUCTURAL_DIRECTIVES = [
+    'MCP_POLICY_SECTION',
+    'DYNAMIC_AUDIT_PATTERNS',
+    'DYNAMIC_GRILL_QUESTIONS',
+    'EXECUTION_HIERARCHY',
+    'ENTERPRISE_CODE_STANDARDS',
+    'DESIGN_SYSTEM_FOUNDATION',
+    'PLAN_PROACTIVE_TRIGGERS',
+    'EXECUTE_PROACTIVE_TRIGGERS',
+    'AUDIT_PROACTIVE_TRIGGERS',
+    'AUDIT_EVALUATION_POINTS',
+    'MANDATORY_TEST_SCOPE',
+]
+
 
 def find_manifest(target_path=None):
     if target_path and os.path.isfile(target_path):
@@ -63,7 +77,7 @@ def find_manifest(target_path=None):
     return None
 
 
-def validate_manifest(manifest_path):
+def validate_manifest(manifest_path, strict_markdown=False):
     issues = []
     warnings = []
 
@@ -109,6 +123,21 @@ def validate_manifest(manifest_path):
             if not val or not str(val).strip():
                 issues.append(f"Missing or empty DNA key: '{k}'")
 
+    # 3b. Rich-Markdown Guard pada Directives (mencegah paragraf datar saat render_constitution.py)
+    directives = data.get('directives', {})
+    if not isinstance(directives, dict):
+        issues.append("'directives' field harus berupa object/dictionary")
+    else:
+        for dk in STRUCTURAL_DIRECTIVES:
+            if dk in directives and str(directives[dk]).strip():
+                dval = str(directives[dk])
+                if "\n" not in dval:
+                    msg = f"FLAT_PARAGRAPH_DIRECTIVE: '{dk}' tidak mengandung newline ('\\n') — gunakan Rich Markdown (heading/bullet/tabel) agar hasil render_constitution.py rapi!"
+                    if strict_markdown:
+                        issues.append(msg)
+                    else:
+                        warnings.append(msg)
+
     # 4. Verifikasi Berkas Fisik Konstitusi di Disk
     manifest_dir = os.path.dirname(manifest_path)
     agents_dir = manifest_dir if os.path.basename(manifest_dir) == '.agents' else os.path.join(os.path.dirname(manifest_path), '.agents')
@@ -148,6 +177,7 @@ def validate_manifest(manifest_path):
 def main():
     target_path = None
     as_json = '--json' in sys.argv
+    strict_markdown = '--strict-markdown' in sys.argv
 
     for arg in sys.argv[1:]:
         if not arg.startswith('--'):
@@ -155,7 +185,7 @@ def main():
             break
 
     manifest_file = find_manifest(target_path)
-    result = validate_manifest(manifest_file)
+    result = validate_manifest(manifest_file, strict_markdown=strict_markdown)
 
     if as_json:
         print(json.dumps(result, indent=2))

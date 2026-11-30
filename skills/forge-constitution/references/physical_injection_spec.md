@@ -12,8 +12,10 @@ Jika otorisasi Tahap 4.5 diberikan, AI bertransformasi menjadi **"Deterministic 
   - Jika Python 3.8+ tersedia $\rightarrow$ lanjut ke **Langkah 1**.
   - Jika Python **belum terpasang** (atau terkena Windows Store stub error `The file cannot be accessed by the system`) $\rightarrow$ **HARD STOP!** AI **DILARANG** menyalin 18 berkas blueprint secara manual lewat `write_file`. Berikan panduan instalasi 1 perintah (*Windows:* `winget install Python.Python.3.12` + restart terminal; *macOS:* `brew install python3`) dan tunggu hingga `python --version` berhasil!
 
-- **Artefak Ke-0 Mutlak: Brankas DNA Fisik (`.agents/forge_manifest.json`):**
-  Sebelum menjalankan mesin render, AI **WAJIB MUTLAK** mencetak file `.agents/forge_manifest.json` ke disk lokal. Karena seluruh 15–18 berkas konstitusi akan dirender langsung dari manifest ini, AI **WAJIB mengisi setiap field `dna` dan `directives` secara kaya, mendalam, spesifik tech stack, dan memenuhi 5 Dimensi Matriks Enterprise** (bukan ringkasan 1 kalimat yang dangkal!).
+- **Artefak Ke-0 Mutlak: Brankas DNA Fisik (`.agents/forge_manifest.json` — HUKUM *WYSIWYG RICH-MARKDOWN DIRECTIVES*):**
+  Sebelum menjalankan mesin render, AI **WAJIB MUTLAK** mencetak file `.agents/forge_manifest.json` ke disk lokal. Karena `render_constitution.py` menyuntikkan nilai `directives.*` **secara harfiah 1-to-1 (*WYSIWYG*)** ke berkas Markdown target:
+  - AI **WAJIB** menulis setiap string `directives.*` dalam format **Rich Markdown asli menggunakan `\n`** — lengkap dengan sub-heading (`### 5.1`, `### 5.2`, `### 5.3` untuk `MCP_POLICY_SECTION`), bullet terstruktur (`* **WHEN ... => ALWAYS ... => BEFORE ...**` untuk `*_PROACTIVE_TRIGGERS`), daftar bernomor/tabel untuk `DESIGN_SYSTEM_FOUNDATION`, `AUDIT_EVALUATION_POINTS`, `ENTERPRISE_CODE_STANDARDS`, `EXECUTION_HIERARCHY`, dsb.
+  - AI **DILARANG KERAS** menaruh ringkasan 1 paragraf datar panjang tanpa `\n` di `directives.*` (akan langsung ditolak oleh `validate_manifest.py --strict-markdown`!).
   Format wajib `.agents/forge_manifest.json`:
   ```json
   {
@@ -90,7 +92,7 @@ Jika otorisasi Tahap 4.5 diberikan, AI bertransformasi menjadi **"Deterministic 
     1. Jalankan `python --version` (wajib 3.8+; bila belum ada, **HARD STOP** pandu instalasi dulu).
     2. Jika masih ada celah mikro (framework test/linter/ORM), tanyakan singkat dulu.
     3. Cetak `.agents/forge_manifest.json` dengan seluruh `dna` dan `directives` terisi mendalam (memenuhi 5 Dimensi Enterprise & baca `plugin.json` untuk `"forge_version"`).
-    4. Jalankan validasi: `python "<FORGE_ROOT>/skills/forge-constitution/scripts/validate_manifest.py" ".agents/forge_manifest.json"` (wajib Exit 0).
+    4. Jalankan validasi ketat: `python "<FORGE_ROOT>/skills/forge-constitution/scripts/validate_manifest.py" ".agents/forge_manifest.json" --strict-markdown` (wajib Exit 0 — memblokir `directives` yang berupa 1 paragraf datar tanpa `\n`).
     5. **🛑 HARD STOP #1:** Tampilkan ringkasan profil stack (`fe` | `be` | `fullstack` | `minimal`) dan isi kunci manifest, lalu minta konfirmasi `"Lanjut"` untuk mengeksekusi mesin render.
   - **LANGKAH 2 — Eksekusi 3 Skrip Mesin Deterministik (< 1 Detik, 100% Lossless):**
     Jalankan 3 perintah berikut secara berurutan (sesuaikan `<PROFILE>` dengan `fe`, `be`, `fullstack`, atau `minimal`):
