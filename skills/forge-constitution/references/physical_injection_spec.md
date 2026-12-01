@@ -102,12 +102,12 @@ Jika otorisasi Tahap 4.5 diberikan, AI bertransformasi menjadi **"Deterministic 
     python "<FORGE_ROOT>/skills/forge-constitution/scripts/validate_constitution.py" --target-root "."
     ```
     *Pastikan ketiga perintah keluar dengan **Exit Code 0**:*
-    - `render_constitution.py` $\rightarrow$ **`✅ 100% LOSSLESS RENDERED`** (15–18 berkas `.agents/rules/*.md` & `.agents/skills/*/SKILL.md` terbit seketika dengan 0% *summarization bias*).
+    - `render_constitution.py` $\rightarrow$ **`✅ 100% LOSSLESS RENDERED`** (15–18 berkas `.agents/rules/*.md` & `.agents/skills/*/SKILL.md` terbit seketika dengan 0% *summarization bias*, serta otomatis menambahkan `.agents/mcp_config.json` ke `.gitignore` proyek target secara idempoten).
     - `copy_static_assets.py` $\rightarrow$ **`✅ 100% LOSSLESS SHA-256 VERIFIED`** (9–24 berkas `references/` & `scripts/` tersalin bit-for-bit).
-    - `validate_constitution.py` $\rightarrow$ **`✅ PASS — 100% ANTIGRAVITY COMPLIANT`** (8 Invariant lulus: 0 BOM, 100% valid `trigger:`, 0 unknown YAML keys di rules, 0 placeholder bocor, `< 24 KB/file`, `< 20k` token `always_on`).
+    - `validate_constitution.py` $\rightarrow$ **`✅ PASS — 100% ANTIGRAVITY COMPLIANT`** (8 Invariant lulus: 0 BOM, 100% valid `trigger:`, 0 unknown YAML keys di rules, 0 placeholder bocor, `< 24 KB/file`, `< 20k` token `always_on`, dan `.agents/mcp_config.json` terlindungi di `.gitignore`).
     - **🛑 HARD STOP #2:** Laporkan hasil ketiga mesin di atas, lalu minta izin `"Lanjut"` untuk mencetak 2 berkas kustom penutup (`mcp_config.json` & `ONBOARDING.md`).
   - **LANGKAH 3 — 2 Berkas Kustom Non-Template & Serah Terima Akhir:**
     1. Verifikasi keberadaan `PRD.md` dan `ROADMAP.md` di *root* proyek hasil Fase 2.4 (hanya cetak jika belum ada).
-    2. Cetak `.agents/mcp_config.json` sesuai keputusan Fase 4.1 (validasi JSON valid).
+    2. Cetak `.agents/mcp_config.json` sesuai keputusan Fase 4.1 (validasi JSON valid, gunakan *placeholder* aman seperti `<YOUR_GITHUB_PAT>` / `<YOUR_DB_PASSWORD>` tanpa menanam token asli, dan pastikan `.agents/mcp_config.json` sudah tercatat di `.gitignore` agar aman dari GitHub Push Protection).
     3. Cetak `ONBOARDING.md` di *root* proyek sesuai 4 klausul wajib Fase 4.4 (wajib memuat verifikasi Python 3.8+ stdlib, OpenAPI Exporter bila BE/Fullstack, Playwright & Penpot MCP bila FE/Fullstack, & catatan literasi *Adversarial Reviewer Sub-Agent*).
     4. Sajikan laporan **Tahap 5 Selesai 100%**, ingatkan developer bahwa seluruh rule aktif dapat dicek langsung di **Antigravity → Customizations → Installed → Rules**, dan arahkan tim untuk mengeksekusi **Epik 0 (Bootstrap)**!

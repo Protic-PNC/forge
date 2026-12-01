@@ -169,7 +169,7 @@ Saat melangkah ke Tahap 4, AI **WAJIB** membuka dengan orientasi 4 dimensi:
   > *"Di atas adalah panca indera yang relevan dengan arsitektur kita. Apakah ada MCP lain yang menurut Anda relevan tapi belum saya cantumkan? Atau ada yang ingin Anda nonaktifkan karena alasan keamanan? Saya terbuka untuk menyesuaikan."*
 
 - **Handling Keraguan:** Jika developer ragu atau bertanya "Apa itu MCP?", AI **DILARANG** melanjutkan. AI wajib menjelaskan dengan analogi sederhana: *"Bayangkan Anda menyuruh tukang merenovasi rumah, tapi tukangnya tidak boleh masuk rumah dan hanya boleh menebak posisi dinding dari luar. Itulah AI tanpa MCP. Dengan MCP, tukang tersebut bisa masuk, mengukur, dan bekerja dengan presisi."*
-- **Output Fase 4.1:** Setelah developer memilih, AI menyimpan keputusan MCP untuk digunakan sebagai variabel saat mencetak `mcp_config.json` dan instruksi wajib di `MASTER_RULES.md` pada Tahap 5.
+- **Output Fase 4.1:** Setelah developer memilih, AI menyimpan keputusan MCP untuk digunakan sebagai variabel saat mencetak `.agents/mcp_config.json` (yang otomatis dilindungi oleh `.gitignore` agar PAT/kredensial lokal tidak ter-commit ke Git) dan instruksi wajib di `MASTER_RULES.md` pada Tahap 5.
 
 **Fase 4.2: Pengenalan Persenjataan (The Arsenal Introduction)**
 - **Pedagogi:** Aturan tanpa alat penegak adalah omong kosong. Kenalkan "Senjata" kita secara proporsional (bedakan senjata harian vs senjata event-driven 1x).

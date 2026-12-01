@@ -156,7 +156,7 @@ description: >-
 3. Jika dry-run sudah `✅ DRY-RUN` Exit 0, langsung lanjut ke Langkah 3B!
 
 ### Langkah 3B — Eksekusi Mesin 100% Lossless (< 1 Detik, 0× `"Lanjut"` Berulang!)
-Jalankan 2 perintah deterministik berikut (otomatis menjaga zona `<!-- ADR_LOG_START -->` & `<!-- DDR_LOG_START -->`, menjaga Strict Official YAML Frontmatter pada `.agents/rules/*.md`, dan menyalin aset statis `references/*` & `scripts/*` berverifikasi SHA-256):
+Jalankan 2 perintah deterministik berikut (otomatis menjaga zona `<!-- ADR_LOG_START -->` & `<!-- DDR_LOG_START -->`, menjaga Strict Official YAML Frontmatter pada `.agents/rules/*.md`, menambahkan `.agents/mcp_config.json` ke `.gitignore` secara idempoten, dan menyalin aset statis `references/*` & `scripts/*` berverifikasi SHA-256):
 ```bash
 python "<FORGE_ROOT>/skills/forge-constitution/scripts/render_constitution.py" --target-root "." --profile <PROFILE> --update --only <bp_1.template.md> <bp_2.template.md> ...
 python "<FORGE_ROOT>/skills/forge-constitution/scripts/copy_static_assets.py" --target-root "." --profile <PROFILE>

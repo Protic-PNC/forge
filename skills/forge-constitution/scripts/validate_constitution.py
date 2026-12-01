@@ -217,6 +217,26 @@ def validate_blueprints(forge_root):
     }
 
 
+def is_mcp_config_gitignored(gitignore_path):
+    """Periksa apakah .agents/mcp_config.json sudah dilindungi oleh .gitignore."""
+    if not os.path.isfile(gitignore_path):
+        return False
+    text = open(gitignore_path, "r", encoding="utf-8", errors="replace").read().lstrip("\ufeff")
+    ignored = False
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        negated = line.startswith("!")
+        pat = line[1:].strip() if negated else line
+        if pat.startswith("./"):
+            pat = pat[2:]
+        pat = pat.lstrip("/")
+        if pat in (".agents/mcp_config.json", "mcp_config.json", ".agents", ".agents/"):
+            ignored = not negated
+    return ignored
+
+
 def validate_project(target_root):
     rules_dir = os.path.join(target_root, ".agents", "rules")
     skills_dir = os.path.join(target_root, ".agents", "skills")
@@ -250,11 +270,27 @@ def validate_project(target_root):
     elif always_on_tokens > WARN_ALWAYS_ON_TOKENS:
         global_warnings.append(f"ALWAYS_ON_BUDGET_HIGH: Estimasi ~{always_on_tokens} token mendekati batas {MAX_ALWAYS_ON_TOKENS}.")
 
+    mcp_config_path = os.path.join(target_root, ".agents", "mcp_config.json")
+    gitignore_path = os.path.join(target_root, ".gitignore")
+    mcp_gitignored = is_mcp_config_gitignored(gitignore_path)
+    if not mcp_gitignored:
+        if os.path.isfile(mcp_config_path):
+            global_errors.append(
+                "MCP_CONFIG_NOT_GITIGNORED: '.agents/mcp_config.json' ada di disk tetapi BELUM terdaftar di '.gitignore' "
+                "(berisiko membocorkan PAT/kredensial MCP ke GitHub Push Protection). Tambahkan '.agents/mcp_config.json' ke '.gitignore'."
+            )
+        else:
+            global_warnings.append(
+                "MCP_CONFIG_NOT_GITIGNORED: '.agents/mcp_config.json' belum terdaftar di '.gitignore'. "
+                "Jalankan render_constitution.py atau tambahkan '.agents/mcp_config.json' ke '.gitignore' sebelum mencetak konfigurasi MCP."
+            )
+
     total_errors = len(global_errors) + sum(len(r["errors"]) for r in results)
     return {
         "ok": total_errors == 0,
         "mode": "project",
         "always_on_est_tokens": always_on_tokens,
+        "mcp_config_gitignored": mcp_gitignored,
         "checked_files": len(results),
         "global_errors": global_errors,
         "global_warnings": global_warnings,

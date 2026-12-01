@@ -11,6 +11,7 @@ dari `blueprints/*.template.md` menggunakan `.agents/forge_manifest.json` secara
 3. Otomatis mempreservasi zona kustom lokal (`ADR_LOG`, `DDR_LOG`) saat mode `--update` (`/forge-update`).
 4. 100% bebas UTF-8 BOM, 100% menghormati Strict Official YAML Frontmatter pada `.agents/rules/*.md`.
 5. Fail-Fast: menolak menulis ke disk jika ada variabel `dna` atau `directives` yang hilang/kosong.
+6. Secret Hygiene Guard: otomatis menambahkan `.agents/mcp_config.json` ke `.gitignore` proyek target (idempoten) agar PAT/kredensial lokal tidak ter-commit ke Git.
 
 Contoh Pemakaian:
   python render_constitution.py --target-root "." --profile fullstack
@@ -78,6 +79,60 @@ DIRECTIVE_RE = re.compile(
     re.DOTALL,
 )
 VAR_RE = re.compile(r"\{\{([A-Z0-9_]+)\}\}")
+MCP_CONFIG_GITIGNORE_ENTRY = ".agents/mcp_config.json"
+MCP_CONFIG_GITIGNORE_COMMENT = "# FORGE: Lindungi kredensial lokal MCP (PAT, DB password, API key) dari commit Git"
+
+
+def is_mcp_config_gitignored(gitignore_path):
+    """Periksa apakah .agents/mcp_config.json sudah dilindungi oleh .gitignore."""
+    if not os.path.isfile(gitignore_path):
+        return False
+    text = open(gitignore_path, "r", encoding="utf-8", errors="replace").read().lstrip("\ufeff")
+    ignored = False
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        negated = line.startswith("!")
+        pat = line[1:].strip() if negated else line
+        if pat.startswith("./"):
+            pat = pat[2:]
+        pat = pat.lstrip("/")
+        if pat in (MCP_CONFIG_GITIGNORE_ENTRY, "mcp_config.json", ".agents", ".agents/"):
+            ignored = not negated
+    return ignored
+
+
+def ensure_gitignore_mcp_config(target_root, dry_run=False):
+    """Tambahkan .agents/mcp_config.json ke .gitignore proyek target secara idempoten."""
+    gitignore_path = os.path.join(target_root, ".gitignore")
+    if os.path.isfile(gitignore_path):
+        if is_mcp_config_gitignored(gitignore_path):
+            return {"path": ".gitignore", "entry": MCP_CONFIG_GITIGNORE_ENTRY, "status": "ALREADY_PRESENT"}
+        if dry_run:
+            return {"path": ".gitignore", "entry": MCP_CONFIG_GITIGNORE_ENTRY, "status": "WOULD_ADD"}
+        with open(gitignore_path, "r", encoding="utf-8", errors="replace", newline="") as f:
+            raw = f.read()
+        nl = "\r\n" if "\r\n" in raw else "\n"
+        if not raw:
+            prefix = ""
+        elif raw.endswith(nl + nl) or raw.endswith("\n\n"):
+            prefix = ""
+        elif raw.endswith("\n") or raw.endswith("\r"):
+            prefix = nl
+        else:
+            prefix = nl + nl
+        addition = f"{prefix}{MCP_CONFIG_GITIGNORE_COMMENT}{nl}{MCP_CONFIG_GITIGNORE_ENTRY}{nl}"
+        with open(gitignore_path, "w", encoding="utf-8", newline="") as f:
+            f.write(raw + addition)
+        return {"path": ".gitignore", "entry": MCP_CONFIG_GITIGNORE_ENTRY, "status": "ADDED"}
+
+    if dry_run:
+        return {"path": ".gitignore", "entry": MCP_CONFIG_GITIGNORE_ENTRY, "status": "WOULD_CREATE"}
+    os.makedirs(target_root, exist_ok=True)
+    with open(gitignore_path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(f"{MCP_CONFIG_GITIGNORE_COMMENT}\n{MCP_CONFIG_GITIGNORE_ENTRY}\n")
+    return {"path": ".gitignore", "entry": MCP_CONFIG_GITIGNORE_ENTRY, "status": "CREATED"}
 
 
 def active_tags(profile):
@@ -276,6 +331,8 @@ def render_all(forge_root, target_root, profile, manifest_path=None, only=None, 
                     shutil.rmtree(abs_dir)
                 removed_legacy.append(rel_dir)
 
+    gitignore_guard = ensure_gitignore_mcp_config(target_root, dry_run=dry_run)
+
     return {
         "ok": True,
         "profile": profile,
@@ -283,6 +340,7 @@ def render_all(forge_root, target_root, profile, manifest_path=None, only=None, 
         "count": len(results),
         "rendered": results,
         "removed_legacy": removed_legacy,
+        "gitignore_guard": gitignore_guard,
         "missing": [],
     }
 
@@ -356,6 +414,10 @@ def main():
         print("\n🧹 **Pembersihan Folder Skill Legacy v2.x:**")
         for leg in report["removed_legacy"]:
             print(f"  - [{lbl}] `{leg}`")
+    gg = report.get("gitignore_guard")
+    if gg:
+        print(f"\n🛡️ **Secret Hygiene Guard (`.gitignore`):**")
+        print(f"  - [{gg['status']}] `{gg['entry']}` di `{gg['path']}`")
     sys.exit(0)
 
 

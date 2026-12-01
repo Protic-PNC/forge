@@ -2,7 +2,7 @@
   "name": "forge-constitution",
   "displayName": "FORGE",
   "description": "Enterprise AI Constitution Scaffolder & Senior Architect Mentor. Forges PRD.md, ROADMAP.md, Antigravity rules, and 10 industry-standard engineering workflow skills.",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
     "/forge-constitution — Mulai wawancara arsitektur untuk membangun PRD.md, ROADMAP.md, dan konstitusi AI proyek ini",

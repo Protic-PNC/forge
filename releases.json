@@ -1,7 +1,14 @@
 {
   "schema_version": "1.0",
-  "latest_version": "3.0.0",
+  "latest_version": "3.0.1",
   "releases": {
+    "3.0.1": {
+      "updated_blueprints": [
+        "git_workflow.template.md",
+        "ship.template.md"
+      ],
+      "summary": "Perbaikan Keamanan v3.0.1 (Automatic MCP Secret Hygiene Guard): (1) render_constitution.py kini otomatis menambahkan '.agents/mcp_config.json' ke '.gitignore' proyek target secara idempoten (baik pada /forge-constitution maupun /forge-update) agar PAT/kredensial MCP lokal tidak pernah ter-commit dan terblokir oleh GitHub Push Protection; (2) validate_constitution.py kini memverifikasi perlindungan '.agents/mcp_config.json' di '.gitignore' (error jika file ada namun belum di-gitignore); (3) Blueprint git_workflow.template.md & ship.template.md serta panduan Tahap 5 kini secara eksplisit mengaudit '.agents/mcp_config.json' bersama '.env' dan mewajibkan placeholder token."
+    },
     "3.0.0": {
       "updated_blueprints": [
         "00-router.template.md",
