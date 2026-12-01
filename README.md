@@ -7,7 +7,7 @@
 **Enterprise AI Constitution Scaffolder & Senior Architect Mentor**  
 *Built for Google Antigravity & Hermes Agent — crafted by [Protic PNC](https://github.com/Protic-PNC)*
 
-[![Version](https://img.shields.io/badge/version-3.0.1-0ea5e9?style=for-the-badge)](plugin.json)
+[![Version](https://img.shields.io/badge/version-3.0.2-0ea5e9?style=for-the-badge)](plugin.json)
 [![Antigravity](https://img.shields.io/badge/Google%20Antigravity-Native%20Plugin-10b981?style=for-the-badge)](https://antigravity.google/docs/plugins)
 [![Python](https://img.shields.io/badge/Python-3.8%2B%20Stdlib%20Only-f59e0b?style=for-the-badge)](#prasyarat)
 [![Protic PNC](https://img.shields.io/badge/Maintainer-Protic%20PNC-6366f1?style=for-the-badge)](https://github.com/Protic-PNC)

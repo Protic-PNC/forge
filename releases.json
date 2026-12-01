@@ -1,7 +1,17 @@
 {
   "schema_version": "1.0",
-  "latest_version": "3.0.1",
+  "latest_version": "3.0.2",
   "releases": {
+    "3.0.2": {
+      "updated_blueprints": [
+        "persona_mentor.template.md",
+        "design-review.template.md",
+        "references/design_review_cards.md",
+        "references/dual_track_protocol.md",
+        "debug.template.md"
+      ],
+      "summary": "Perbaikan UX Pedagogi v3.0.2 (Single Closing Box & Honest Industry Insight): (1) Menghapus duplikasi penutup ganda (boilerplate klise '💡 Pelajaran Arsitek: Di dunia software engineering tidak ada solusi sempurna...' yang bertabrakan dengan '🎯 Yang Perlu Kamu Jawab Sekarang') pada persona_mentor, design-review, design_review_cards, dan dual_track_protocol, serta melebur ajakan memilih + Safe Harbor ('Ikut saranmu') menjadi tepat 1x di kotak aksi paling bawah (khusus /debug tetap mempertahankan 1 kalimat takeaway spesifik-bug tanpa ajakan ganda); (2) Meningkatkan kejujuran epistemik The Curiosity Hook (selaras Hukum 8) menjadi 2 label tegas: '🔥 Kasus Industri Nyata' (khusus postmortem/engineering blog publik, dilarang mengarang angka fiktif) vs '🌐 Pola Praktik Industri' (untuk pola produksi umum), ringkas 1-2 kalimat tanpa boilerplate penutup berulang."
+    },
     "3.0.1": {
       "updated_blueprints": [
         "git_workflow.template.md",
