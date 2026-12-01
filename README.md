@@ -155,7 +155,7 @@ Lalu di dalam repositori proyek yang sudah pernah di-*forge*, jalankan:
 /forge-update
 ```
 Mesin **Declarative Re-render** akan:
-- Mendeteksi secara presisi hanya blueprint yang berubah di rentang rilis `plugin.json`.
+- Mendeteksi secara presisi hanya blueprint yang berubah di rentang rilis `releases.json`.
 - Merender ulang secara *lossless* dalam `< 1 detik` sambil **menjaga 100% utuh** `ADR_LOG`, `DDR_LOG`, `PRD.md`, `ROADMAP.md`, dan `ONBOARDING.md`.
 - Otomatis membersihkan folder skill *legacy* saat migrasi dari `v2.x` $\rightarrow$ `v3.0.0`, lalu memvalidasi ulang 8 invariant Antigravity.
 

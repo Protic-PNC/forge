@@ -13,7 +13,7 @@ description: >-
 >
 > **3 PILAR ARSITEKTUR DETERMINISTIC DECLARATIVE RE-RENDER (WAJIB PYTHON 3.8+):**
 > 1. **Zero Memory Burden:** AI DILARANG menebak atau menahan DNA proyek di memori obrolan. Sumber kebenaran tunggal (*Single Source of Truth*) DNA proyek adalah berkas fisik `.agents/forge_manifest.json` di disk.
-> 2. **Targeted Invalidation (Hemat Token 85%+):** AI HANYA merender berkas blueprint yang terdaftar di rentang `releases` dalam `plugin.json` Forge global menggunakan `--only`.
+> 2. **Targeted Invalidation (Hemat Token 85%+):** AI HANYA merender berkas blueprint yang terdaftar di rentang `releases` dalam `releases.json` Forge global menggunakan `--only`.
 > 3. **Deterministic Python Engine (`render_constitution.py` + `copy_static_assets.py` + `validate_constitution.py`):** Seluruh penulisan ulang berkas blueprint, preservasi zona kustom (`ADR_LOG`/`DDR_LOG`), dan penyalinan aset statis SHA-256 dieksekusi oleh mesin Python dalam `< 1 detik` (**0% *summarization bias*, 0× mengetik `"lanjut"` berpuluh kali!**). AI **DILARANG** mengetik ulang blueprint secara manual via `write_file`. Biarkan Git yang menyajikan diff!
 >
 > 🛑 **HARD STOP MACRO:** Di setiap akhir respons Anda (setiap kali selesai merender 1 fase/aksi), Anda WAJIB mencetak persis kalimat ini:
@@ -23,7 +23,7 @@ description: >-
 
 ## 🗺️ PETA MAPPING BLUEPRINT KE BERKAS LOKAL
 
-| Nama Blueprint di `plugin.json` | Jalur Berkas Fisik di Proyek Lokal |
+| Nama Blueprint di `releases.json` | Jalur Berkas Fisik di Proyek Lokal |
 |:---|:---|
 | `00-router.template.md` | `.agents/rules/00-router.md` |
 | `master_rules.template.md` | `.agents/rules/MASTER_RULES.md` |
@@ -68,17 +68,16 @@ description: >-
 ## 🔬 FASE 0: FAST VERSION & MANIFEST CHECK
 
 **Aksi:**
-0. **Pre-Flight Remote Sync Check (Anti-Stale Cache):**
-   Sebelum membaca berkas versi global, AI **WAJIB** memastikan repositori Forge global di disk lokal (`$LOCALAPPDATA/hermes/forge` atau direktori clone Forge terkait) selalu mutakhir dengan upstream GitHub:
-   - Jalankan sinkronisasi hening melalui terminal:
-     ```bash
-     git -C "$LOCALAPPDATA/hermes/forge" pull origin main
-     ```
-   - Ini menjamin bahwa jika ada commit rilis baru di GitHub dari mesin/sesi lain, cache lokal di laptop langsung ter-refresh secara otomatis sebelum evaluasi versi dimulai.
+0. **Pre-Flight Remote Sync Check (Anti-Stale Cache — Khusus Instalasi Git Clone):**
+   Jika direktori plugin Forge global (`$HOME/.gemini/config/plugins/forge` pada Antigravity atau `$LOCALAPPDATA/hermes/forge` pada Hermes) adalah repositori Git (memiliki folder `.git`), jalankan sinkronisasi hening terlebih dahulu agar cache lokal mutakhir:
+   ```bash
+   git -C "<FORGE_ROOT>" pull origin main
+   ```
+   *(Lewati langkah ini jika Forge diinstal melalui Antigravity Marketplace tanpa folder `.git`, karena Antigravity mengelola pembaruan plugin secara otomatis).*
 1. Periksa keberadaan berkas fisik `.agents/forge_manifest.json` di repositori lokal menggunakan tools pembaca file:
    - **Jika TIDAK ADA:** AI wajib menginformasikan: *"Berkas `.agents/forge_manifest.json` belum ditemukan (proyek ini di-forge sebelum versi 1.1.0). Jalankan `/forge-constitution` sekali lagi untuk menggenerasi manifest DNA resmi proyek ini."* → **STOP.**
 2. Baca `forge_version` dari `.agents/forge_manifest.json`.
-3. Baca `version` global dan riwayat `releases` dari berkas `plugin.json` Forge global.
+3. Baca `version` global dari `plugin.json` dan riwayat `releases` dari `releases.json` di root direktori Forge global.
 4. **Evaluasi Versi & Force Bypass:**
    - **Pemeriksaan Opsi Force Re-sync:** Jika developer menyertakan argumen `--force` (misal: `/forge-update --force`), atau secara eksplisit meminta perbaikan/sinkronisasi ulang berkas:
      Abaikan perbandingan versi sama, tetapkan daftar target ke seluruh `updated_blueprints` pada rilis versi aktif saat ini (atau seluruh blueprint jika diminta perbaikan total), dan **Lanjutkan ke Fase 1**.
@@ -99,7 +98,7 @@ description: >-
 **Tujuan:** Menemukan secara presisi HANYA berkas yang berubah antara `local_version` hingga `global_version`. Mengabaikan berkas lainnya untuk menghemat token dan waktu.
 
 **Aksi:**
-1. Telusuri objek `releases` di `plugin.json` untuk semua versi yang berada di antara `local_version` (eksklusif) hingga `global_version` (inklusif).
+1. Telusuri objek `releases` di `releases.json` untuk semua versi yang berada di antara `local_version` (eksklusif) hingga `global_version` (inklusif).
 2. Kumpulkan seluruh `updated_blueprints` secara unik (deduplikasi).
 3. Kumpulkan seluruh `summary` pembaruan dari versi-versi terkait.
 4. Petakan nama blueprint ke jalur berkas lokal menggunakan **Tabel Mapping** di atas.

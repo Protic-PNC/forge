@@ -52,7 +52,7 @@ Setelah `--apply` berhasil:
    python skills/forge-constitution/scripts/copy_static_assets.py --target-root "." --profile fullstack --dry-run
    ```
 2. Jika ada perubahan argumen/kontrak baru pada skrip atau panduan upstream yang bermanfaat, periksa berkas `used_by_blueprints` terkait.
-3. Ingatkan maintainer apakah pembaruan ini perlu dicatat pada rilis `plugin.json` (agar proyek mahasiswa bisa menariknya lewat `/forge-update`) dan ditawarkan untuk `git commit` lokal.
+3. Ingatkan maintainer apakah pembaruan ini perlu dicatat pada `plugin.json` (`version`) & `releases.json` (agar proyek mahasiswa bisa menariknya lewat `/forge-update`) dan ditawarkan untuk `git commit` lokal.
 
 ---
 
