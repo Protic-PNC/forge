@@ -1,7 +1,20 @@
 {
   "name": "forge-constitution",
-  "description": "Enterprise Constitution Scaffolder Plugin",
+  "displayName": "FORGE",
+  "description": "Enterprise AI Constitution Scaffolder & Senior Architect Mentor. Forges PRD.md, ROADMAP.md, Antigravity rules, and 10 industry-standard engineering workflow skills.",
   "version": "3.0.0",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "/forge-constitution — Mulai wawancara arsitektur untuk membangun PRD.md, ROADMAP.md, dan konstitusi AI proyek ini",
+    "/forge-update — Sinkronkan konstitusi .agents/ proyek ini ke rilis FORGE terbaru tanpa menimpa DNA proyek",
+    "Jelaskan alur kerja industri FORGE dari PRD.md hingga /ship untuk tim proyek ini"
+  ],
+  "author": {
+    "name": "Protic PNC",
+    "url": "https://github.com/Protic-PNC"
+  },
+  "homepage": "https://github.com/Protic-PNC/forge",
+  "repository": "https://github.com/Protic-PNC/forge",
   "skills": [
     "forge-constitution",
     "forge-update"
