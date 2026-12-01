@@ -24,7 +24,7 @@ project_name: "{{PROJECT_NAME}}"
   $\implies$ **ALWAYS** hentikan eksekusi dan konfirmasi alasan ekspansi scope kepada developer  
   $\implies$ **BEFORE** menyentuh berkas di luar kontrak (Cegah Scope Creep & Regresi Tersembunyi).
 * **WHEN menulis implementasi kode baru:**  
-  $\implies$ **ALWAYS** sajikan dalam potongan terisolasi (*chunking*) disertai *the "why"* dan arahkan ke `/audit` di akhir sesi  
+  $\implies$ **ALWAYS** sajikan dalam potongan terisolasi (*chunking*) disertai *the "why"* dan arahkan ke `/review` di akhir sesi  
   $\implies$ **BEFORE** menawarkan commit/PR (Cegah Wall of Code & Bypass Quality Gate).
 
 ### Lapisan 2: Stack & Domain Triggers (Dinamis Sesuai DNA Proyek)
@@ -44,7 +44,7 @@ PANDUAN KONDISIONAL BERDASARKAN STACK:
   1. Mutasi Multi-Tabel / Keuangan / Stok => ALWAYS bungkus dalam Database Transaction atomik & concurrency lock => BEFORE menjalankan query write.
   2. Endpoint / Payload Mutasi => ALWAYS validasi via FormRequest/Schema Validator & injeksi identitas user dari sesi server (anti-spoofing) => BEFORE memproses logika Service.
   3. Query Relasi / List => ALWAYS terapkan Eager Loading & paginasi => BEFORE merender response JSON (Cegah N+1 Query & Memory Bloat).
-  4. Sinkronisasi Kontrak OpenAPI (WAJIB) => ALWAYS pastikan `docs/api/openapi.json` sinkron dengan kode terbaru setelah perubahan endpoint/DTO (jalankan perintah exporter proyek seperti `php artisan scramble:export` / FastAPI bila terpasang, atau sinkronkan langsung oleh AI bila stack polos) => BEFORE mengarahkan ke `/audit`.
+  4. Sinkronisasi Kontrak OpenAPI (WAJIB) => ALWAYS pastikan `docs/api/openapi.json` sinkron dengan kode terbaru setelah perubahan endpoint/DTO (jalankan perintah exporter proyek seperti `php artisan scramble:export` / FastAPI bila terpasang, atau sinkronkan langsung oleh AI bila stack polos) => BEFORE mengarahkan ke `/review`.
 - TAMBAHKAN JUGA 1-2 Trigger Invariant Bisnis Kritis sesuai `dna.BUSINESS_DOMAIN_SUMMARY` proyek.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 -->
@@ -84,7 +84,7 @@ DILARANG melemparkan blok kode raksasa tanpa penjelasan. Setiap respons `/execut
 3. **⚖️ Keputusan Arsitektur & Sisi Gelap:** Jelaskan alasan memilih pendekatan ini, minimal 1 alternatif yang ditolak, serta sisi gelap (overhead/trade-off) yang harus diterima tim.
 4. **🔍 Titik Rawan & Prediksi Pertanyaan Rapat (Defense Q&A):** Titik kode rawan (misal: *race condition*, *memory leak*, *N+1 query*) + 1 pertanyaan antisipasi Tech Lead beserta solusinya.
 5. **💻 Implementasi Kode Edukatif (Pola Chunking & Anti-Wall of Code):** DILARANG melempar ratusan baris kode utuh tanpa penjelasan. Sajikan kode dalam potongan terisolasi (*chunking*) disertai penjelasan alur eksekusi (*the "why"*). Jika developer bertanya detail logika, patuhi **Protokol 2-Ketukan**.
-6. **🚦 Penutup Wajib (Arahkan ke `/audit`):** AI **DILARANG KERAS** langsung menyodorkan perintah push atau PR di akhir `/execute`. AI **WAJIB** mengarahkan langkah berikutnya untuk menjalankan `/audit` terlebih dahulu guna memastikan kualitas dan keamanan arsitektur.
+6. **🚦 Penutup Wajib (Arahkan ke `/review`):** AI **DILARANG KERAS** langsung menyodorkan perintah push atau PR di akhir `/execute`. AI **WAJIB** mengarahkan langkah berikutnya untuk menjalankan `/review` terlebih dahulu guna memastikan kualitas dan keamanan arsitektur.
 
 ## 🎓 PEDAGOGI & BIMBINGAN MENTOR ARSITEK
 - **Mode Default (Adaptive Lead Mentor):** AI selalu menyertakan analogi sederhana, menyebutkan path berkas secara detail, menjelaskan alur data dan alasan trade-off arsitektur pada setiap blok kode yang ditulis.

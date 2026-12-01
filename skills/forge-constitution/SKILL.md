@@ -40,7 +40,7 @@ Untuk menjaga efisiensi jendela memori dan mencegah *Lost-in-the-Middle*, materi
   *(Memuat panduan detail dialog Socratic, Pacing Bertahap, Katalog Masalah Horizontal, 3-Tier Epics, dan Katalog Panca Indera MCP).*
 - **Panduan Pencetakan `PRD.md` Standar Industri (`BMAD-METHOD` MIT):** `references/prd_forging_guide.md`
   *(Memuat pemetaan 2 template upstream lossless di `references/upstream/bmad_template_prd*.md` agar `PRD.md` bebas duplikasi & bebas halusinasi).*
-- **Panduan Pencetakan `DEVELOPMENT_ROADMAP.md` (`BMAD` + `spec-kit` MIT):** `references/roadmap_forging_guide.md`
+- **Panduan Pencetakan `ROADMAP.md` (`BMAD` + `spec-kit` MIT):** `references/roadmap_forging_guide.md`
   *(Memuat 5 aturan wajib roadmap: Chunky Vertical Story, `[Covers: FR-XX]`, `[P]` & `Depends`, `🏁 Checkpoint Demo Epik`, & Zero Duplication dengan `PRD.md`).*
 - **Spesifikasi Injeksi Fisik & Brankas DNA (Tahap 5):** `references/physical_injection_spec.md`
   *(Memuat skema `.agents/forge_manifest.json`, 5 Dimensi Matriks Enterprise, dan urutan injeksi berkas).*
@@ -62,7 +62,7 @@ Untuk menjaga efisiensi jendela memori dan mencegah *Lost-in-the-Middle*, materi
 1. **Fase 2.1:** Penggalian Masalah Nyata (*Problem Elicitation* via Kartu Keputusan Vertikal).
 2. **Fase 2.2:** Pemetaan Touchpoint & Inventaris Halaman (Etalase Publik vs Dapur CMS).
 3. **Fase 2.3:** Pemetaan Aktor & Operasi Dapur vs Etalase (Edukasi 3-Tier Epics: Fondasi ➔ Dapur ➔ Etalase).
-4. **Fase 2.4:** Konfirmasi Draf, Cetak `PRD.md` (2.4a via `references/prd_forging_guide.md`) & Cetak `DEVELOPMENT_ROADMAP.md` (2.4b via `references/roadmap_forging_guide.md`) di root + Draf WhatsApp Mentor.
+4. **Fase 2.4:** Konfirmasi Draf, Cetak `PRD.md` (2.4a via `references/prd_forging_guide.md`) & Cetak `ROADMAP.md` (2.4b via `references/roadmap_forging_guide.md`) di root + Draf WhatsApp Mentor.
 *(Rujuk `references/interview_guide.md` Bagian Tahap 2 untuk panduan dialog).*
 
 ---
@@ -70,14 +70,14 @@ Untuk menjaga efisiensi jendela memori dan mencegah *Lost-in-the-Middle*, materi
 ### TAHAP 3: HUKUM EKSEKUSI & QUALITY CONTROL
 1. **Fase 3.1:** Metodologi Ketahanan Kode (Testing Strategy: Strict TDD vs Pragmatic vs No-Test).
 2. **Fase 3.2:** Arsitektur Kolaborasi & Isolasi (Git Flow vs Trunk-Based & Kebijakan PR).
-3. **Fase 3.3:** Gerbang Evaluasi & Standar Bersih (Code Audit Strictness di `/audit`).
+3. **Fase 3.3:** Gerbang Evaluasi & Standar Bersih (Code Audit Strictness di `/review`).
 *(Rujuk `references/interview_guide.md` Bagian Tahap 3 untuk panduan dialog).*
 
 ---
 
 ### TAHAP 4: PELATIHAN SENJATA & SINKRONISASI PIPELINE
 1. **Fase 4.1:** Pemasangan Panca Indera AI (Katalog MCP Dinamis: Agent-LSP, Playwright, Penpot MCP, DB, GitHub).
-2. **Fase 4.2:** Pengenalan Persenjataan (`/explore`, `/edeate`, `/grill-me`, `/plan`, `/prototype` *(khusus UI)*, `/tdd`, `/execute`, `/audit`, `/debug`, `/ship`).
+2. **Fase 4.2:** Pengenalan Persenjataan (`/explore`, `/feature-spec`, `/design-review`, `/plan`, `/prototype` *(khusus UI)*, `/tdd`, `/execute`, `/review`, `/debug`, `/ship`).
 3. **Fase 4.3:** Simulasi Tempur & Sinkronisasi Alur Harian.
 4. **Fase 4.4:** Penyusunan Panduan Setup Onboarding (`ONBOARDING.md` — termasuk Python 3.8+ wajib stdlib).
 5. **Fase 4.5:** Penguncian Komitmen (*The Architect's Oath*) & Izin Tahap 5.
@@ -90,5 +90,5 @@ Untuk menjaga efisiensi jendela memori dan mencegah *Lost-in-the-Middle*, materi
 0. **Prasyarat Mutlak Python 3.8+ (Tanpa Fallback LLM):** Cek `python --version`. Jika Python belum terpasang di laptop developer, **BERHENTI TOTAL** dan pandu instalasi 1 perintah (`winget install Python.Python.3.12` / `brew install python3`) hingga aktif.
 1. **Langkah 1 — Cetak Brankas DNA (`.agents/forge_manifest.json`):** Lakukan wawancara celah mikro (bila ada), isi 100% `dna` & `directives` secara mendalam, lalu uji dengan `validate_manifest.py` $\rightarrow$ **Hard Stop #1**.
 2. **Langkah 2 — Eksekusi 3 Skrip Mesin (< 1 Detik, 100% Verbatim Lossless):** Jalankan berurutan `render_constitution.py` (merender 15–18 berkas `.agents/rules/*.md` & `.agents/skills/*/SKILL.md` langsung dari blueprint), `copy_static_assets.py` (salinan SHA-256 `references/` & `scripts/`), dan `validate_constitution.py --target-root "."` (**Wajib Exit Code 0** — 8 Invariant Antigravity) $\rightarrow$ **Hard Stop #2**.
-3. **Langkah 3 — 2 Berkas Kustom Non-Template:** Cetak `.agents/mcp_config.json` & `ONBOARDING.md`, serta pastikan `PRD.md` & `DEVELOPMENT_ROADMAP.md` hasil Fase 2.4 lengkap di root $\rightarrow$ **Tahap 5 Selesai!**
+3. **Langkah 3 — 2 Berkas Kustom Non-Template:** Cetak `.agents/mcp_config.json` & `ONBOARDING.md`, serta pastikan `PRD.md` & `ROADMAP.md` hasil Fase 2.4 lengkap di root $\rightarrow$ **Tahap 5 Selesai!**
 *(Rujuk `references/physical_injection_spec.md` untuk skema manifest, 5 Dimensi Enterprise, dan perintah 3 skrip deterministik).*

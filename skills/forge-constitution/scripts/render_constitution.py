@@ -15,7 +15,7 @@ dari `blueprints/*.template.md` menggunakan `.agents/forge_manifest.json` secara
 Contoh Pemakaian:
   python render_constitution.py --target-root "." --profile fullstack
   python render_constitution.py --target-root "." --profile fe --dry-run
-  python render_constitution.py --target-root "." --profile be --update --only master_rules.template.md audit.template.md
+  python render_constitution.py --target-root "." --profile be --update --only master_rules.template.md review.template.md
 """
 
 import argparse
@@ -23,6 +23,7 @@ import datetime
 import json
 import os
 import re
+import shutil
 import sys
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -40,17 +41,31 @@ BLUEPRINT_MAP = [
     ("architecture.template.md", ".agents/rules/ARCHITECTURE.md", "all", "rule"),
     ("design.template.md", ".agents/rules/DESIGN.md", "fe", "rule"),
     ("git_workflow.template.md", ".agents/rules/GIT_WORKFLOW.md", "all", "rule"),
-    ("edeate.template.md", ".agents/skills/project-edeate/SKILL.md", "all", "skill"),
-    ("grill-me.template.md", ".agents/skills/project-grill-me/SKILL.md", "all", "skill"),
+    ("feature-spec.template.md", ".agents/skills/project-feature-spec/SKILL.md", "all", "skill"),
+    ("design-review.template.md", ".agents/skills/project-design-review/SKILL.md", "all", "skill"),
     ("plan.template.md", ".agents/skills/project-plan/SKILL.md", "all", "skill"),
     ("prototype.template.md", ".agents/skills/project-prototype/SKILL.md", "fe", "skill"),
     ("tdd.template.md", ".agents/skills/project-tdd/SKILL.md", "all", "skill"),
     ("execute.template.md", ".agents/skills/project-execute/SKILL.md", "all", "skill"),
-    ("audit.template.md", ".agents/skills/project-audit/SKILL.md", "all", "skill"),
+    ("review.template.md", ".agents/skills/project-review/SKILL.md", "all", "skill"),
     ("debug.template.md", ".agents/skills/project-debug/SKILL.md", "all", "skill"),
     ("epic_persistence.template.md", ".agents/skills/project-epic-persistence/SKILL.md", "all", "skill"),
     ("explore.template.md", ".agents/skills/project-explore/SKILL.md", "all", "skill"),
     ("ship.template.md", ".agents/skills/project-ship/SKILL.md", "all", "skill"),
+]
+
+# Alias migrasi v2.x -> v3.0.0 agar --only dari rilis lama tetap terselesaikan mulus
+LEGACY_BLUEPRINT_ALIASES = {
+    "edeate.template.md": "feature-spec.template.md",
+    "grill-me.template.md": "design-review.template.md",
+    "audit.template.md": "review.template.md",
+}
+
+# Folder skill legacy v2.x yang otomatis dibersihkan saat --update ke v3.0.0 (cegah skill ganda)
+LEGACY_SKILL_DIRS = [
+    ".agents/skills/project-edeate",
+    ".agents/skills/project-grill-me",
+    ".agents/skills/project-audit",
 ]
 
 PRESERVED_ZONES = {
@@ -198,7 +213,7 @@ def render_all(forge_root, target_root, profile, manifest_path=None, only=None, 
             global_version = None
 
     tags = active_tags(profile)
-    only_set = set(only) if only else None
+    only_set = {LEGACY_BLUEPRINT_ALIASES.get(x, x) for x in only} if only else None
     today = datetime.date.today().isoformat()
 
     staged = []
@@ -252,12 +267,22 @@ def render_all(forge_root, target_root, profile, manifest_path=None, only=None, 
             "status": "DRY_RUN" if dry_run else "RENDERED_LOSSLESS",
         })
 
+    removed_legacy = []
+    if update_mode:
+        for rel_dir in LEGACY_SKILL_DIRS:
+            abs_dir = os.path.join(target_root, rel_dir)
+            if os.path.isdir(abs_dir):
+                if not dry_run:
+                    shutil.rmtree(abs_dir)
+                removed_legacy.append(rel_dir)
+
     return {
         "ok": True,
         "profile": profile,
         "version": global_version or manifest.get("forge_version"),
         "count": len(results),
         "rendered": results,
+        "removed_legacy": removed_legacy,
         "missing": [],
     }
 
@@ -326,6 +351,11 @@ def main():
     for item in report["rendered"]:
         pz = f" [preserved: {', '.join(item['preserved_zones'])}]" if item["preserved_zones"] else ""
         print(f"  - [{item['status']}] `{item['target']}` ({item['bytes']} B){pz}")
+    if report.get("removed_legacy"):
+        lbl = "WOULD_REMOVE_LEGACY" if args.dry_run else "REMOVED_LEGACY"
+        print("\n🧹 **Pembersihan Folder Skill Legacy v2.x:**")
+        for leg in report["removed_legacy"]:
+            print(f"  - [{lbl}] `{leg}`")
     sys.exit(0)
 
 

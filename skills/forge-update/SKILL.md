@@ -32,31 +32,31 @@ description: >-
 | `architecture.template.md` | `.agents/rules/ARCHITECTURE.md` |
 | `design.template.md` | `.agents/rules/DESIGN.md` *(Khusus Proyek FE/Fullstack)* |
 | `git_workflow.template.md` | `.agents/rules/GIT_WORKFLOW.md` |
-| `edeate.template.md` | `.agents/skills/project-edeate/SKILL.md` |
-| `references/dual_track_protocol.md` | `.agents/skills/project-edeate/references/dual_track_protocol.md` |
-| `references/ticket_variants.md` | `.agents/skills/project-edeate/references/ticket_variants.md` |
-| `references/anti_patterns.md` | `.agents/skills/project-edeate/references/anti_patterns.md` |
-| `grill-me.template.md` | `.agents/skills/project-grill-me/SKILL.md` |
-| `references/grill_cards_and_guards.md` | `.agents/skills/project-grill-me/references/grill_cards_and_guards.md` |
+| `feature-spec.template.md` *(alias lama: `edeate.template.md`)* | `.agents/skills/project-feature-spec/SKILL.md` |
+| `references/dual_track_protocol.md` | `.agents/skills/project-feature-spec/references/dual_track_protocol.md` |
+| `references/ticket_variants.md` | `.agents/skills/project-feature-spec/references/ticket_variants.md` |
+| `references/anti_patterns.md` | `.agents/skills/project-feature-spec/references/anti_patterns.md` |
+| `design-review.template.md` *(alias lama: `grill-me.template.md`)* | `.agents/skills/project-design-review/SKILL.md` |
+| `references/design_review_cards.md` | `.agents/skills/project-design-review/references/design_review_cards.md` |
 | `plan.template.md` | `.agents/skills/project-plan/SKILL.md` |
-| `references/adversarial_review_lens.md` | `.agents/skills/project-plan/references/adversarial_review_lens.md` & `.agents/skills/project-audit/references/adversarial_review_lens.md` |
+| `references/adversarial_review_lens.md` | `.agents/skills/project-plan/references/adversarial_review_lens.md` & `.agents/skills/project-review/references/adversarial_review_lens.md` |
 | `references/database_design_checklist.md` | `.agents/skills/project-plan/references/database_design_checklist.md` *(Khusus Proyek dengan DB)* |
 | `prototype.template.md` | `.agents/skills/project-prototype/SKILL.md` *(Khusus Proyek FE/Fullstack)* |
 | `references/anti_slop_design_guide.md` | `.agents/skills/project-prototype/references/anti_slop_design_guide.md` *(Khusus Proyek FE/Fullstack)* |
 | `references/upstream/*` | `.agents/skills/project-prototype/references/upstream/*` *(Khusus Proyek FE/Fullstack — 100% Lossless via `copy_static_assets.py`)* |
 | `scripts/design_token_generator.py` | `.agents/skills/project-prototype/scripts/design_token_generator.py` *(Khusus Proyek FE/Fullstack)* |
-| `scripts/finish_lint.py` | `.agents/skills/project-prototype/scripts/finish_lint.py` & `.agents/skills/project-audit/scripts/finish_lint.py` *(Khusus Proyek FE/Fullstack)* |
-| `scripts/state_matrix_checker.py` | `.agents/skills/project-prototype/scripts/state_matrix_checker.py` & `.agents/skills/project-audit/scripts/state_matrix_checker.py` *(Khusus Proyek FE/Fullstack)* |
+| `scripts/finish_lint.py` | `.agents/skills/project-prototype/scripts/finish_lint.py` & `.agents/skills/project-review/scripts/finish_lint.py` *(Khusus Proyek FE/Fullstack)* |
+| `scripts/state_matrix_checker.py` | `.agents/skills/project-prototype/scripts/state_matrix_checker.py` & `.agents/skills/project-review/scripts/state_matrix_checker.py` *(Khusus Proyek FE/Fullstack)* |
 | `tdd.template.md` | `.agents/skills/project-tdd/SKILL.md` |
 | `execute.template.md` | `.agents/skills/project-execute/SKILL.md` |
-| `audit.template.md` | `.agents/skills/project-audit/SKILL.md` |
-| `references/audit_handoff_package.md` | `.agents/skills/project-audit/references/audit_handoff_package.md` |
-| `references/audit_visual_gate.md` | `.agents/skills/project-audit/references/audit_visual_gate.md` *(Khusus Proyek FE/Fullstack)* |
-| `references/audit_api_checklist.md` | `.agents/skills/project-audit/references/audit_api_checklist.md` *(Khusus Proyek BE/Fullstack)* |
-| `scripts/classify_blast_radius.py` | `.agents/skills/project-audit/scripts/classify_blast_radius.py` |
-| `scripts/api_linter.py` | `.agents/skills/project-audit/scripts/api_linter.py` *(Khusus Proyek BE/Fullstack)* |
-| `scripts/breaking_change_detector.py` | `.agents/skills/project-audit/scripts/breaking_change_detector.py` *(Khusus Proyek BE/Fullstack)* |
-| `scripts/api_scorecard.py` | `.agents/skills/project-audit/scripts/api_scorecard.py` *(Khusus Proyek BE/Fullstack)* |
+| `review.template.md` *(alias lama: `audit.template.md`)* | `.agents/skills/project-review/SKILL.md` |
+| `references/review_handoff_package.md` | `.agents/skills/project-review/references/review_handoff_package.md` |
+| `references/review_visual_gate.md` | `.agents/skills/project-review/references/review_visual_gate.md` *(Khusus Proyek FE/Fullstack)* |
+| `references/review_api_checklist.md` | `.agents/skills/project-review/references/review_api_checklist.md` *(Khusus Proyek BE/Fullstack)* |
+| `scripts/classify_blast_radius.py` | `.agents/skills/project-review/scripts/classify_blast_radius.py` |
+| `scripts/api_linter.py` | `.agents/skills/project-review/scripts/api_linter.py` *(Khusus Proyek BE/Fullstack)* |
+| `scripts/breaking_change_detector.py` | `.agents/skills/project-review/scripts/breaking_change_detector.py` *(Khusus Proyek BE/Fullstack)* |
+| `scripts/api_scorecard.py` | `.agents/skills/project-review/scripts/api_scorecard.py` *(Khusus Proyek BE/Fullstack)* |
 | `debug.template.md` | `.agents/skills/project-debug/SKILL.md` |
 | `epic_persistence.template.md` | `.agents/skills/project-epic-persistence/SKILL.md` |
 | `explore.template.md` | `.agents/skills/project-explore/SKILL.md` |
@@ -121,7 +121,7 @@ description: >-
    | # | Blueprint Asal | Target Berkas Lokal | Status |
    |:--|:---|:---|:---|
    | 1 | `master_rules.template.md` | `.agents/rules/MASTER_RULES.md` | [PEMBARUAN] |
-   | 2 | `grill-me.template.md` | `.agents/skills/project-grill-me/SKILL.md` | [PEMBARUAN] |
+   | 2 | `design-review.template.md` | `.agents/skills/project-design-review/SKILL.md` | [PEMBARUAN] |
    | 3 | `debug.template.md` | `.agents/skills/project-debug/SKILL.md` | [PEMBARUAN] |
    | 4 | `arsip.template.md` | `.agents/rules/ARSIP.md` | [BERKAS BARU] |
    
@@ -208,4 +208,4 @@ Setelah seluruh berkas terdampak selesai dirender ulang:
 | **Menebak DNA dari Riwayat Chat** | Halusinasi variabel, salah nama DB/stack | Wajib membaca data murni dari `.agents/forge_manifest.json` |
 | **Membaca Seluruh Blueprint Sekaligus** | Menghabiskan token, memicu *lost in the middle* | Wajib hanya membaca blueprint yang ada di daftar `updated_blueprints` rilis |
 | **Mengetik Ulang Blueprint via `write_file`** | *Summarization bias*, typo frontmatter, 20–34× `"lanjut"` manual | Wajib gunakan `render_constitution.py` & `copy_static_assets.py` (Python 3.8+) |
-| **Menyentuh Berkas Non-Blueprint** | Menimpa PRD, Roadmap, Onboarding, atau MCP config | DILARANG menyentuh `PRD.md`, `DEVELOPMENT_ROADMAP.md`, `ONBOARDING.md`, atau `mcp_config.json` |
+| **Menyentuh Berkas Non-Blueprint** | Menimpa PRD, Roadmap, Onboarding, atau MCP config | DILARANG menyentuh `PRD.md`, `ROADMAP.md` *(atau `DEVELOPMENT_ROADMAP.md` pada proyek legacy)*, `ONBOARDING.md`, atau `mcp_config.json` |

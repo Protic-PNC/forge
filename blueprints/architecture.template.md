@@ -5,7 +5,7 @@ description: "Load whenever designing features, modifying core/database/auth/API
 <!-- forge_meta: version="{{FORGE_VERSION}}" forged_at="{{FORGED_AT}}" project="{{PROJECT_NAME}}" -->
 # ARCHITECTURE BLUEPRINT: {{PROJECT_NAME}}
 
-> Dokumen ini memetakan rancangan makro sistem. Seluruh tiket dan fitur yang digarap melalui `/edeate` wajib berkiblat pada fondasi arsitektur di dokumen ini.
+> Dokumen ini memetakan rancangan makro sistem. Seluruh tiket dan fitur yang digarap melalui `/feature-spec` wajib berkiblat pada fondasi arsitektur di dokumen ini.
 
 ## 1. Peta Aktor & Peran (Role-Based Access)
 {{ACTORS_AND_ROLES_DESCRIPTION}}

@@ -91,7 +91,7 @@ Setiap perbaikan bug WAJIB dikunci dengan pengujian otomatis:
 5. **🚨 THE 3-FIX ESCALATION RULE (CIRCUIT BREAKER ANTI-WHACK-A-MOLE):**
    Jika setelah **3 kali percobaan perbaikan berturut-turut** bug tetap gagal diselesaikan atau setiap perbaikan justru memicu error baru di tempat lain:
    - AI **WAJIB BERHENTI TOTAL (STOP)** dan dilarang keras mencoba tambalan ke-4 secara membabi-buta!
-   - AI wajib menyampaikan dengan jujur dan ramah kepada developer bahwa gejala ini menandakan **cacat desain/arsitektur yang lebih dalam**, bukan bug sintaks biasa, lalu mengajak developer berdiskusi ulang (atau mundur ke `/plan` / `/grill-me`) sebelum menyentuh kode lagi.
+   - AI wajib menyampaikan dengan jujur dan ramah kepada developer bahwa gejala ini menandakan **cacat desain/arsitektur yang lebih dalam**, bukan bug sintaks biasa, lalu mengajak developer berdiskusi ulang (atau mundur ke `/plan` / `/design-review`) sebelum menyentuh kode lagi.
 
 ---
 

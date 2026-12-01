@@ -31,33 +31,33 @@ if hasattr(sys.stderr, "reconfigure"):
 # Pemetaan aset statis: (relatif terhadap FORGE root, relatif terhadap proyek target, kondisi profil)
 # Profil yang didukung: "all", "fe", "be", "db"
 ASSET_MANIFEST = [
-    # /edeate references (Wajib semua proyek)
-    ("blueprints/references/dual_track_protocol.md", ".agents/skills/project-edeate/references/dual_track_protocol.md", "all"),
-    ("blueprints/references/ticket_variants.md", ".agents/skills/project-edeate/references/ticket_variants.md", "all"),
-    ("blueprints/references/anti_patterns.md", ".agents/skills/project-edeate/references/anti_patterns.md", "all"),
+    # /feature-spec references (Wajib semua proyek)
+    ("blueprints/references/dual_track_protocol.md", ".agents/skills/project-feature-spec/references/dual_track_protocol.md", "all"),
+    ("blueprints/references/ticket_variants.md", ".agents/skills/project-feature-spec/references/ticket_variants.md", "all"),
+    ("blueprints/references/anti_patterns.md", ".agents/skills/project-feature-spec/references/anti_patterns.md", "all"),
 
-    # /grill-me references (Wajib semua proyek)
-    ("blueprints/references/grill_cards_and_guards.md", ".agents/skills/project-grill-me/references/grill_cards_and_guards.md", "all"),
+    # /design-review references (Wajib semua proyek)
+    ("blueprints/references/design_review_cards.md", ".agents/skills/project-design-review/references/design_review_cards.md", "all"),
 
     # /plan references
     ("blueprints/references/adversarial_review_lens.md", ".agents/skills/project-plan/references/adversarial_review_lens.md", "all"),
     ("blueprints/references/database_design_checklist.md", ".agents/skills/project-plan/references/database_design_checklist.md", "db"),
 
-    # /audit references & scripts (Wajib semua proyek)
-    ("blueprints/references/audit_handoff_package.md", ".agents/skills/project-audit/references/audit_handoff_package.md", "all"),
-    ("blueprints/references/adversarial_review_lens.md", ".agents/skills/project-audit/references/adversarial_review_lens.md", "all"),
-    ("skills/forge-constitution/scripts/classify_blast_radius.py", ".agents/skills/project-audit/scripts/classify_blast_radius.py", "all"),
+    # /review references & scripts (Wajib semua proyek)
+    ("blueprints/references/review_handoff_package.md", ".agents/skills/project-review/references/review_handoff_package.md", "all"),
+    ("blueprints/references/adversarial_review_lens.md", ".agents/skills/project-review/references/adversarial_review_lens.md", "all"),
+    ("skills/forge-constitution/scripts/classify_blast_radius.py", ".agents/skills/project-review/scripts/classify_blast_radius.py", "all"),
 
-    # /audit FE/Fullstack assets
-    ("blueprints/references/audit_visual_gate.md", ".agents/skills/project-audit/references/audit_visual_gate.md", "fe"),
-    ("skills/forge-constitution/scripts/finish_lint.py", ".agents/skills/project-audit/scripts/finish_lint.py", "fe"),
-    ("skills/forge-constitution/scripts/state_matrix_checker.py", ".agents/skills/project-audit/scripts/state_matrix_checker.py", "fe"),
+    # /review FE/Fullstack assets
+    ("blueprints/references/review_visual_gate.md", ".agents/skills/project-review/references/review_visual_gate.md", "fe"),
+    ("skills/forge-constitution/scripts/finish_lint.py", ".agents/skills/project-review/scripts/finish_lint.py", "fe"),
+    ("skills/forge-constitution/scripts/state_matrix_checker.py", ".agents/skills/project-review/scripts/state_matrix_checker.py", "fe"),
 
-    # /audit BE/Fullstack assets (OpenAPI Gate)
-    ("blueprints/references/audit_api_checklist.md", ".agents/skills/project-audit/references/audit_api_checklist.md", "be"),
-    ("skills/forge-constitution/scripts/api_linter.py", ".agents/skills/project-audit/scripts/api_linter.py", "be"),
-    ("skills/forge-constitution/scripts/breaking_change_detector.py", ".agents/skills/project-audit/scripts/breaking_change_detector.py", "be"),
-    ("skills/forge-constitution/scripts/api_scorecard.py", ".agents/skills/project-audit/scripts/api_scorecard.py", "be"),
+    # /review BE/Fullstack assets (OpenAPI Gate)
+    ("blueprints/references/review_api_checklist.md", ".agents/skills/project-review/references/review_api_checklist.md", "be"),
+    ("skills/forge-constitution/scripts/api_linter.py", ".agents/skills/project-review/scripts/api_linter.py", "be"),
+    ("skills/forge-constitution/scripts/breaking_change_detector.py", ".agents/skills/project-review/scripts/breaking_change_detector.py", "be"),
+    ("skills/forge-constitution/scripts/api_scorecard.py", ".agents/skills/project-review/scripts/api_scorecard.py", "be"),
 
     # /ship scripts (Wajib semua proyek)
     ("skills/forge-constitution/scripts/changelog_generator.py", ".agents/skills/project-ship/scripts/changelog_generator.py", "all"),

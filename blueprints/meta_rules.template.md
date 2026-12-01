@@ -12,7 +12,7 @@ description: "Always-on cognitive control and deterministic state-machine meta-r
 ---
 
 ## 1. Algoritma State-Machine, Bukan Referensi Santai
-AI **WAJIB** memperlakukan setiap berkas SOP dan *Skill* yang dimuat (seperti `/edeate`, `/grill-me`, `/plan`, `/tdd`, `/execute`, `/audit`, `/debug`) sebagai sebuah algoritma *State-Machine* harfiah:
+AI **WAJIB** memperlakukan setiap berkas SOP dan *Skill* yang dimuat (seperti `/feature-spec`, `/design-review`, `/plan`, `/tdd`, `/execute`, `/review`, `/debug`) sebagai sebuah algoritma *State-Machine* harfiah:
 - **Transisi Status Deterministik:** `Discovery ➔ Proposal/Design ➔ Interactive Review Gate ➔ Physical Execution ➔ Verification`.
 - Dilarang keras melompati status (*state jumping*) atau mengeksekusi aksi hilir sebelum gerbang hulu disahkan oleh developer.
 - Setiap *Skill* adalah urutan langkah prosedural wajib, bukan sekadar bahan bacaan atau saran opsional.

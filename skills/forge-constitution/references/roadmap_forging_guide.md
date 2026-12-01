@@ -1,12 +1,12 @@
-# PANDUAN PENCETAKAN `DEVELOPMENT_ROADMAP.md` (STANDAR TERKURASI `BMAD-METHOD` + `github/spec-kit`)
+# PANDUAN PENCETAKAN `ROADMAP.md` (STANDAR TERKURASI `BMAD-METHOD` + `github/spec-kit`)
 **Direktori Rujukan On-Demand untuk Fase 2.4b (`/forge-constitution`)**
 
 > 🎯 **Tujuan & Atribusi Standar (MIT):**
-> Mengubah `DEVELOPMENT_ROADMAP.md` dari sekadar daftar checkbox datar menjadi **peta eksekusi tim yang terukur, dapat ditelusuri ke `PRD.md`, dan bebas duplikasi**, dengan menyaring tepat **5 prinsip selevel (*same altitude*, 0% konflik instruksi)** dari `bmad-code-org/BMAD-METHOD` (*Epic Inception & Requirement Coverage*, MIT) dan `github/spec-kit` (*Parallel `[P]`, Dependencies, & Epic Checkpoints*, MIT).
+> Mengubah `ROADMAP.md` dari sekadar daftar checkbox datar menjadi **peta eksekusi tim yang terukur, dapat ditelusuri ke `PRD.md`, dan bebas duplikasi**, dengan menyaring tepat **5 prinsip selevel (*same altitude*, 0% konflik instruksi)** dari `bmad-code-org/BMAD-METHOD` (*Epic Inception & Requirement Coverage*, MIT) dan `github/spec-kit` (*Parallel `[P]`, Dependencies, & Epic Checkpoints*, MIT).
 
 ---
 
-## ⚖️ 5 ATURAN WAJIB PENCETAKAN `DEVELOPMENT_ROADMAP.md`
+## ⚖️ 5 ATURAN WAJIB PENCETAKAN `ROADMAP.md`
 
 ### 1. Altitude *Chunky Vertical Story* (Anti Mega-Bullet & Anti File-Path)
 - **1 Item = 1 *Vertical Story* yang dapat diuji & didemokan mandiri** (mencakup sisi backend + frontend yang saling tersambung untuk 1 kemampuan nyata pengguna).
@@ -28,11 +28,11 @@
 - ***Riskiest Path First*:** Tempatkan jalur integrasi teknis paling berisiko (misal Payment Gateway / Webhook / API Eksternal) lebih awal pada Epik 2, bukan ditunda di akhir menjelang demo UAS.
 
 ### 5. *Zero Duplication* dengan `PRD.md` (*Single Source of Truth*)
-- **DILARANG** mengulang tabel **Aktor & RBAC** maupun tabel **Fitur Ditunda (*Non-Goals / Explicitly Deferred*)** di dalam `DEVELOPMENT_ROADMAP.md` — cukup cantumkan 1 baris tautan resmi ke `[PRD.md](./PRD.md)` di blok header atas agar roadmap tidak pernah menjadi basi (*stale*) saat `PRD.md` direvisi.
+- **DILARANG** mengulang tabel **Aktor & RBAC** maupun tabel **Fitur Ditunda (*Non-Goals / Explicitly Deferred*)** di dalam `ROADMAP.md` — cukup cantumkan 1 baris tautan resmi ke `[PRD.md](./PRD.md)` di blok header atas agar roadmap tidak pernah menjadi basi (*stale*) saat `PRD.md` direvisi.
 
 ---
 
-## 📋 FORMAT BAKU RINGKAS `DEVELOPMENT_ROADMAP.md`
+## 📋 FORMAT BAKU RINGKAS `ROADMAP.md`
 
 ```markdown
 # DEVELOPMENT ROADMAP — [NAMA PROYEK]
@@ -44,7 +44,7 @@
 ---
 
 ## ⚡ Epik 0: Pra-Sprint & Bootstrap Lingkungan
-> ⚡ Mode Bootstrap: Item di Epik 0 tidak perlu melalui SOP `/edeate`–`/audit`. Cukup minta AI mengeksekusinya langsung lalu commit ke `main` sebelum memulai Epik 1.
+> ⚡ Mode Bootstrap: Item di Epik 0 tidak perlu melalui SOP `/feature-spec`–`/review`. Cukup minta AI mengeksekusinya langsung lalu commit ke `main` sebelum memulai Epik 1.
 
 - [ ] **E0-01** `[Manual/Setup]` Eksekusi `ONBOARDING.md` (verifikasi Python 3.8+, SDK, MCP/LSP lokal).
 - [ ] **E0-02** Setup baseline kontrak `docs/api/openapi.json` *(khusus BE/Fullstack)* & kalibrasi final `.agents/rules/DESIGN.md` *(khusus FE/Fullstack)*.
@@ -52,7 +52,7 @@
 ---
 
 ## 🧱 Epik 1: Fondasi Aplikasi & MVP Inti (*Foundational — Memblokir Epik 2+*)
-> 🛡️ Mulai Epik 1–3, setiap item WAJIB masuk lewat `/edeate` (tautkan `(Issue #X)`) dan hanya dicentang `- [x]` setelah lulus `/audit`.
+> 🛡️ Mulai Epik 1–3, setiap item WAJIB masuk lewat `/feature-spec` (tautkan `(Issue #X)`) dan hanya dicentang `- [x]` setelah lulus `/review`.
 
 - [ ] **E1-S1** *(Blocking Prerequisite)* **[Covers: FR-01]** — Inisialisasi struktur proyek, skema DB inti, & seeder awal.
 - [ ] **E1-S2** *(Depends: E1-S1)* **[Covers: FR-02, RULE-01]** — Autentikasi, RBAC, & navigasi dasar per peran.

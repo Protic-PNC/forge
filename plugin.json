@@ -1,12 +1,43 @@
 {
   "name": "forge-constitution",
   "description": "Enterprise Constitution Scaffolder Plugin",
-  "version": "2.4.1",
+  "version": "3.0.0",
   "skills": [
     "forge-constitution",
     "forge-update"
   ],
   "releases": {
+    "3.0.0": {
+      "updated_blueprints": [
+        "00-router.template.md",
+        "master_rules.template.md",
+        "persona_mentor.template.md",
+        "meta_rules.template.md",
+        "architecture.template.md",
+        "design.template.md",
+        "git_workflow.template.md",
+        "feature-spec.template.md",
+        "references/dual_track_protocol.md",
+        "references/ticket_variants.md",
+        "references/anti_patterns.md",
+        "design-review.template.md",
+        "references/design_review_cards.md",
+        "plan.template.md",
+        "references/adversarial_review_lens.md",
+        "prototype.template.md",
+        "references/anti_slop_design_guide.md",
+        "execute.template.md",
+        "review.template.md",
+        "references/review_handoff_package.md",
+        "references/review_visual_gate.md",
+        "references/review_api_checklist.md",
+        "debug.template.md",
+        "epic_persistence.template.md",
+        "explore.template.md",
+        "ship.template.md"
+      ],
+      "summary": "Rilis Mayor FORGE v3.0.0 (Industry Nomenclature & Clean Repo Artifact Alignment — Opsi N3 + A2): (1) Penyelarasan nama 3 slash command non-standar ke bahasa industri nyata: /edeate -> /feature-spec (project-feature-spec), /grill-me -> /design-review (project-design-review), /audit -> /review (project-review), sambil mempertahankan 7 command universal (/explore, /plan, /prototype, /tdd, /execute, /debug, /ship) & menyematkan Peta Bahasa Industri di 00-router.md; (2) Upgrade anatomi /feature-spec dengan header Feature Spec, User Story, Acceptance Criteria (Given/When/Then), dan Traceability [Covers: FR-XX, RULE-XX] serta upgrade /plan menjadi Tech Spec; (3) Penyelarasan struktur artefak repositori standar industri: .docs/plan/ -> docs/specs/ (beserta ui-states.csv), .agents/epics/ -> docs/epics/, DEVELOPMENT_ROADMAP.md -> ROADMAP.md, dan referensi internal review_* & design_review_cards.md; (4) Auto-migrasi aman di render_constitution.py (--update otomatis membersihkan folder legacy .agents/skills/project-{edeate,grill-me,audit} & mendukung alias blueprint lama tanpa mematahkan forge_manifest.json v2.x)."
+    },
     "2.4.1": {
       "updated_blueprints": [],
       "summary": "Perbaikan Kualitas Render v2.4.1 (WYSIWYG Rich-Markdown Directives Guard): Menambahkan Hukum WYSIWYG Rich-Markdown Directives pada Langkah 1 physical_injection_spec.md (mewajibkan penggunaan '\\n', sub-heading, bullet, & tabel pada directives.* di forge_manifest.json) serta menambahkan flag --strict-markdown pada validate_manifest.py untuk memblokir directive paragraf datar sebelum render_constitution.py dijalankan."

@@ -21,10 +21,10 @@ description: "Load whenever creating or naming Git branches, committing changes,
   - `refactor/issue-<nomor>-<nama-modul>` (Contoh: `refactor/issue-09-cleanup-service`)
 
 ### 1.1 Kunci Branch Selama Siklus Pengerjaan (Stick to Current Branch)
-- **Pembuatan Branch Hanya di Pintu Masuk:** Pembuatan branch isolasi **HANYA BERLAKU SATU KALI DI PINTU MASUK TIKET (`/grill-me` atau `/debug`)**.
-- **Kunci Branch Aktif:** Pada tahapan `/plan`, `/tdd`, `/execute`, dan `/audit`, AI **DILARANG KERAS** menyodorkan perintah `git checkout main`, `git pull`, atau `git checkout -b` lagi. Developer dan AI **WAJIB TETAP BERADA** di branch isolasi aktif tersebut hingga seluruh siklus selesai.
-- **Klausa Pengecualian Sandbox (`/edeate`):** Sesi `/edeate` adalah zona aman ideasi hulu. AI **DILARANG KERAS** memicu perintah Git apa pun (`git checkout`, `git pull`, `git checkout -b`) di dalam sesi `/edeate`.
-- **Posisi Pasca-PR (Tetap di Branch Tiket):** Setelah tahap `/audit` dan pembuatan PR selesai, developer **TETAP BERADA** di branch tiket aktif tersebut untuk bersiap jika ada revisi dari Tech Lead. Perpindahan kembali ke `main` (`git checkout main && git pull origin main`) **HANYA DAN EKSKLUSIF** dilakukan saat membuka tiket baru di `/grill-me`.
+- **Pembuatan Branch Hanya di Pintu Masuk:** Pembuatan branch isolasi **HANYA BERLAKU SATU KALI DI PINTU MASUK TIKET (`/design-review` atau `/debug`)**.
+- **Kunci Branch Aktif:** Pada tahapan `/plan`, `/tdd`, `/execute`, dan `/review`, AI **DILARANG KERAS** menyodorkan perintah `git checkout main`, `git pull`, atau `git checkout -b` lagi. Developer dan AI **WAJIB TETAP BERADA** di branch isolasi aktif tersebut hingga seluruh siklus selesai.
+- **Klausa Pengecualian Sandbox (`/feature-spec`):** Sesi `/feature-spec` adalah zona aman ideasi hulu. AI **DILARANG KERAS** memicu perintah Git apa pun (`git checkout`, `git pull`, `git checkout -b`) di dalam sesi `/feature-spec`.
+- **Posisi Pasca-PR (Tetap di Branch Tiket):** Setelah tahap `/review` dan pembuatan PR selesai, developer **TETAP BERADA** di branch tiket aktif tersebut untuk bersiap jika ada revisi dari Tech Lead. Perpindahan kembali ke `main` (`git checkout main && git pull origin main`) **HANYA DAN EKSKLUSIF** dilakukan saat membuka tiket baru di `/design-review`.
 
 ---
 
@@ -32,7 +32,7 @@ description: "Load whenever creating or naming Git branches, committing changes,
 - **Otorisasi Merge:** {{PULL_REQUEST_APPROVAL_POLICY}}
 - **Syarat Mutlak Lolos PR (Gerbang Karantina):** 
   1. **Zero Failing Tests:** Seluruh pengujian otomatis wajib 100% lulus (Green).
-  2. **Audit Approval:** Wajib diperiksa menggunakan perintah `/audit` dari AI sebelum di-*merge*. AI akan memblokir proses jika ada cacat arsitektur atau celah keamanan.
+  2. **Audit Approval:** Wajib diperiksa menggunakan perintah `/review` dari AI sebelum di-*merge*. AI akan memblokir proses jika ada cacat arsitektur atau celah keamanan.
   3. **Zero Merge Conflict:** Branch kerja wajib disinkronkan dengan `main` terbaru sebelum evaluasi PR final.
   4. **Hygiene Check:** Tidak ada file rahasia (`.env`), file sampah lokal (`.DS_Store`, build cache), atau `console.log` yang lolos.
 - **Strategi Penggabungan (Merge Strategy):**

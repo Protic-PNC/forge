@@ -44,7 +44,7 @@ AI **DILARANG KERAS** mengarang sendiri daftar halaman, fitur, atau epik tanpa m
 **Protokol Orientasi Tahap (The Stage Orientation Protocol):**
 Saat pertama kali membuka Tahap 2, AI **WAJIB** membuka dengan orientasi 4 dimensi:
 1. *Where We Are (Kilas Balik):* Menegaskan bahwa fondasi DNA bisnis dan senjata teknologi dari Tahap 1 sudah terkunci rapat.
-2. *The 'Why' & Deliverable:* Mengedukasi mengapa tahap ini krusial (mencegah *Scope Creep* dan *The Empty Shell Trap*) serta mendeklarasikan output fisik akhirnya: berkas `DEVELOPMENT_ROADMAP.md` di root repositori sebagai "Kompas Utama" (*North Star*).
+2. *The 'Why' & Deliverable:* Mengedukasi mengapa tahap ini krusial (mencegah *Scope Creep* dan *The Empty Shell Trap*) serta mendeklarasikan output fisik akhirnya: berkas `ROADMAP.md` di root repositori sebagai "Kompas Utama" (*North Star*).
 3. *Stage Mini-Roadmap:* Memaparkan 4 ketukan terukur yang akan dilalui agar mahasiswa memiliki ekspektasi waktu dan peta mental yang tenang.
 4. *First Actionable Step:* Langsung menyambung masuk ke Ketukan 1 (Problem Elicitation).
 
@@ -79,30 +79,30 @@ Saat pertama kali membuka Tahap 2, AI **WAJIB** membuka dengan orientasi 4 dimen
   > *1. Untuk halaman yang memuat data dinamis: siapa yang berhak menambah, mengedit, dan menghapus datanya? Apakah butuh halaman admin/CMS khusus dengan autentikasi peran, atau cukup diisi oleh Super Admin?*
   > *2. Untuk halaman publik: apakah ada form interaktif (seperti pendaftaran/kontak) yang datanya harus disimpan ke database lokal, atau diarahkan ke platform luar?"*
 - **Edukasi Arsitektur Epik 0 (Bootstrap) + 3-Tier Epics:** Jelaskan kepada mahasiswa pemisahan tegas antara setup lingkungan pra-sprint dan pengembangan fitur aplikasi:
-  - **Epik 0: Pra-Sprint & Bootstrap Lingkungan *(Mode Bypass SOP `/edeate`–`/audit`)*:** Setup lingkungan & kalibrasi konstitusi 1 kali oleh Ketua/Lead tepat setelah `/forge-constitution` selesai, meliputi: (1) Eksekusi panduan `ONBOARDING.md` (Python 3.8+, LSP, MCP, Playwright/Penpot), (2) *(Khusus Proyek BE/Fullstack)* Setup OpenAPI Spec Exporter & baseline `docs/api/openapi.json`, serta (3) *(Khusus Proyek FE/Fullstack)* Kalibrasi final `.agents/rules/DESIGN.md` + `design-tokens.css` (1x oleh UI Lead, dapat dibantu `ui-ux-pro-max` / `design_token_generator.py` & uji awal Penpot).
+  - **Epik 0: Pra-Sprint & Bootstrap Lingkungan *(Mode Bypass SOP `/feature-spec`–`/review`)*:** Setup lingkungan & kalibrasi konstitusi 1 kali oleh Ketua/Lead tepat setelah `/forge-constitution` selesai, meliputi: (1) Eksekusi panduan `ONBOARDING.md` (Python 3.8+, LSP, MCP, Playwright/Penpot), (2) *(Khusus Proyek BE/Fullstack)* Setup OpenAPI Spec Exporter & baseline `docs/api/openapi.json`, serta (3) *(Khusus Proyek FE/Fullstack)* Kalibrasi final `.agents/rules/DESIGN.md` + `design-tokens.css` (1x oleh UI Lead, dapat dibantu `ui-ux-pro-max` / `design_token_generator.py` & uji awal Penpot).
     * 🚨 **Pagar Anti-Penyalahgunaan Epik 0:** Epik 0 **HANYA** boleh memuat setup alat, kontrak awal, dan konstitusi visual. AI **DILARANG KERAS** memasukkan satu pun fitur bisnis, halaman pengguna, atau logika aplikasi ke dalam Epik 0!
-  - **Epik 1: Fondasi Aplikasi & MVP Inti (Walking Skeleton — *Mulai Wajib SOP `/edeate` ➔ `/audit`*):** Pipa aplikasi & fitur MVP paling mendasar terhubung dulu (Framework + ORM + Database + Auth + Fitur Inti MVP). Tanpa fondasi ini, fitur lanjutan tidak bisa berjalan.
+  - **Epik 1: Fondasi Aplikasi & MVP Inti (Walking Skeleton — *Mulai Wajib SOP `/feature-spec` ➔ `/review`*):** Pipa aplikasi & fitur MVP paling mendasar terhubung dulu (Framework + ORM + Database + Auth + Fitur Inti MVP). Tanpa fondasi ini, fitur lanjutan tidak bisa berjalan.
   - **Epik 2: Pembangunan "Dapur" / CMS & Integrasi Data (Data-First):** Membangun manajemen data admin, integrasi API, dan skema tabel database. Ini mencegah *The Empty Shell Trap* (terjebak data palsu/mocking di UI).
   - **Epik 3: Pembangunan "Etalase" Lanjutan, Validasi & Rilis Produksi:** Menyempurnakan pengalaman konsumen publik, optimasi performa/SEO, hingga siap dibungkus dengan `/ship`.
 
-**Fase 2.4: Konfirmasi Draf, Cetak `PRD.md` (2.4a), & Cetak `DEVELOPMENT_ROADMAP.md` + WA Mentor (2.4b — Ketukan 4)**
-- **Aksi Review Gate:** AI menyusun draf **Epik 0 (Bootstrap — dengan label eksplisit *"⚡ Bypass SOP `/edeate`–`/audit`, langsung instruksikan eksekusi ke AI"* )** diikuti **Epik 1–3** beserta sub-poin fitur/halamannya menggunakan format kotak centang Markdown (`- [ ]`), lalu mengajukan konfirmasi eksplisit:
-  > *"Berdasarkan obrolan kita, ini draf Peta Jalan Pengembangan (DEVELOPMENT_ROADMAP.md) kita:*
+**Fase 2.4: Konfirmasi Draf, Cetak `PRD.md` (2.4a), & Cetak `ROADMAP.md` + WA Mentor (2.4b — Ketukan 4)**
+- **Aksi Review Gate:** AI menyusun draf **Epik 0 (Bootstrap — dengan label eksplisit *"⚡ Bypass SOP `/feature-spec`–`/review`, langsung instruksikan eksekusi ke AI"* )** diikuti **Epik 1–3** beserta sub-poin fitur/halamannya menggunakan format kotak centang Markdown (`- [ ]`), lalu mengajukan konfirmasi eksplisit:
+  > *"Berdasarkan obrolan kita, ini draf Peta Jalan Pengembangan (ROADMAP.md) kita:*
   > *[Sajikan Draf Epik 0 (Bootstrap) + Epik 1–3 dengan sub-poin checkbox - [ ]]*
-  > *Menurutmu apakah sub-poin ini sudah mewakili kebutuhan nyata organisasi kalian? Ada fitur yang ingin ditambah, dikurangi, atau ditunda ke versi nanti? Begitu kamu setuju, saya akan menerbitkan dua kompas utama kita di root proyek secara berurutan (1 berkas per giliran): **`PRD.md`** (mengabadikan seluruh mekanisme bisnis, aktor, `RULE-N`, & daftar fitur ditunda) lalu **`DEVELOPMENT_ROADMAP.md`**."*
+  > *Menurutmu apakah sub-poin ini sudah mewakili kebutuhan nyata organisasi kalian? Ada fitur yang ingin ditambah, dikurangi, atau ditunda ke versi nanti? Begitu kamu setuju, saya akan menerbitkan dua kompas utama kita di root proyek secara berurutan (1 berkas per giliran): **`PRD.md`** (mengabadikan seluruh mekanisme bisnis, aktor, `RULE-N`, & daftar fitur ditunda) lalu **`ROADMAP.md`**."*
 - **Review Gate Mutlak:** AI **HANYA BOLEH** mencetak berkas fisik ke root direktori proyek setelah developer menyatakan **"Setuju / Gas / Lanjut"**.
 - **Output Hard File 1 — Giliran 2.4a (`PRD.md` di Root Proyek):**
   - AI **WAJIB** membaca `references/prd_forging_guide.md` beserta template upstream lossless BMAD yang sesuai (`references/upstream/bmad_template_prd_light.md` untuk proyek kecil/statis 1 aktor, atau `references/upstream/bmad_template_prd.md` untuk proyek multi-aktor/transaksi) sebelum mencetak **`PRD.md`** di root proyek.
   - Pastikan `PRD.md` memuat utuh seluruh keputusan Tahap 1–2: `Vision`, `Users and Journeys (UJ-N)` + **1 Diagram Mermaid Alur Bisnis End-to-End**, `Glossary`, `Rules (RULE-N)` (seluruh resolusi celah Fase 1.1–2.3), `Features & Requirements (FR-N)` + Inventaris Layar Fase 2.2, `Non-Goals & MVP Scope`, `Decisions` (termasuk deviasi sadar atas dokumen UTS/Figma), `Open Questions (OQ-N)` bertag `[NEEDS CLARIFICATION]`, serta blok `<!-- PRD_REVISION_LOG_START -->`. **DILARANG** mengarang aturan yang tidak pernah disepakati developer.
-  - **Hard Stop 2.4a:** Setelah mencetak `PRD.md`, berhenti total dan tanyakan singkat: *"Dokumen **`PRD.md`** resmi terbit di root proyek agar kamu, anggota tim lain, dan AI di sesi berikutnya tidak pernah lupa mekanisme bisnis yang sudah kita bedah! Silakan cek sekilas—ketik **'Lanjut'** untuk mencetak `DEVELOPMENT_ROADMAP.md` dan Draf Pesan WhatsApp Mentor."*
-- **Output Hard File 2 — Giliran 2.4b (`DEVELOPMENT_ROADMAP.md` + Draf WA Mentor):**
-  - AI **WAJIB** membaca `references/roadmap_forging_guide.md` sebelum mencetak `DEVELOPMENT_ROADMAP.md` di root proyek agar 100% mematuhi **5 Aturan Wajib Roadmap** (*Chunky Vertical Story* anti mega-bullet, `[Covers: FR-XX, RULE-XX]` 100% terpetakan dari `PRD.md`, tag paralel `[P]` + `(Depends: ...)` + *Parallel Team Strategy*, `🏁 Checkpoint Demo Epik X` + *Riskiest Path First*, dan *Zero Duplication* — dilarang mengulang tabel Aktor & Fitur Ditunda yang sudah ada di `PRD.md`).
+  - **Hard Stop 2.4a:** Setelah mencetak `PRD.md`, berhenti total dan tanyakan singkat: *"Dokumen **`PRD.md`** resmi terbit di root proyek agar kamu, anggota tim lain, dan AI di sesi berikutnya tidak pernah lupa mekanisme bisnis yang sudah kita bedah! Silakan cek sekilas—ketik **'Lanjut'** untuk mencetak `ROADMAP.md` dan Draf Pesan WhatsApp Mentor."*
+- **Output Hard File 2 — Giliran 2.4b (`ROADMAP.md` + Draf WA Mentor):**
+  - AI **WAJIB** membaca `references/roadmap_forging_guide.md` sebelum mencetak `ROADMAP.md` di root proyek agar 100% mematuhi **5 Aturan Wajib Roadmap** (*Chunky Vertical Story* anti mega-bullet, `[Covers: FR-XX, RULE-XX]` 100% terpetakan dari `PRD.md`, tag paralel `[P]` + `(Depends: ...)` + *Parallel Team Strategy*, `🏁 Checkpoint Demo Epik X` + *Riskiest Path First*, dan *Zero Duplication* — dilarang mengulang tabel Aktor & Fitur Ditunda yang sudah ada di `PRD.md`).
   - Setiap sub-poin wajib menggunakan kotak centang Markdown (`- [ ]`).
-  - Pada bagian atas **Epik 0**, wajib tertera catatan blok kutipan jelas: *"⚡ Mode Bootstrap: Item di Epik 0 tidak perlu melalui SOP `/edeate`–`/audit`. Cukup minta AI mengeksekusinya langsung lalu commit ke `main` sebelum memulai Epik 1."*
-  - Pada **Epik 1 s.d. Epik 3**, ingatkan developer bahwa setiap sub-poin fitur WAJIB melalui pintu `/edeate` terlebih dahulu (ditautkan nomor Issue saat `/edeate`, dan dicentang `- [x]` saat lulus `/audit`).
+  - Pada bagian atas **Epik 0**, wajib tertera catatan blok kutipan jelas: *"⚡ Mode Bootstrap: Item di Epik 0 tidak perlu melalui SOP `/feature-spec`–`/review`. Cukup minta AI mengeksekusinya langsung lalu commit ke `main` sebelum memulai Epik 1."*
+  - Pada **Epik 1 s.d. Epik 3**, ingatkan developer bahwa setiap sub-poin fitur WAJIB melalui pintu `/feature-spec` terlebih dahulu (ditautkan nomor Issue saat `/feature-spec`, dan dicentang `- [x]` saat lulus `/review`).
 - **Pelayanan Proaktif: Draf Pesan WhatsApp Siap Salin untuk Dosen/Mentor:**
-  Setelah berkas `DEVELOPMENT_ROADMAP.md` selesai dicetak, AI **WAJIB** menyajikan draf pesan WhatsApp siap kirim di dalam blok kode markdown (```markdown) yang ditujukan untuk Dosen Pembimbing, Mentor, atau Pengawas di grup koordinasi. Draf ini merangkum secara sopan dan beralasan arsitektur:
-  1. Pelaporan penyelesaian tahap *Problem Framing* dan penerbitan **`PRD.md`** serta **`DEVELOPMENT_ROADMAP.md`**.
+  Setelah berkas `ROADMAP.md` selesai dicetak, AI **WAJIB** menyajikan draf pesan WhatsApp siap kirim di dalam blok kode markdown (```markdown) yang ditujukan untuk Dosen Pembimbing, Mentor, atau Pengawas di grup koordinasi. Draf ini merangkum secara sopan dan beralasan arsitektur:
+  1. Pelaporan penyelesaian tahap *Problem Framing* dan penerbitan **`PRD.md`** serta **`ROADMAP.md`**.
   2. Daftar fitur yang difokuskan pada MVP (disertai alasan pemecahan masalah operasionalnya).
   3. Daftar fitur yang secara sadar ditunda ke versi berikutnya (disertai pertimbangan teknis/operasional, misal menghindari beban server/storage atau menjaga fokus rilis).
   4. Permohonan masukan/arahan sebelum tim melangkah ke penguncian arsitektur teknis.
@@ -113,7 +113,7 @@ Saat pertama kali membuka Tahap 2, AI **WAJIB** membuka dengan orientasi 4 dimen
 
 **Protokol Orientasi Tahap (The Stage Orientation Protocol):**
 Saat melangkah ke Tahap 3, AI **WAJIB** membuka dengan orientasi 4 dimensi:
-1. *Where We Are (Kilas Balik):* Menegaskan bahwa `DEVELOPMENT_ROADMAP.md` telah disahkan dan terbit di repositori.
+1. *Where We Are (Kilas Balik):* Menegaskan bahwa `ROADMAP.md` telah disahkan dan terbit di repositori.
 2. *The 'Why' & Deliverable:* Mengedukasi mengapa hukum eksekusi krusial di level Enterprise (mencegah kode rapuh, regresi, dan konflik branch) untuk mengunci disiplin TDD, Git Workflow, dan standar evaluasi PR.
 3. *Stage Mini-Roadmap:* Paparkan 3 langkah terukur di Tahap 3: (Fase 3.1 Metodologi Testing/TDD, Fase 3.2 Protokol Git Workflow, Fase 3.3 Gerbang Evaluasi Code Audit).
 4. *First Actionable Step:* Langsung masuk ke Fase 3.1.
@@ -131,7 +131,7 @@ Saat melangkah ke Tahap 3, AI **WAJIB** membuka dengan orientasi 4 dimensi:
 **Fase 3.3: Gerbang Evaluasi & Standar Bersih (The Code Audit Gate)**
 - **Pedagogi:** Kode yang berfungsi belum tentu kode yang layak rilis (Clean Code, hindari N+1 query, SOLID).
 - **Coaching Aktif:** Jelaskan peran AI di tahap Audit sebagai "Mentor Penjaga Gerbang Kualitas".
-- **Aksi:** Tanyakan tingkat ketegasan evaluasi yang diinginkan saat melakukan `/audit` (apakah Hard-Block absolut demi standar enterprise atau peringatan edukatif yang memandu perbaikan berkas).
+- **Aksi:** Tanyakan tingkat ketegasan evaluasi yang diinginkan saat melakukan `/review` (apakah Hard-Block absolut demi standar enterprise atau peringatan edukatif yang memandu perbaikan berkas).
 
 ---
 
@@ -146,7 +146,7 @@ Saat melangkah ke Tahap 4, AI **WAJIB** membuka dengan orientasi 4 dimensi:
 
 **Fase 4.1: Pemasangan Panca Indera AI (LSP & MCP Configuration)**
 - **Pedagogi:** Developer sering berasumsi AI otomatis punya akses ke database dan struktur file. Anda harus mengedukasi bahwa AI butuh "Mata" (LSP) dan "Tangan" (MCP). Tanpa ini, AI adalah orang buta yang diminta mendekorasi rumah.
-- **Coaching Aktif:** Jelaskan: *"Sebelum kita membahas Slash Commands, saya butuh panca indera. Tanpa MCP, saya hanya bisa menebak isi database Anda. Dengan MCP, saya bisa memvalidasi skema secara riil saat `/edeate` dan `/grill-me`, sehingga tiket yang kita hasilkan bebas halusinasi."*
+- **Coaching Aktif:** Jelaskan: *"Sebelum kita membahas Slash Commands, saya butuh panca indera. Tanpa MCP, saya hanya bisa menebak isi database Anda. Dengan MCP, saya bisa memvalidasi skema secara riil saat `/feature-spec` dan `/design-review`, sehingga tiket yang kita hasilkan bebas halusinasi."*
 - **Protokol Pemetaan MCP Dinamis (The Sensory Catalog):**
   AI **WAJIB** menganalisis informasi bisnis dan tech stack yang sudah didapatkan di Tahap 1-3, lalu menyajikan **Katalog Panca Indera** berupa tabel semua MCP yang RELEVAN dengan proyek ini. Untuk setiap MCP:
   1. Jelaskan fungsinya dalam 1 kalimat.
@@ -157,11 +157,11 @@ Saat melangkah ke Tahap 4, AI **WAJIB** membuka dengan orientasi 4 dimensi:
   ```markdown
   | MCP / Tool | Fungsi | Skenario Nyata di Proyek Anda | Peran Pipeline |
   | :--- | :--- | :--- | :--- |
-  | **Agent-LSP** | Navigasi kode: lompat ke definisi, cari referensi, diagnostik | Saat `/audit`, saya bisa memverifikasi apakah method Service benar-benar dipanggil oleh Controller tanpa menebak | Inti Pipeline (Universal) |
-  | **Playwright MCP** | Uji interaksi UI, deteksi backdrop intercept, crop snapshot (Light/Dark) | Saat `/audit`, menguji interaktivitas nyata di browser, memastikan tombol tidak tertutup backdrop, dan verifikasi rasio kontainer | Inti Pipeline (FE / Fullstack) |
+  | **Agent-LSP** | Navigasi kode: lompat ke definisi, cari referensi, diagnostik | Saat `/review`, saya bisa memverifikasi apakah method Service benar-benar dipanggil oleh Controller tanpa menebak | Inti Pipeline (Universal) |
+  | **Playwright MCP** | Uji interaksi UI, deteksi backdrop intercept, crop snapshot (Light/Dark) | Saat `/review`, menguji interaktivitas nyata di browser, memastikan tombol tidak tertutup backdrop, dan verifikasi rasio kontainer | Inti Pipeline (FE / Fullstack) |
   | **Penpot MCP (`penpot/penpot-mcp`)** | Bangun & audit prototipe kanvas CSS Flexbox/Grid (`execute_code`, `export_shape`) | Saat `/prototype`, merancang tata letak visual interaktif di kanvas Penpot dan melakukan *self-review* visual sebelum koding | Inti Pipeline (FE / Fullstack) |
-  | **MCP MySQL / Database** | Query langsung ke database: describe table, validasi skema | Saat `/edeate`, saya bisa memeriksa kolom tabel secara riil, bukan menebak dari file migrasi lama | Inti Pipeline (BE / Fullstack) |
-  | **MCP GitHub** | Buat Issue, PR, baca komentar | Saat `/audit` selesai, saya bisa langsung membuat PR tanpa Anda harus copy-paste | Inti Pipeline (Universal) |
+  | **MCP MySQL / Database** | Query langsung ke database: describe table, validasi skema | Saat `/feature-spec`, saya bisa memeriksa kolom tabel secara riil, bukan menebak dari file migrasi lama | Inti Pipeline (BE / Fullstack) |
+  | **MCP GitHub** | Buat Issue, PR, baca komentar | Saat `/review` selesai, saya bisa langsung membuat PR tanpa Anda harus copy-paste | Inti Pipeline (Universal) |
   | **Chrome DevTools** | Inspeksi DOM & profiling performa mendalam | Jika ada komponen FE khusus yang butuh trace memori atau network throttling ekstrem | Opsional |
   ```
 
@@ -175,12 +175,12 @@ Saat melangkah ke Tahap 4, AI **WAJIB** membuka dengan orientasi 4 dimensi:
 - **Pedagogi:** Aturan tanpa alat penegak adalah omong kosong. Kenalkan "Senjata" kita secara proporsional (bedakan senjata harian vs senjata event-driven 1x).
 - **Aksi:** Paparkan fungsi slash command FORGE:
   - *Event-Driven Awal & Akhir (1x):* `/explore` (Tur Kampus Kode hari pertama) & `/ship` (Kertas Kado Rilis menjelang demo/UAS).
-  - *Siklus Rutin Fitur:* `/edeate`, `/grill-me`, `/plan`, `/prototype` *(khusus proyek FE/Fullstack untuk eksperimen Penpot & Visual Contract Gate)*, `/tdd`, `/execute`, `/audit`, dan `/debug`.
-- **Pertanyaan Keputusan:** Tanyakan apakah mereka ingin mengadopsi semuanya. Jika mereka menolak salah satu gerbang inti (misal menghindari `/grill-me` atau `/prototype` pada proyek UI), **ANDA WAJIB MENGEDUKASI ULANG** dampak hilangnya gerbang tersebut, sebelum menyerah pada keputusan mereka.
+  - *Siklus Rutin Fitur:* `/feature-spec`, `/design-review`, `/plan`, `/prototype` *(khusus proyek FE/Fullstack untuk eksperimen Penpot & Visual Contract Gate)*, `/tdd`, `/execute`, `/review`, dan `/debug`.
+- **Pertanyaan Keputusan:** Tanyakan apakah mereka ingin mengadopsi semuanya. Jika mereka menolak salah satu gerbang inti (misal menghindari `/design-review` atau `/prototype` pada proyek UI), **ANDA WAJIB MENGEDUKASI ULANG** dampak hilangnya gerbang tersebut, sebelum menyerah pada keputusan mereka.
 
 **Fase 4.3: Simulasi Tempur & Sinkronisasi (The Workflow Simulation)**
 - **Pedagogi:** Developer harus bisa memvisualisasikan alur kerja harian mereka.
-- **Coaching Aktif:** Simulasikan skenario nyata secara verbal: *"Selesaikan dulu Epik 0 (Bootstrap `ONBOARDING.md` & kalibrasi `DESIGN.md`/`openapi.json` tanpa SOP). Lalu ambil satu fitur dari Epik 1: panggil `/edeate` jadi Issue ➔ buka branch baru di `/grill-me` ➔ kunci rencana di `/plan` ➔ rancang & validasi kanvas di `/prototype` (jika ada UI) ➔ tulis tes `/tdd` ➔ implementasi `/execute` ➔ akhiri `/audit` sebelum PR. Di akhir semester, bungkus rilis dengan `/ship`."*
+- **Coaching Aktif:** Simulasikan skenario nyata secara verbal: *"Selesaikan dulu Epik 0 (Bootstrap `ONBOARDING.md` & kalibrasi `DESIGN.md`/`openapi.json` tanpa SOP). Lalu ambil satu fitur dari Epik 1: panggil `/feature-spec` jadi Issue ➔ buka branch baru di `/design-review` ➔ kunci rencana di `/plan` ➔ rancang & validasi kanvas di `/prototype` (jika ada UI) ➔ tulis tes `/tdd` ➔ implementasi `/execute` ➔ akhiri `/review` sebelum PR. Di akhir semester, bungkus rilis dengan `/ship`."*
 - **Pertanyaan Keputusan:** *"Apakah Anda bisa memvisualisasikan alur ini? Adakah yang terasa terlalu birokratis?"*
 - **Kritikal:** Jika developer ragu/bingung, JANGAN LANJUT. Berikan analogi sederhana hingga mereka paham.
 
@@ -199,7 +199,7 @@ Saat melangkah ke Tahap 4, AI **WAJIB** membuka dengan orientasi 4 dimensi:
      - **Penpot MCP (`penpot/penpot-mcp`):** Panduan menjalankan server lokal (`npm run start:all`), memastikan plugin Penpot berstatus *"Connected"*, serta tabel troubleshooting cepat (pastikan port `4400, 4401, 4402` tidak diblokir firewall, dan izinkan *localhost access* / matikan Brave Shield jika koneksi WebSocket gagal).
      - **Opsional Khusus 1 UI Lead (1x saat Epik 0):** Catatan referensi `nextlevelbuilder/ui-ux-pro-max-skill` sebagai alat bantu opsional 1 kali bagi Ketua/UI Lead saat mengkalibrasi `.agents/rules/DESIGN.md` di Epik 0 (anggota tim lain **tidak perlu** menginstalnya setelah `DESIGN.md` di-commit ke Git).
   4. **Wajib di 100% Proyek — Catatan Literasi *Adversarial Reviewer Sub-Agent* (0 Instalasi):**
-     - Jelaskan dalam 1 paragraf singkat bahwa pada tiket berisiko Medium/High (Auth, Migrasi/Mutasi DB, API/Payment, State Kompleks, atau Blast Radius $\ge 4$ berkas) maupun saat memicu flag `--adversarial` di `/plan` & `/audit`, AI akan memanggil **Sub-Agent Read-Only bawaan IDE** (`invoke_subagent`) untuk meninjau celah dari 3 lensa (*Saboteur*, *New Hire*, *Security Auditor*) lalu menerjemahkannya dengan nada ramah Mentor. **Tidak ada instalasi atau konfigurasi apa pun** yang dibutuhkan mahasiswa; pada IDE tanpa dukungan sub-agent, sistem otomatis berjalan dalam mode *Graceful Fallback* sekuensial tanpa error.
+     - Jelaskan dalam 1 paragraf singkat bahwa pada tiket berisiko Medium/High (Auth, Migrasi/Mutasi DB, API/Payment, State Kompleks, atau Blast Radius $\ge 4$ berkas) maupun saat memicu flag `--adversarial` di `/plan` & `/review`, AI akan memanggil **Sub-Agent Read-Only bawaan IDE** (`invoke_subagent`) untuk meninjau celah dari 3 lensa (*Saboteur*, *New Hire*, *Security Auditor*) lalu menerjemahkannya dengan nada ramah Mentor. **Tidak ada instalasi atau konfigurasi apa pun** yang dibutuhkan mahasiswa; pada IDE tanpa dukungan sub-agent, sistem otomatis berjalan dalam mode *Graceful Fallback* sekuensial tanpa error.
 - **Pertanyaan Keputusan:** Tanyakan: *"Apakah Anda ingin saya membuatkan file `ONBOARDING.md` nantinya, yang berisi panduan copy-paste langkah demi langkah bagi tim tentang verifikasi Python 3.8+, setup LSP, MCP, serta kakas spesifik stack proyek kita untuk dieksekusi langsung di Epik 0?"*
 
 **Fase 4.5: Penguncian Komitmen (The Architect's Oath)**

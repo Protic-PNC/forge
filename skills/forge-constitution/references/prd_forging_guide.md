@@ -16,13 +16,13 @@ Sebelum mencetak `PRD.md` di **root repositori proyek** (Fase 2.4a), AI **WAJIB*
 | :--- | :---: | :--- |
 | **`Vision`** | ✅ **WAJIB** | 1–2 paragraf jelas: produk apa ini, untuk siapa, dan masalah nyata apa yang diselesaikan. |
 | **`Users and Journeys` (`UJ-N`) + Diagram Mermaid** | ✅ **WAJIB** | Daftar seluruh aktor (login & internal `System`), wewenang utama, alur *User Journey* (`UJ-1`, `UJ-2`, ...), **plus 1 diagram `flowchart LR` / `stateDiagram-v2` Mermaid** alur bisnis *end-to-end* agar anggota tim langsung paham gambaran besar dalam 10 detik. |
-| **`Glossary`** | ✅ **WAJIB** | Kamus istilah domain yang disepakati (mis. beda *Estimasi Berat* vs *Berat Aktual*, *Pesanan Online* vs *Walk-In*) agar AI di `/edeate`, `/plan`, & `/prototype` memakai istilah 100% seragam. |
+| **`Glossary`** | ✅ **WAJIB** | Kamus istilah domain yang disepakati (mis. beda *Estimasi Berat* vs *Berat Aktual*, *Pesanan Online* vs *Walk-In*) agar AI di `/feature-spec`, `/plan`, & `/prototype` memakai istilah 100% seragam. |
 | **`Rules` (`RULE-N`)** | ✅ **WAJIB** | **Rumah permanen seluruh resolusi celah bisnis Fase 1.1–2.3** (aturan tarif/satuan/ongkir, alur pembayaran/COD/sandbox, batas waktu *auto-expire*, pembatalan & refund, *soft delete*, kebijakan non-stackable, dsb.) yang wajib dipatuhi seluruh fitur di bawahnya. |
 | **`Features and Requirements` (`FR-N`)** | ✅ **WAJIB** | Kemampuan teruji berformat `"[Aktor] dapat [aksi] [dalam kondisi]"` dikelompokkan per fitur + **Inventaris Layar Terkunci** dari Fase 2.2. |
 | **`Non-Goals` & `MVP Scope`** | ✅ **WAJIB** | Daftar eksplisit *In-Scope* vs *Out-of-Scope / Ditunda* beserta alasan 1 baris (*"stop invention below"* — mencegah AI/tim menambah fitur liar di luar kesepakatan). |
 | **`Decisions`** | ✅ **WAJIB** | Catatan 1 baris per keputusan kunci (*apa yang dipilih, mengapa, dan alternatif yang dikalahkan*), termasuk **deviasi sadar terhadap dokumen UTS / Figma awal** agar teman kelompok tidak bingung. |
 | **`Open Questions` (`OQ-N`)** | ✅ **WAJIB** *(jika ada)* | Pertanyaan yang belum final diberi penanda **`[NEEDS CLARIFICATION: ...]`** *(pola `github/spec-kit`, MIT)* + penanggung jawabnya. |
-| **`<!-- PRD_REVISION_LOG_START -->`** | ✅ **WAJIB** | Zona hidup paling bawah untuk mencatat perubahan aturan bisnis makro di tengah sprint (`[BDR-YYYY-MM-DD]`) oleh `/edeate` atas izin developer. |
+| **`<!-- PRD_REVISION_LOG_START -->`** | ✅ **WAJIB** | Zona hidup paling bawah untuk mencatat perubahan aturan bisnis makro di tengah sprint (`[BDR-YYYY-MM-DD]`) oleh `/feature-spec` atas izin developer. |
 
 ---
 
@@ -30,7 +30,7 @@ Sebelum mencetak `PRD.md` di **root repositori proyek** (Fase 2.4a), AI **WAJIB*
 
 1. **DILARANG Duplikasi ke Dokumen FORGE Lain:**
    - Seksi `Technical Approach / Architecture` $\rightarrow$ **DELEGASIKAN** (cukup 1 baris tautan ke `.agents/rules/ARCHITECTURE.md`).
-   - Seksi `Development Roadmap / Epik` $\rightarrow$ **DELEGASIKAN** (cukup 1 baris tautan ke `DEVELOPMENT_ROADMAP.md`).
+   - Seksi `Development Roadmap / Epik` $\rightarrow$ **DELEGASIKAN** (cukup 1 baris tautan ke `ROADMAP.md`).
    - Seksi `Visual Design System` $\rightarrow$ **DELEGASIKAN** (cukup 1 baris tautan ke `.agents/rules/DESIGN.md` khusus FE/Fullstack).
 2. **Patuhi Hukum *Drop Unused Sections* BMAD:**
    Seksi opsional enterprise di `bmad_template_prd.md` (seperti *Hardware & Deployment*, *Consumer Migration*, *SLOs*, *AI Behavior*) **WAJIB DILEWATI** jika memang tidak relevan dengan proyek mahasiswa.

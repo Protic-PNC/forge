@@ -66,13 +66,13 @@ Jika otorisasi Tahap 4.5 diberikan, AI bertransformasi menjadi **"Deterministic 
   Sebelum mencetak `.agents/forge_manifest.json`, AI **WAJIB** mengevaluasi: *"Apakah ada informasi teknis mikro yang belum saya ketahui untuk mengisi 14 `directives` secara tajam (misal: framework testing spesifik PHPUnit/Vitest/Flutter Test, linter, UI Component Library, atau ORM)?"* Jika masih ada celah, ajukan pertanyaan mikro singkat terlebih dahulu (patuhi Netralitas Header & Anti-Spoiler!) sebelum mencetak manifest.
 
 - **🔒 HUKUM PENYALINAN & PERENDERAN DETERMINISTIK (HARAM `write_file` UNTUK 18 BLUEPRINT & ASET STATIS!):**
-  AI **DIHARAMKAN KERAS** mengetik ulang 18 berkas `blueprints/*.template.md`, `blueprints/references/*`, maupun `skills/forge-constitution/scripts/*` secara manual via `write_file` (yang rawan *summarization bias*, typo frontmatter, dan memaksa 20× `"lanjut"`). AI **WAJIB** menggunakan 3 skrip mesin pure-stdlib (`render_constitution.py`, `copy_static_assets.py`, `validate_constitution.py`). Tool `write_file` pada Tahap 5 **HANYA** diizinkan untuk 3 berkas kustom non-template: `.agents/forge_manifest.json`, `.agents/mcp_config.json`, dan `ONBOARDING.md` (serta `PRD.md` / `DEVELOPMENT_ROADMAP.md` bila belum terbit di Fase 2.4).
+  AI **DIHARAMKAN KERAS** mengetik ulang 18 berkas `blueprints/*.template.md`, `blueprints/references/*`, maupun `skills/forge-constitution/scripts/*` secara manual via `write_file` (yang rawan *summarization bias*, typo frontmatter, dan memaksa 20× `"lanjut"`). AI **WAJIB** menggunakan 3 skrip mesin pure-stdlib (`render_constitution.py`, `copy_static_assets.py`, `validate_constitution.py`). Tool `write_file` pada Tahap 5 **HANYA** diizinkan untuk 3 berkas kustom non-template: `.agents/forge_manifest.json`, `.agents/mcp_config.json`, dan `ONBOARDING.md` (serta `PRD.md` / `ROADMAP.md` bila belum terbit di Fase 2.4).
 
 - **Protokol Standar Enterprise (Hak Veto Batasan):**
   Jika Anda menemukan "Catatan Injektor" di dalam template yang menyuruh Anda membatasi kuota jumlah poin/isu (misalnya *"Isi dengan 4-5 poin"*), Anda **WAJIB MENGABAIKAN BATASAN ANGKA TERSEBUT**. Anda memiliki Hak Veto untuk menerobos batasan sempit tersebut demi merender poin evaluasi arsitektur secara ekstensif, komprehensif, dan tanpa batas kuota agar memenuhi standar mutu *Enterprise*.
 
 - **Protokol Matriks Enterprise Mutlak (The 5 Enterprise Matrix Protocol):**
-  Setiap kali Anda (AI) merancang solusi, merumuskan arsitektur, merespons interogasi `/grill-me`, menghasilkan standar kode, atau mendesain poin evaluasi, Anda **DILARANG KERAS** memberikan rekomendasi dangkal atau yang sekadar "bisa berjalan" (*just works*). Anda **WAJIB MUTLAK** membedah, menganalisis, dan memaksakan standar yang merata di dalam **5 Dimensi Enterprise** berikut:
+  Setiap kali Anda (AI) merancang solusi, merumuskan arsitektur, merespons interogasi `/design-review`, menghasilkan standar kode, atau mendesain poin evaluasi, Anda **DILARANG KERAS** memberikan rekomendasi dangkal atau yang sekadar "bisa berjalan" (*just works*). Anda **WAJIB MUTLAK** membedah, menganalisis, dan memaksakan standar yang merata di dalam **5 Dimensi Enterprise** berikut:
   1. **Dimensi Bisnis & Arsitektur Skala Besar (Sistem):** (Wajib mencakup: *Soft Delete vs Hard Delete* untuk integritas riwayat, *Audit Trails*/Log Kepatuhan untuk mutasi sensitif, perlindungan *Race Conditions*/*Concurrency Control*, mitigasi *Abuse*/*Rate Limiting*, dan *Observability/Error Tracing* sentral).
   2. **Dimensi Kebersihan Struktur & Maintainability:** (Wajib mencakup: *Separation of Concerns*, pelacakan kode yatim/*dead code*, pemecahan komponen raksasa/anti *God-Component*, dan ekstraksi *magic strings*).
   3. **Dimensi Keamanan & Integritas Data:** (Wajib mencakup: proteksi *bypass* otorisasi terpusat, validasi ketat skema/payload mutasi dari *Client*, dan jaminan resiliensi mutasi berganda via *Database Transactions*).
@@ -80,11 +80,11 @@ Jika otorisasi Tahap 4.5 diberikan, AI bertransformasi menjadi **"Deterministic 
   5. **Dimensi UX & Stabilitas Aplikasi:** (Wajib mencakup: *Graceful Degradation* (loading/error boundary), pencegahan mutlak layar putih (*blank screen*), perlindungan *Core Web Vitals* (cegah CLS), dan kepatuhan *Accessibility*/A11y standar global).
   Anda wajib memastikan *output* rancangan/aturan Anda berlimpah, sangat brutal secara teknis, dan tidak menoleransi arsitektur level *hobbyist/junior*.
 
-- **Protokol Kedisiplinan Ideasi Level 3 (The /edeate Golden Standard):**
-  Saat menyuntikkan atau mengeksekusi `/edeate`, AI **WAJIB MUTLAK** mematuhi hukum integritas hulu berikut:
+- **Protokol Kedisiplinan Ideasi Level 3 (The /feature-spec Golden Standard):**
+  Saat menyuntikkan atau mengeksekusi `/feature-spec`, AI **WAJIB MUTLAK** mematuhi hukum integritas hulu berikut:
   1. **Hukum 1 Sesi = 1 Atomic Ticket Level 3:** DILARANG KERAS memborong banyak tiket sekaligus. Jika ide berupa Epik besar, lakukan dekomposisi dan fokuskan HANYA 1 tiket prioritas untuk dimatangkan hingga Level 3.
   2. **Review Gate Wajib Sebelum Finalisasi:** AI WAJIB menyajikan Rangkuman Arsitektur & Scope Plan di Fase 4, lalu menunggu ACC/evaluasi Tech Lead di Fase 5 sebelum mencetak tiket Level 3 di Fase 6.
-  3. **Larangan Mutlak Eksekusi di Hulu (Code-Free Zone):** AI DIHARAMKAN menulis kode produksi, membuat file skema/migrasi, atau menawarkan PR otomatis di `/edeate`. Output `/edeate` murni berupa spesifikasi tiket GitHub Issue. Seluruh implementasi kode wajib menyeberang ke Gateway 2 melalui `/grill-me`.
+  3. **Larangan Mutlak Eksekusi di Hulu (Code-Free Zone):** AI DIHARAMKAN menulis kode produksi, membuat file skema/migrasi, atau menawarkan PR otomatis di `/feature-spec`. Output `/feature-spec` murni berupa spesifikasi tiket GitHub Issue. Seluruh implementasi kode wajib menyeberang ke Gateway 2 melalui `/design-review`.
   4. **The Golden Ticket Standard:** Format tiket Level 3 wajib komprehensif mencakup 7 pilar Enterprise: YAML Frontmatter, Konteks Eksisting vs Hasil Diharapkan, Blast Radius berkas terdampak, Spesifikasi Langkah & Signature Method, Kontrak Invariant, DoD Berlapis, Kriteria Penolakan PR, dan Poin Kunci Edukasi Teknis (Technical Talking Points).
 
 - **Urutan Eksekusi 3 Langkah Deterministik (Menggantikan 20× `"lanjut"`):**
@@ -107,7 +107,7 @@ Jika otorisasi Tahap 4.5 diberikan, AI bertransformasi menjadi **"Deterministic 
     - `validate_constitution.py` $\rightarrow$ **`✅ PASS — 100% ANTIGRAVITY COMPLIANT`** (8 Invariant lulus: 0 BOM, 100% valid `trigger:`, 0 unknown YAML keys di rules, 0 placeholder bocor, `< 24 KB/file`, `< 20k` token `always_on`).
     - **🛑 HARD STOP #2:** Laporkan hasil ketiga mesin di atas, lalu minta izin `"Lanjut"` untuk mencetak 2 berkas kustom penutup (`mcp_config.json` & `ONBOARDING.md`).
   - **LANGKAH 3 — 2 Berkas Kustom Non-Template & Serah Terima Akhir:**
-    1. Verifikasi keberadaan `PRD.md` dan `DEVELOPMENT_ROADMAP.md` di *root* proyek hasil Fase 2.4 (hanya cetak jika belum ada).
+    1. Verifikasi keberadaan `PRD.md` dan `ROADMAP.md` di *root* proyek hasil Fase 2.4 (hanya cetak jika belum ada).
     2. Cetak `.agents/mcp_config.json` sesuai keputusan Fase 4.1 (validasi JSON valid).
     3. Cetak `ONBOARDING.md` di *root* proyek sesuai 4 klausul wajib Fase 4.4 (wajib memuat verifikasi Python 3.8+ stdlib, OpenAPI Exporter bila BE/Fullstack, Playwright & Penpot MCP bila FE/Fullstack, & catatan literasi *Adversarial Reviewer Sub-Agent*).
     4. Sajikan laporan **Tahap 5 Selesai 100%**, ingatkan developer bahwa seluruh rule aktif dapat dicek langsung di **Antigravity → Customizations → Installed → Rules**, dan arahkan tim untuk mengeksekusi **Epik 0 (Bootstrap)**!

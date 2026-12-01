@@ -13,8 +13,8 @@
       "local_sha256": "64dedab21bbec8a74ac9cc3400b1425208b2ec9f8e5a499c41c0fcc24b4e75a9",
       "required_flags": [],
       "used_by_blueprints": [
-        "blueprints/audit.template.md",
-        "blueprints/references/audit_api_checklist.md"
+        "blueprints/review.template.md",
+        "blueprints/references/review_api_checklist.md"
       ],
       "last_synced_at": "2026-11-24"
     },
@@ -31,8 +31,8 @@
         "--min-grade"
       ],
       "used_by_blueprints": [
-        "blueprints/audit.template.md",
-        "blueprints/references/audit_api_checklist.md"
+        "blueprints/review.template.md",
+        "blueprints/references/review_api_checklist.md"
       ],
       "last_synced_at": "2026-11-24"
     },
@@ -49,8 +49,8 @@
         "--exit-on-breaking"
       ],
       "used_by_blueprints": [
-        "blueprints/audit.template.md",
-        "blueprints/references/audit_api_checklist.md"
+        "blueprints/review.template.md",
+        "blueprints/references/review_api_checklist.md"
       ],
       "last_synced_at": "2026-11-24"
     },
@@ -98,7 +98,7 @@
       "local_sha256": "dad9c17abba469566de4c47d0cb87cfd55dbbd443a1fb225d91ab0e6a12f851d",
       "required_flags": [],
       "used_by_blueprints": [
-        "blueprints/audit.template.md",
+        "blueprints/review.template.md",
         "blueprints/references/anti_slop_design_guide.md"
       ],
       "last_synced_at": "2026-11-24"
