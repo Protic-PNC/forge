@@ -15,10 +15,6 @@
   },
   "homepage": "https://github.com/Protic-PNC/forge",
   "repository": "https://github.com/Protic-PNC/forge",
-  "skills": [
-    "forge-constitution",
-    "forge-update"
-  ],
   "releases": {
     "3.0.0": {
       "updated_blueprints": [
