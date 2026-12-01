@@ -173,7 +173,7 @@
       "asset_type": "markdown_reference",
       "local_path": "skills/forge-constitution/references/upstream/bmad_template_prd.md",
       "repo": "bmad-code-org/BMAD-METHOD",
-      "branch": "main",
+      "branch": "4d3f0eea7a9e44ff8a0b2f05180bb8183059e70b",
       "upstream_path": "skills/method/bmad-agent-pm/assets/template-prd.md",
       "license": "MIT",
       "local_sha256": "47bfad621d981fcd23726a827e2ff9a505ccd7e6500ecb83110a1ce20518bc94",
@@ -182,14 +182,14 @@
         "skills/forge-constitution/references/prd_forging_guide.md",
         "skills/forge-constitution/references/interview_guide.md"
       ],
-      "last_synced_at": "2026-11-28"
+      "last_synced_at": "2026-12-01"
     },
     {
       "id": "bmad_template_prd_light",
       "asset_type": "markdown_reference",
       "local_path": "skills/forge-constitution/references/upstream/bmad_template_prd_light.md",
       "repo": "bmad-code-org/BMAD-METHOD",
-      "branch": "main",
+      "branch": "4d3f0eea7a9e44ff8a0b2f05180bb8183059e70b",
       "upstream_path": "skills/method/bmad-agent-pm/assets/template-prd-light.md",
       "license": "MIT",
       "local_sha256": "f81bc8b579d110503fa52e9fbf53f6bb258118ae116fea0cb8e5fbbfd466e730",
@@ -198,7 +198,7 @@
         "skills/forge-constitution/references/prd_forging_guide.md",
         "skills/forge-constitution/references/interview_guide.md"
       ],
-      "last_synced_at": "2026-11-28"
+      "last_synced_at": "2026-12-01"
     }
   ]
 }
