@@ -1,7 +1,19 @@
 {
   "schema_version": "1.0",
-  "latest_version": "3.0.2",
+  "latest_version": "3.1.0",
   "releases": {
+    "3.1.0": {
+      "updated_blueprints": [
+        "persona_mentor.template.md",
+        "tdd.template.md",
+        "review.template.md",
+        "references/adversarial_review_lens.md",
+        "references/review_api_checklist.md",
+        "references/review_visual_gate.md",
+        "scripts/classify_blast_radius.py"
+      ],
+      "summary": "Pembaruan Kualitas Audit & Stack-Dynamic Testing Multi-Platform v3.1.0 (Hasil Evaluasi UAT Nyata — 100% Menjaga Aset Upstream Lossless): (1) Smart Triage [DETERMINISTIC] vs [DECISION] di review.template.md & adversarial_review_lens.md agar bug objektif langsung dibungkus 1 paket batch fix tanpa interview, sementara trade-off kebijakan/accepted risk memicu Mini-Decision Gate 1-ketukan; (2) Stack-Dynamic Industry Testing Matrix di Fase 3.1/4.4 interview_guide.md, tdd.template.md, review.template.md (Tier 1-4), & review_visual_gate.md — menawarkan piramida tes & visual regression sesuai stack secara dinamis (Web: Vitest/Playwright; Flutter: flutter_test + Flutter Golden Tests beserta trade-off cross-OS font drift; RN: Maestro/Detox; Android Compose: Paparazzi/Roborazzi; iOS: swift-snapshot-testing; BE: PHPUnit/pytest/go test) tanpa memaksakan finish_lint.py Web-only maupun callout npm install Playwright di proyek non-Web; (3) Perbaikan bug classify_blast_radius.py menggunakan git status --porcelain -uall (ekspansi penuh folder untracked greenfield), deteksi stack Flutter/Mobile (.dart visual vs logic, pubspec.yaml, boilerplate web/index.html), dan vonis otomatis Jalur Campuran/Fullstack; (4) Perintah ekstraksi baseline OpenAPI lintas-OS bebas UTF-8 BOM di Windows PowerShell (python write_bytes) + klausul Bootstrap Baseline Exempt untuk api_scorecard.py pada tiket fondasi <= 2 endpoint; (5) Jembatan Analogi Lintas-Stack (mis. Web -> Mobile) pada persona_mentor.template.md."
+    },
     "3.0.2": {
       "updated_blueprints": [
         "persona_mentor.template.md",

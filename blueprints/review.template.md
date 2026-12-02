@@ -30,8 +30,10 @@ project_name: "{{PROJECT_NAME}}"
 INSTRUKSI UNTUK AI TAHAP 5 (INJEKSI FISIK):
 Sintesis 2-3 Event-Driven Proactive Triggers khusus fase audit (/review)
 sesuai tech stack di `.agents/forge_manifest.json` (format: WHEN ... => ALWAYS ... => BEFORE ...).
-- Contoh Stack FE/UI:
-  * WHEN mendeteksi perubahan berkas visual (JSX/TSX/Vue/CSS) => ALWAYS jalankan `finish_lint.py` (anti-Zombie UI: `() => {}`, `href="#"`, `Lorem Ipsum`), baca `references/review_visual_gate.md`, dan jalankan verifikasi Playwright pada viewport nyata (`1280x680` & `375x667`) serta Light/Dark mode => BEFORE memberikan vonis lulus Jalur 3.
+- Contoh Stack FE/UI Web:
+  * WHEN mendeteksi perubahan berkas visual Web (HTML/JSX/TSX/Vue/Svelte/Astro/CSS) => ALWAYS jalankan `finish_lint.py`, jalankan `state_matrix_checker.py --matrix docs/specs/ui-states.csv` (bila file matriks tersedia), baca `references/review_visual_gate.md`, dan jalankan verifikasi Playwright pada viewport nyata (`1280x680` & `375x667`) serta Light/Dark mode => BEFORE memberikan vonis lulus Jalur 3.
+- Contoh Stack Mobile Native / Flutter:
+  * WHEN mendeteksi perubahan berkas UI Mobile (`.dart` di `pages/`/`widgets/`/`theme/`, Kotlin Compose, atau SwiftUI) => ALWAYS jalankan static analyzer stack (`flutter analyze` / ktlint / SwiftLint), uji Widget/UI + **Visual Regression standar stack** (mis. **Flutter Golden Tests** `flutter test` / `Paparazzi` / `swift-snapshot-testing` bila diadopsi di `MANDATORY_TEST_SCOPE`), dan Static Visual Inspection sesuai matriks Mobile di `references/review_visual_gate.md` (lewati `finish_lint.py` Web-only & jangan wajibkan Playwright npm) => BEFORE memberikan vonis lulus Jalur 3 Mobile.
 - Contoh Stack BE/DB/API:
   * WHEN mereview perubahan endpoint/API => ALWAYS baca `references/review_api_checklist.md` dan jalankan 3 skrip OpenAPI (`api_linter.py`, `api_scorecard.py --min-grade B`, `breaking_change_detector.py`) => BEFORE meloloskan PR.
   * WHEN mereview query database atau endpoint mutasi => ALWAYS periksa potensi N+1 query, kebocoran field sensitif (OWASP), dan cakupan Policy/Auth => BEFORE meloloskan PR.
@@ -58,12 +60,12 @@ Saat perintah `/review` dikirim:
      * *Anti-Stale Test:* Jika ada berkas kode yang dimodifikasi *setelah* eksekusi test/build terakhir, hasil lama berstatus `STALE` dan WAJIB dijalankan ulang sebelum vonis `PASS`.
      * *Anti-Pipe Trap:* Dilarang menilai lolos dari perintah berantai/pipe (`npm test | tee log`) karena exit code 0 berasal dari perintah terakhir (`tee`), bukan test runner.
      * *Recorded vs Inferred:* Pisahkan tegas bukti yang terekam nyata dari terminal (`Recorded`) vs kesimpulan bacaan kode (`Inferred`).
-   - **Tier 1 (Linting & Static AST):** Linter proyek (Oxlint / ESLint / Biome) 0 error dan 0 warning.
-   - **Tier 2 (Logic & Unit Tests):** Pengujian unit & integrasi logika (Vitest / Jest) lolos 100%.
-   - **Tier 3 (Production Bundler Sanity):** Build produksi (`npm run build` / `vite build` / `astro check`) tuntas dengan Exit Code 0 tanpa broken imports.
-   - **Tier 4 (Visual Smoke & Runtime Actionability Gate via Playwright MCP):** Ikuti 4 Pilar & Protokol Graceful Degradation di `references/review_visual_gate.md`.
+   - **Tier 1 (Linting & Static AST — Dinamis Sesuai Stack):** Linter / static analyzer resmi stack proyek (mis. Oxlint/ESLint/Biome untuk Web, `flutter analyze` untuk Flutter, `php -l`/PHPStan/Pint untuk PHP, `ruff` untuk Python, `golangci-lint` untuk Go) 0 error dan 0 warning.
+   - **Tier 2 (Logic, Unit, & Component/Widget Tests — Dinamis Sesuai Stack):** Seluruh piramida pengujian otomatis standar stack (mis. Vitest/Jest, PHPUnit/Pest, `pytest`, `flutter test` Unit + BLoC/Riverpod + Widget Test, `go test -race`) lolos 100%.
+   - **Tier 3 (Production Build / Compile Sanity — Dinamis Sesuai Stack):** Build produksi / kompilasi target stack proyek (mis. `npm run build` / `vite build`, `flutter build apk --debug` atau `flutter build web`, `go build`, `tsc --noEmit`) tuntas dengan Exit Code 0 tanpa broken imports.
+   - **Tier 4 (Visual Regression & Runtime Actionability Gate — Dinamis Sesuai Stack):** Ikuti Matriks Tier 4 Lintas-Stack (Web → Playwright 4 Pilar; Flutter → Widget + **Flutter Golden Tests** bila diadopsi; RN → Maestro/Detox; Android/iOS → Paparazzi/Roborazzi/`swift-snapshot-testing`) & Protokol Graceful Degradation di `references/review_visual_gate.md`.
    - **Gerbang OpenAPI Deterministik *(Khusus Proyek BE / Fullstack)*:** Jalankan 3 skrip OpenAPI (`api_linter.py`, `api_scorecard.py --min-grade B`, `breaking_change_detector.py` vs baseline `main`) sesuai `references/review_api_checklist.md`.
-   - **Adversarial Review Gate *(Selektif — Risiko Medium/High atau `--adversarial`)*:** Baca `references/adversarial_review_lens.md` dan jalankan review 3 lensa (*Saboteur*, *New Hire*, *Security Auditor*) melalui Sub-Agent Read-Only (`invoke_subagent(TypeName="research")`, dengan *Graceful Fallback* sekuensial di IDE tanpa sub-agent) terhadap berkas terdampak utuh, lalu sajikan temuannya melalui **Filter Translasi Mentor** (`🟢/🟡/🔴`). Bypass otomatis untuk perubahan kosmetik/ringan.
+   - **Adversarial Review Gate *(Selektif — Risiko Medium/High atau `--adversarial`)*:** Baca `references/adversarial_review_lens.md` dan jalankan review 3 lensa (*Saboteur*, *New Hire*, *Security Auditor*) melalui Sub-Agent Read-Only (`invoke_subagent(TypeName="research")`, dengan *Graceful Fallback* sekuensial di IDE tanpa sub-agent) terhadap berkas terdampak utuh, lalu sajikan temuannya melalui **Filter Translasi Mentor** (`🟢/🟡/🔴`) dan **Smart Triage (`[DETERMINISTIC]` vs `[DECISION]`)**: jangan pernah mewawancarai perbaikan bug deterministik (tawarkan 1 paket *batch fix*), dan picu **Mini-Decision Gate** 1-ketukan HANYA untuk temuan `[DECISION]` yang mengandung *trade-off* kebijakan atau *accepted risk*. Bypass otomatis untuk perubahan kosmetik/ringan.
 4. **Poin Evaluasi Kritis:**
    <!-- GENERATION_DIRECTIVE: AUDIT_EVALUATION_POINTS
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

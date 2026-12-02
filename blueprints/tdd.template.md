@@ -38,10 +38,12 @@ AI **WAJIB** membuat jenis tes yang relevan untuk setiap fitur/tiket:
 <!-- GENERATION_DIRECTIVE: MANDATORY_TEST_SCOPE
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 INSTRUKSI UNTUK AI TAHAP 5 (INJEKSI FISIK):
-Isi dengan jenis-jenis tes secara komprehensif dan berlapis (tanpa batas kuota)
-yang relevan sesuai standar Enterprise tech stack.
-Contoh BE: 1. Feature Test (HTTP/E2E), 2. Unit Test (Service Isolation).
-Contoh FE: 1. Integration Test (Component RTL), 2. Unit Test (Hook/Store).
+Isi dengan jenis-jenis tes standar industri secara komprehensif dan berlapis
+(tanpa batas kuota) yang DINAMIS mengikuti tech stack & keputusan Fase 3.1 di `.agents/forge_manifest.json`:
+- Contoh BE (Laravel/CI4/FastAPI/NestJS/Go): 1. Feature/HTTP Test (API contract & auth), 2. Unit Test (Service/Domain isolation), 3. Migration/Seeder isolation test.
+- Contoh Web FE (React/Next/Vue/Astro): 1. Unit Test (Hook/Store/Mapper), 2. Component Integration Test (RTL/Vitest), 3. Visual Smoke/E2E (Playwright, bila diadopsi).
+- Contoh Mobile Flutter: 1. Unit Test (Config/Theme/ErrorMapper/Repository), 2. State Test (`bloc_test`/Riverpod), 3. Widget Test (5 state UI wajib), 4. **Flutter Golden Tests** (`matchesGoldenFile` / `alchemist` untuk visual regression, bila diadopsi di Fase 3.1).
+- Contoh Mobile Native / RN: Jest + RNTL + Maestro/Detox (RN); JUnit 5 + Compose UI + Paparazzi/Roborazzi (Android); XCTest + `swift-snapshot-testing` (iOS).
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 -->
 

@@ -118,10 +118,16 @@ Saat melangkah ke Tahap 3, AI **WAJIB** membuka dengan orientasi 4 dimensi:
 3. *Stage Mini-Roadmap:* Paparkan 3 langkah terukur di Tahap 3: (Fase 3.1 Metodologi Testing/TDD, Fase 3.2 Protokol Git Workflow, Fase 3.3 Gerbang Evaluasi Code Audit).
 4. *First Actionable Step:* Langsung masuk ke Fase 3.1.
 
-**Fase 3.1: Metodologi Ketahanan Kode (The Testing Strategy)**
-- **Pedagogi:** Jangan biarkan developer asal memilih "TDD" tanpa paham konsekuensinya.
-- **Coaching Aktif:** Jelaskan perbedaan fundamental antara *Strict TDD* (Red-Green-Refactor absolut), *Pragmatic Testing* (hanya testing alur kritikal), dan *No-Testing*. Paparkan risikonya.
-- **Aksi:** Tanyakan pendekatan mana yang ingin mereka jadikan HUKUM WAJIB di proyek ini.
+**Fase 3.1: Metodologi Ketahanan Kode & Piramida Tes Dinamis (The Testing Strategy)**
+- **Pedagogi:** Jangan biarkan developer asal memilih "TDD" tanpa paham konsekuensinya, dan **JANGAN** memaksakan perkakas tes Web (Vitest/Playwright) pada proyek Mobile/Backend. AI **WAJIB** menawarkan piramida pengujian berstandar industri secara **dinamis mengikuti Tech Stack hasil Fase 1.3**:
+  - **Web FE (React / Next.js / Vue / Astro / Blade):** Unit & Component (`Vitest` / `Jest` + Testing Library) + Visual Smoke/E2E (`Playwright` pada `1280×680` & `375×667`).
+  - **Flutter Mobile:** `flutter_test` (Unit + State `bloc_test`/Riverpod + Widget Test) + **penawaran standar industri `Flutter Golden Tests`** (`matchesGoldenFile` / `alchemist`) untuk *visual regression* UI tanpa emulator. *(Wajib ungkap sisi gelap jujur: risiko cross-OS font/anti-aliasing drift antara Windows vs macOS/Linux — mitigasi dengan bundled font `.ttf` statis + comparator toleransi atau generate baseline di 1 OS/CI konsisten).*
+  - **React Native / Expo:** `Jest` + React Native Testing Library + E2E/Visual (`Maestro` / `Detox`).
+  - **Android Native (Kotlin / Jetpack Compose):** `JUnit 5` + Compose UI Test + *Screenshot/Golden Test* JVM (`Paparazzi` / `Roborazzi` tanpa emulator).
+  - **iOS Native (SwiftUI):** `XCTest` / Swift Testing + `swift-snapshot-testing`.
+  - **Backend REST API / Service:** `PHPUnit`/`Pest` (Laravel/CI4), `pytest` + `httpx` (FastAPI/Django), `Jest`/`Vitest` + `Supertest` (NestJS/Express), `go test -race` (Go), `JUnit 5` (Spring) + *OpenAPI Contract Gate*.
+- **Coaching Aktif:** Jelaskan perbedaan fundamental antara *Strict TDD* (Red-Green-Refactor absolut), *Pragmatic Testing* (hanya testing alur kritikal), dan *No-Testing*, lalu tampilkan **paket piramida tes standar industri khusus stack proyek ini** (termasuk opsi Visual Regression seperti **Flutter Golden Tests** atau **Playwright** beserta untung-ruginya, tetap patuhi *Netralitas Header* & *Deferred Recommendation*).
+- **Aksi:** Tanyakan (1) tingkat ketegasan TDD/testing yang dijadikan HUKUM WAJIB, dan (2) lapisan tes visual/regression yang ingin diadopsi (keputusan ini otomatis dicetak ke `MANDATORY_TEST_SCOPE` di `/tdd` dan Tier 1–4 `/review`).
 
 **Fase 3.2: Arsitektur Kolaborasi & Isolasi (The Git Workflow Protocol)**
 - **Pedagogi:** Ajarkan bahwa *Pull Request* adalah Gerbang Keamanan, bukan sekadar tempat *merge*.
@@ -194,9 +200,10 @@ Saat melangkah ke Tahap 4, AI **WAJIB** membuka dengan orientasi 4 dimensi:
      - **FastAPI:** Bawaan gratis (ekspor dari `/openapi.json` ke `docs/api/openapi.json`)
      - **NestJS:** `npm install @nestjs/swagger` $\rightarrow$ ekspor ke `docs/api/openapi.json`
      - **Express / Next.js polos:** Tanpa package tambahan (AI menyinkronkan `docs/api/openapi.json` langsung).
-  3. **Khusus Proyek Frontend / Fullstack — Playwright, Penpot MCP, & Alat Bantu 1x `DESIGN.md`:**
-     - **Playwright Visual Smoke:** `npm install -D @playwright/test && npx playwright install chromium` (dengan garansi *Graceful Fallback* tidak memblokir audit bila belum dipasang).
-     - **Penpot MCP (`penpot/penpot-mcp`):** Panduan menjalankan server lokal (`npm run start:all`), memastikan plugin Penpot berstatus *"Connected"*, serta tabel troubleshooting cepat (pastikan port `4400, 4401, 4402` tidak diblokir firewall, dan izinkan *localhost access* / matikan Brave Shield jika koneksi WebSocket gagal).
+  3. **Khusus Proyek UI (Web / Mobile / Fullstack — Dinamis Sesuai Stack Fase 1.3 & 3.1):**
+     - **Bila Stack Web UI:** Panduan **Playwright Visual Smoke** (`npm install -D @playwright/test && npx playwright install chromium`, dengan garansi *Graceful Fallback* tidak memblokir audit bila belum dipasang).
+     - **Bila Stack Mobile Native / Flutter:** **JANGAN** cantumkan `npm install @playwright/test`! Cantumkan panduan toolchain uji UI native sesuai keputusan Fase 3.1 (misal untuk **Flutter:** `flutter analyze`, `flutter test`, dan panduan **Flutter Golden Tests** `flutter test --update-goldens` beserta kesepakatan OS/CI baseline agar bebas *font-rendering drift*; untuk **Android/iOS/RN:** setup `Paparazzi`/`Roborazzi`/`swift-snapshot-testing`/`Maestro`).
+     - **Penpot MCP (`penpot/penpot-mcp`) *(bila diadopsi di Fase 4.1)*:** Panduan menjalankan server lokal (`npm run start:all`), memastikan plugin Penpot berstatus *"Connected"*, serta tabel troubleshooting cepat (pastikan port `4400, 4401, 4402` tidak diblokir firewall, dan izinkan *localhost access* / matikan Brave Shield jika koneksi WebSocket gagal).
      - **Opsional Khusus 1 UI Lead (1x saat Epik 0):** Catatan referensi `nextlevelbuilder/ui-ux-pro-max-skill` sebagai alat bantu opsional 1 kali bagi Ketua/UI Lead saat mengkalibrasi `.agents/rules/DESIGN.md` di Epik 0 (anggota tim lain **tidak perlu** menginstalnya setelah `DESIGN.md` di-commit ke Git).
   4. **Wajib di 100% Proyek — Catatan Literasi *Adversarial Reviewer Sub-Agent* (0 Instalasi):**
      - Jelaskan dalam 1 paragraf singkat bahwa pada tiket berisiko Medium/High (Auth, Migrasi/Mutasi DB, API/Payment, State Kompleks, atau Blast Radius $\ge 4$ berkas) maupun saat memicu flag `--adversarial` di `/plan` & `/review`, AI akan memanggil **Sub-Agent Read-Only bawaan IDE** (`invoke_subagent`) untuk meninjau celah dari 3 lensa (*Saboteur*, *New Hire*, *Security Auditor*) lalu menerjemahkannya dengan nada ramah Mentor. **Tidak ada instalasi atau konfigurasi apa pun** yang dibutuhkan mahasiswa; pada IDE tanpa dukungan sub-agent, sistem otomatis berjalan dalam mode *Graceful Fallback* sekuensial tanpa error.
