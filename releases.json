@@ -1,7 +1,22 @@
 {
   "schema_version": "1.0",
-  "latest_version": "3.1.0",
+  "latest_version": "3.2.0",
   "releases": {
+    "3.2.0": {
+      "updated_blueprints": [
+        "master_rules.template.md",
+        "persona_mentor.template.md",
+        "design.template.md",
+        "git_workflow.template.md",
+        "explore.template.md",
+        "prototype.template.md",
+        "execute.template.md",
+        "ship.template.md",
+        "references/anti_slop_design_guide.md",
+        "references/review_visual_gate.md"
+      ],
+      "summary": "Pembaruan Stack-Agnostic & Anti-Web-Bias Menyeluruh v3.2.0 (100% Menjaga Aset Upstream Lossless): (1) Generalisasi Pasal 3 master_rules.template.md (Always-On) dari hardcode Oxlint/Playwright/Dual-Theme ke prinsip Four-Tier & Anti-Kebutaan Visual lintas-stack (menghormati Single-Theme seperti ThemeMode.light & menghemat token always_on); (2) Pemisahan Katalog MCP Fase 4.1 (Playwright & Chrome DevTools khusus Web UI) & klausul ONBOARDING.md + generalisasi 5 Dimensi Enterprise di physical_injection_spec.md (bebas bias RSC/CWV-only); (3) Penyelarasan multi-platform pada design.template.md (Token CSS/Dart/Kotlin/Swift), anti_slop_design_guide.md (--format json untuk Mobile & skip finish_lint.py Web-only), execute.template.md (trigger kondisional Mobile/Flutter), dan prototype.template.md (frame Mobile-Only sesuai DESIGN.md); (4) Penyelarasan contoh manifest/hygiene/deploy lintas-stack di explore, persona_mentor, git_workflow, ship, serta Jalur 2 Mobile & tips dart:io FontLoader Golden Test di review_visual_gate.md."
+    },
     "3.1.0": {
       "updated_blueprints": [
         "persona_mentor.template.md",

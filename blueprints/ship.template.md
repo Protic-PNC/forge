@@ -54,7 +54,7 @@ AI **WAJIB** memverifikasi 4 gerbang keselamatan secara fisik di terminal/tool (
 ---
 
 ### FASE 2: PENENTUAN VERSI SEMVER (EDUKATIF & RINGKAS)
-Periksa versi terakhir di `CHANGELOG.md` (atau `package.json` jika ada), lalu pandu developer menentukan nomor versi rilis berikutnya sesuai **Semantic Versioning (`MAJOR.MINOR.PATCH`)**:
+Periksa versi terakhir di `CHANGELOG.md` (atau manifest proyek seperti `package.json`/`pubspec.yaml` jika ada), lalu pandu developer menentukan nomor versi rilis berikutnya sesuai **Semantic Versioning (`MAJOR.MINOR.PATCH`)**:
 - **`v1.0.0` (Major / Rilis Perdana):** Rilis MVP utuh pertama siap demo/produksi, atau ada *breaking change* besar.
 - **`v1.X.0` (Minor):** Penambahan fitur baru (`feat`) yang kompatibel dengan versi sebelumnya.
 - **`v1.0.X` (Patch):** Murni perbaikan bug (`fix`) dan pemolesan minor.
@@ -79,8 +79,8 @@ Setelah `CHANGELOG.md` tersimpan, sajikan **Paket Presentasi Rilis**:
 1. **🎙️ Elevator Pitch & Cheat Sheet Demo (Siap Baca di Depan Dosen / Penguji):**
    - 3–4 kalimat narasi profesional tentang masalah yang diselesaikan, arsitektur kunci yang dibangun, dan bukti pengujian mutu yang telah dilalui.
    - Urutan skenario demo 3 menit (alur klik yang paling aman & memukau saat presentasi).
-2. **📋 Checklist Deployment Cepat (Sesuai Stack di `ARCHITECTURE.md`):**
-   - Langkah ringkas deploy (misal Cloudflare Pages / Vercel / VPS) + pengingat menyetel Environment Variables di dashboard hosting.
+2. **📋 Checklist Deployment / Rilis Cepat (Sesuai Stack di `ARCHITECTURE.md`):**
+   - Langkah ringkas deploy atau distribusi artefak sesuai platform (Web: Cloudflare Pages / Vercel / VPS / Docker; Mobile: build rilis `APK/AAB` Play Store / `IPA` TestFlight) + pengingat menyetel Environment Variables / `--dart-define` produksi.
 3. **📦 Perintah Commit & Push Rilis (Hard Stop Konsensus):**
    Sajikan perintah siap salin yang ramah pemula (AI **DILARANG** menjalankan `git push` sepihak tanpa izin eksplisit):
    ```bash

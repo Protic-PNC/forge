@@ -29,7 +29,7 @@ Rumuskan 3-4 hukum bernama yang tegas (bukan sekadar daftar hex), contoh pola:
 - **The Tabular Data Rule:** Angka harga, kuantitas, timer, dan kolom tabel wajib memakai `tabular-nums` / font monospace agar tidak bergoyang.
 
 ## 3. Color Tokens & Peran Semantik
-Tetapkan peran permukaan (Surface/Canvas, Surface-Raised), tinta teks (Ink Primary, Muted), Brand Primary/Accent, dan State (Success, Warning, Danger) — gunakan CSS variables / `@theme` Tailwind, bukan hex mentah di komponen.
+Tetapkan peran permukaan (Surface/Canvas, Surface-Raised), tinta teks (Ink Primary, Muted), Brand Primary/Accent, dan State (Success, Warning, Danger) — gunakan token terpusat sesuai stack (CSS variables / `@theme` Tailwind di Web; `AppColors`/`ThemeData` di Flutter; `Color.kt`/`Theme.swift` di Mobile Native), bukan hex mentah di komponen/widget. Nyatakan juga secara tegas apakah proyek memakai **Single Theme** (mis. `Light-Only`) atau **Dual Theme** (`Light & Dark`).
 
 ## 4. Typography Hierarchy & Scale
 Tetapkan pasangan font berkarakter (Display/Heading vs Body vs Mono), ukuran lantai minimum fungsional (misal 12px/14px), `line-height`, dan `letter-spacing`.
@@ -43,7 +43,7 @@ Spesifikasi ringkas Button (Primary vs Secondary, tinggi & tap-target >= 44px), 
 ## 7. Do's & Don'ts + Lokasi Fisik Token
 - **Do's:** (3-4 perintah wajib spesifik proyek ini)
 - **Don'ts:** (3-4 larangan daftar hitam anti-slop spesifik proyek ini)
-- **Single Source of Truth Token CSS:** Sebutkan berkas pastinya (misal `src/styles/design-tokens.css` atau `src/index.css`).
+- **Single Source of Truth Token Visual:** Sebutkan berkas pastinya sesuai stack proyek (misal Web: `src/styles/design-tokens.css` atau `src/index.css`; Flutter: `lib/core/theme/app_colors.dart` & `app_theme.dart`; Android Compose: `ui/theme/Theme.kt`; iOS SwiftUI: `Theme/AppTheme.swift`).
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 -->
 

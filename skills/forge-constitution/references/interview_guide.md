@@ -164,11 +164,11 @@ Saat melangkah ke Tahap 4, AI **WAJIB** membuka dengan orientasi 4 dimensi:
   | MCP / Tool | Fungsi | Skenario Nyata di Proyek Anda | Peran Pipeline |
   | :--- | :--- | :--- | :--- |
   | **Agent-LSP** | Navigasi kode: lompat ke definisi, cari referensi, diagnostik | Saat `/review`, saya bisa memverifikasi apakah method Service benar-benar dipanggil oleh Controller tanpa menebak | Inti Pipeline (Universal) |
-  | **Playwright MCP** | Uji interaksi UI, deteksi backdrop intercept, crop snapshot (Light/Dark) | Saat `/review`, menguji interaktivitas nyata di browser, memastikan tombol tidak tertutup backdrop, dan verifikasi rasio kontainer | Inti Pipeline (FE / Fullstack) |
-  | **Penpot MCP (`penpot/penpot-mcp`)** | Bangun & audit prototipe kanvas CSS Flexbox/Grid (`execute_code`, `export_shape`) | Saat `/prototype`, merancang tata letak visual interaktif di kanvas Penpot dan melakukan *self-review* visual sebelum koding | Inti Pipeline (FE / Fullstack) |
+  | **Playwright MCP** | Uji interaksi UI browser, deteksi backdrop intercept, multi-viewport snapshot | Saat `/review`, menguji interaktivitas nyata di browser, memastikan tombol tidak tertutup backdrop, dan verifikasi rasio kontainer | Inti Pipeline (Khusus Web UI / Fullstack Web — Opsional di Mobile bila ada target Web) |
+  | **Penpot MCP (`penpot/penpot-mcp`)** | Bangun & audit prototipe kanvas Auto-Layout (`execute_code`, `export_shape`) | Saat `/prototype`, merancang tata letak visual interaktif (Web maupun Mobile) di kanvas Penpot dan melakukan *self-review* visual sebelum koding | Inti Pipeline (UI Web & Mobile / Fullstack) |
   | **MCP MySQL / Database** | Query langsung ke database: describe table, validasi skema | Saat `/feature-spec`, saya bisa memeriksa kolom tabel secara riil, bukan menebak dari file migrasi lama | Inti Pipeline (BE / Fullstack) |
   | **MCP GitHub** | Buat Issue, PR, baca komentar | Saat `/review` selesai, saya bisa langsung membuat PR tanpa Anda harus copy-paste | Inti Pipeline (Universal) |
-  | **Chrome DevTools** | Inspeksi DOM & profiling performa mendalam | Jika ada komponen FE khusus yang butuh trace memori atau network throttling ekstrem | Opsional |
+  | **Chrome DevTools** | Inspeksi DOM & profiling performa browser mendalam | Jika ada komponen Web UI khusus yang butuh trace memori atau network throttling ekstrem | Opsional (Khusus Web UI) |
   ```
 
   **Dek Bawah Saran Mentor & Pancingan Keterlibatan Developer:** Setelah tabel selesai, nyatakan paket MCP yang kamu sarankan beserta konsekuensi setup-nya, lalu tutup dengan:

@@ -9,16 +9,16 @@
   * *Kriteria:* Hanya menyentuh berkas Controller, Service, Repository, Model, Migration, FormRequest, Policy, Seeder, Route API, atau skrip backend.
   * *Kebijakan Pengujian:* AI **DILARANG KERAS** memanggil Playwright atau menuntut visual testing pada tiket ini. Fokus murni pada pencegahan N+1 Query, transaksi atomik database, sanitasi OWASP, otorisasi Policy, dan Feature Test HTTP.
   * *Pelaporan di Bagian 2:* Status Tier 4 ditulis: `Tier 4 (Visual Smoke): [BYPASS - Pure Backend / Non-Visual]`.
-- **Jalur 2: Frontend Refactor / Logic-Only (Zero Visual Delta):**
-  * *Kriteria:* Menyentuh berkas di layer frontend (utility function, custom hook, types/interfaces, state store, konfigurasi build, konstanta data, atau refactor logika kalkulasi), TETAPI hasil inspeksi AST/diff membuktikan **tidak ada perubahan tag JSX/HTML, kelas CSS/Tailwind, atau geometri antarmuka pengguna**.
-  * *Kebijakan Pengujian:* AI **TIDAK PERLU** memaksakan tangkapan layar Playwright karena tidak terdapat delta visual (pixel identik 100%).
+- **Jalur 2: Frontend/Mobile Refactor / Logic-Only (Zero Visual Delta):**
+  * *Kriteria:* Menyentuh berkas di layer frontend/mobile (utility function, custom hook, Cubit/BLoC/Store, repository/DTO, types/interfaces, konfigurasi build, atau refactor logika kalkulasi), TETAPI hasil inspeksi AST/diff membuktikan **tidak ada perubahan tata letak UI, styling/theme, atau geometri antarmuka pengguna**.
+  * *Kebijakan Pengujian:* AI **TIDAK PERLU** memaksakan tangkapan layar Playwright maupun *golden update* baru karena tidak terdapat delta visual (pixel identik 100%).
   * *Pelaporan di Bagian 2:* Status Tier 4 ditulis: `Tier 4 (Visual Smoke): [STATIC VERIFIED - Zero Visual Delta]`.
-  * *Mandat Panduan Uji Manual Manusia (Human-in-the-Loop Smoke Checklist):* AI **WAJIB** menyajikan checklist langkah verifikasi fungsional konkret agar pengembang/reviewer manusia dapat melakukan uji asap (smoke check) manual di browser:
+  * *Mandat Panduan Uji Manual Manusia (Human-in-the-Loop Smoke Checklist — Sesuaikan Platform):* AI **WAJIB** menyajikan checklist langkah verifikasi fungsional konkret agar pengembang/reviewer manusia dapat melakukan uji asap (*smoke check*) manual:
     ```markdown
     #### 📋 Panduan Verifikasi Manual Pengembang (Logic-Only Smoke Checklist):
-    * [ ] Buka rute/halaman target di browser lokal.
+    * [ ] Buka rute/layar target di browser lokal (Web) atau Emulator/Device (Mobile).
     * [ ] Lakukan interaksi uji fungsional (misal: klik aksi, pengiriman data, manipulasi filter).
-    * [ ] Periksa DevTools Console ➔ pastikan tidak ada warning re-render liar atau error runtime.
+    * [ ] Periksa DevTools Console (Web) atau Flutter DevTools/Logcat (Mobile) ➔ pastikan tidak ada warning re-render/rebuild liar atau error runtime.
     ```
 - **Jalur 3: Active Visual & Interactive UI (Active Visual Delta — Web vs Mobile Native / Flutter):**
   * *Kriteria Web UI:* Menyentuh komponen antarmuka pengguna, layout halaman (Astro/React/Vue/Svelte/Blade/HTML), styling Tailwind/CSS, responsive breakpoints (`sm:`, `md:`, `lg:`), modal/drawer, form interaktif, atau animasi visual.
@@ -27,7 +27,7 @@
   * *Kriteria Mobile Native / Cross-Platform (Flutter `.dart`, React Native, Android Compose, iOS SwiftUI):*
     - **Lewati Skrip Web-Only:** AI **DILARANG** memaksakan `finish_lint.py` pada berkas non-Web (skrip upstream hanya memindai ekstensi Web dan keluar `Exit Code 3`), dan **DILARANG** menyodorkan callout `npm install -D @playwright/test` apabila proyek tidak memiliki target frontend Web/Node.js!
     - **Matriks Standar Industri Tier 4 Visual Gate (Dinamis Sesuai Stack & Keputusan Fase 3.1):**
-      - **Flutter Mobile:** `flutter analyze` (0 issues) + `flutter test` (Widget Tests 5 state wajib: Default/Success, Loading, Empty, Error, Focus/Disabled) + **Flutter Golden Tests** (`matchesGoldenFile` / `alchemist` untuk *pixel visual regression*, wajib dijalankan bila diadopsi di `MANDATORY_TEST_SCOPE`, dan tawarkan secara proaktif untuk layar produksi non-trivial bila belum aktif) + Static Visual Inspection (0 `Color(0xFF...)` *hardcoded*, kepatuhan token `DESIGN.md`, anti-`RenderFlex` overflow).
+      - **Flutter Mobile:** `flutter analyze` (0 issues) + `flutter test` (Widget Tests 5 state wajib: Default/Success, Loading, Empty, Error, Focus/Disabled) + **Flutter Golden Tests** (`matchesGoldenFile` / `alchemist` untuk *pixel visual regression*, wajib dijalankan bila diadopsi di `MANDATORY_TEST_SCOPE`, dan tawarkan secara proaktif untuk layar produksi non-trivial bila belum aktif — *tips teknis: muat font `.ttf` lokal via `File().readAsBytes()` (`dart:io`) di helper `FontLoader` alih-alih `rootBundle.load` di `setUpAll` agar bebas deadlock FakeAsync & kotak hitam Ahem*, serta hormati penguncian tema tunggal seperti `ThemeMode.light` di `DESIGN.md`) + Static Visual Inspection (0 `Color(0xFF...)` *hardcoded*, kepatuhan token `DESIGN.md`, anti-`RenderFlex` overflow).
       - **React Native / Expo:** React Native Testing Library + `Maestro` / `Detox` atau Storybook visual snapshot.
       - **Android Native (Kotlin/Compose):** Compose UI Test + `Paparazzi` / `Roborazzi` *(JVM screenshot/golden test)*.
       - **iOS Native (SwiftUI):** `XCTest` / Swift Testing + `swift-snapshot-testing`.

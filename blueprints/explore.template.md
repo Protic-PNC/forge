@@ -17,7 +17,7 @@ project_name: "{{PROJECT_NAME}}"
 ## ⚡ PROACTIVE TRIGGERS (EVENT-DRIVEN INVARIANTS)
 ### Lapisan 1: Universal Process Triggers (Statis — Berlaku untuk 100% Tech Stack)
 * **WHEN pengguna memanggil `/explore`:**  
-  $\implies$ **ALWAYS** jalankan inspeksi fisik (`view_file`, `list_dir`, atau `agent-lsp`) terhadap manifest proyek (`package.json`/`composer.json`), titik masuk (*entry point*), rute, **`PRD.md`** *(jika tersedia di root proyek)*, dan `.agents/rules/ARCHITECTURE.md` secara senyap  
+  $\implies$ **ALWAYS** jalankan inspeksi fisik (`view_file`, `list_dir`, atau `agent-lsp`) terhadap manifest proyek (`package.json`/`composer.json`/`pubspec.yaml`/`pyproject.toml`/`go.mod`), titik masuk (*entry point*), rute, **`PRD.md`** *(jika tersedia di root proyek)*, dan `.agents/rules/ARCHITECTURE.md` secara senyap  
   $\implies$ **BEFORE** mencetak satu kata pun ke chat (Anti-Halusinasi & Tool-First Law).
 * **WHEN membuka Lapisan 1 Orientasi:**  
   $\implies$ **ALWAYS** sajikan tujuan bisnis + 1 diagram Mermaid makro dalam 1 layar bersih  

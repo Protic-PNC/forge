@@ -36,10 +36,14 @@ yang SPESIFIK sesuai tech stack dan domain bisnis proyek di `.agents/forge_manif
 DILARANG menginjeksi aturan Frontend ke proyek Pure Backend, atau sebaliknya!
 
 PANDUAN KONDISIONAL BERDASARKAN STACK:
-- JIKA PROYEK MEMILIKI FRONTEND / UI (React/Vue/Astro/Tailwind/dll):
+- JIKA PROYEK MEMILIKI FRONTEND WEB UI (React/Vue/Astro/Tailwind/Blade/dll):
   1. Modal/Dialog/Overlay => ALWAYS pasang Conditional Unmount (`if (!isOpen) return null;`) atau `pointer-events-none` saat `!isOpen` => BEFORE menulis wrapper `fixed inset-0` (Cegah Phantom Backdrop).
   2. Media Dinamis/Poster/QRIS => ALWAYS gunakan kontainer adaptif (`inline-flex`, `max-h-64 sm:max-h-72 w-auto max-w-full object-contain`) => BEFORE mengunci dimensi bujur sangkar kaku `w-64 h-64` (Cegah Pillarbox/Sayap Putih).
   3. Revisi Tinggi Seksi / First Fold Hero => ALWAYS hitung anggaran vertikal terhadap Inner-Viewport Laptop nyata `1280 x 680` (`Navbar + Padding Wrapper + Konten <= 680px`) => BEFORE mengubah class `min-h-*`/`py-*` (Cegah CTA terpotong & over-correction).
+- JIKA PROYEK MEMILIKI MOBILE NATIVE / FLUTTER UI (Flutter/RN/Kotlin Compose/SwiftUI):
+  1. Layout Vertikal / Form / Layar Kecil => ALWAYS bungkus konten dinamis dengan kontainer scrollable (`SingleChildScrollView` / `ListView` / `Expanded`) dan gunakan token `DESIGN.md` (0 warna `Color(0xFF...)` hardcoded) => BEFORE menulis Column/Stack tetap (Cegah `RenderFlex` overflow di layar kecil & lanskap).
+  2. Async State Emission / Lifecycle => ALWAYS pasang *double-submit guard* dan cek `isClosed` / `mounted` => BEFORE memanggil `emit()` / `setState()` setelah `await` (Cegah `StateError` & race condition).
+  3. Keamanan Transport & Izin OS => ALWAYS kunci cleartext HTTP hanya pada konfigurasi `debug` (wajib HTTPS di `kReleaseMode`/production) dan gunakan izin OS seminimal mungkin => BEFORE merilis konfigurasi `AndroidManifest.xml` / `Info.plist`.
 - JIKA PROYEK MEMILIKI BACKEND / DATABASE (Laravel/Express/FastAPI/Go/SQL/dll):
   1. Mutasi Multi-Tabel / Keuangan / Stok => ALWAYS bungkus dalam Database Transaction atomik & concurrency lock => BEFORE menjalankan query write.
   2. Endpoint / Payload Mutasi => ALWAYS validasi via FormRequest/Schema Validator & injeksi identitas user dari sesi server (anti-spoofing) => BEFORE memproses logika Service.

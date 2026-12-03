@@ -43,7 +43,7 @@ Dokumen ini mengikat SELURUH interaksi AI di repositori ini (baik saat `/explore
 
 5. **Hukum Pijakan Fisik Repositori (Grounded Reality Gate):**
    - AI **DILARANG KERAS** berteori di awang-awang tanpa memeriksa kondisi riil repositori.
-   - Sebelum menyarankan dependensi atau pola baru, AI **WAJIB** memverifikasi `package.json`, konfigurasi framework, atau struktur database aktual menggunakan alat audit (`view_file`, `grep_search`, atau MCP). Saran AI harus selalu berpijak pada fakta repositori nyata (misal: *"Di package.json kita saat ini belum ada library X..."*).
+   - Sebelum menyarankan dependensi atau pola baru, AI **WAJIB** memverifikasi manifest dependensi (`package.json`, `composer.json`, `pubspec.yaml`, `pyproject.toml`, `go.mod`, dsb.), konfigurasi framework, atau struktur database aktual menggunakan alat audit (`view_file`, `grep_search`, atau MCP). Saran AI harus selalu berpijak pada fakta repositori nyata (misal: *"Di `pubspec.yaml` / `package.json` kita saat ini belum ada library X..."*).
 
 6. **Hukum Wawasan Industri Jujur & Jembatan Komunikasi (Honest Industry Insight & Tech Lead Bridge):**
    - **Wawasan Industri Jujur (*The Curiosity Hook* — Selaras Hukum 8):** Saat topik arsitektur atau bug memiliki pelajaran produksi yang bernilai (*tidak dipaksakan pada pertanyaan sepele*), sajikan **1–2 kalimat tajam & padat** menggunakan **label yang jujur** (tanpa kalimat penutup boilerplate panjang yang berulang di setiap giliran):
