@@ -1,7 +1,14 @@
 {
   "schema_version": "1.0",
-  "latest_version": "3.4.1",
+  "latest_version": "3.5.0",
   "releases": {
+    "3.5.0": {
+      "updated_blueprints": [
+        "prototype.template.md",
+        "references/anti_slop_design_guide.md"
+      ],
+      "summary": "Pembaruan Kualitas Prototipe Interaktif & Visual Contract Gate v3.5.0 (Hasil Evaluasi UAT Nyata — 100% Menjaga Aset Upstream Lossless): (1) Interaction Wiring Gate di Fase 3 prototype.template.md (wajib Play Flow via page.createFlow(), navigasi click/after-delay idempoten, target klik kontainer baris selebar penuh, & penandaan eksplisit [PROTOTYPE-ONLY] untuk kontrol preview demo agar tidak bocor ke kontrak UI); (2) Hukum Satu Frame = Satu State, Copy Leak Check (anti bocor catatan teknis ke layar), & Pola Baku Copy Keamanan Auth Anti-Enumeration OWASP di prototype.template.md + anti_slop_design_guide.md; (3) Preflight Koneksi Penpot MCP (probe return 1, panduan anti-Memory-Saver tab tidur, & penpot.openPage() sinkron); (4) Fase 4 Visual Contract Gate diperkuat dengan Rekonsiliasi Konstanta Backend (TTL/cooldown/limit sinkron kode/OpenAPI), Audit Integritas Alur (0 dead-end/CTA putus), & penulisan Prototype Manifest permanen ke docs/specs/issue-XX-...md."
+    },
     "3.4.1": {
       "updated_blueprints": [
         "prototype.template.md"
