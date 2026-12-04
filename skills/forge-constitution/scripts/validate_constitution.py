@@ -109,6 +109,23 @@ def parse_frontmatter(raw_bytes):
 LEGACY_V2_TERM_RE = re.compile(
     r"(?:DEVELOPMENT_ROADMAP\.md|(?<![A-Za-z0-9_/-])/(?:edeate|grill-me|audit)(?![A-Za-z0-9_-]))"
 )
+MCP_SECRET_PATTERNS = [
+    ("GitHub Classic PAT", re.compile(r"\bghp_[A-Za-z0-9]{20,}\b")),
+    ("GitHub Fine-Grained PAT", re.compile(r"\bgithub_pat_[A-Za-z0-9_]{20,}\b")),
+    ("GitHub OAuth/App Token", re.compile(r"\bgh[ousr]_[A-Za-z0-9]{20,}\b")),
+    ("OpenAI/Anthropic Secret Key", re.compile(r"\bsk-(?:proj-|ant-)?[A-Za-z0-9_-]{20,}\b")),
+    ("Google API Key", re.compile(r"\bAIza[0-9A-Za-z_-]{20,}\b")),
+    ("Slack Token", re.compile(r"\bxox[baprs]-[A-Za-z0-9-]{10,}\b")),
+]
+
+
+def find_secret_leaks(text):
+    """Deteksi pola token/kredensial nyata yang tidak boleh masuk ke berkas template .example.json."""
+    hits = []
+    for label, pattern in MCP_SECRET_PATTERNS:
+        if pattern.search(text):
+            hits.append(label)
+    return hits
 
 
 def find_legacy_v2_terms(text):
@@ -293,6 +310,7 @@ def validate_project(target_root):
         global_warnings.append(f"ALWAYS_ON_BUDGET_HIGH: Estimasi ~{always_on_tokens} token mendekati batas {MAX_ALWAYS_ON_TOKENS}.")
 
     mcp_config_path = os.path.join(target_root, ".agents", "mcp_config.json")
+    mcp_example_path = os.path.join(target_root, ".agents", "mcp_config.example.json")
     gitignore_path = os.path.join(target_root, ".gitignore")
     mcp_gitignored = is_mcp_config_gitignored(gitignore_path)
     if not mcp_gitignored:
@@ -304,7 +322,16 @@ def validate_project(target_root):
         else:
             global_warnings.append(
                 "MCP_CONFIG_NOT_GITIGNORED: '.agents/mcp_config.json' belum terdaftar di '.gitignore'. "
-                "Jalankan render_constitution.py atau tambahkan '.agents/mcp_config.json' ke '.gitignore' sebelum mencetak konfigurasi MCP."
+                "Jalankan render_constitution.py atau tambahkan '.agents/mcp_config.json' ke '.gitignore' sebagai jaring pengaman."
+            )
+
+    if os.path.isfile(mcp_example_path):
+        example_text = open(mcp_example_path, "r", encoding="utf-8", errors="replace").read()
+        leaks = find_secret_leaks(example_text)
+        if leaks:
+            global_errors.append(
+                f"SECRET_LEAK_IN_MCP_EXAMPLE: Terdeteksi pola rahasia nyata ({', '.join(leaks)}) di '.agents/mcp_config.example.json'! "
+                "Ganti dengan placeholder (mis. '<YOUR_GITHUB_PAT>') dan simpan token asli HANYA di config global '~/.gemini/config/mcp_config.json'."
             )
 
     total_errors = len(global_errors) + sum(len(r["errors"]) for r in results)

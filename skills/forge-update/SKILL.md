@@ -207,4 +207,4 @@ Setelah seluruh berkas terdampak selesai dirender ulang:
 | **Menebak DNA dari Riwayat Chat** | Halusinasi variabel, salah nama DB/stack | Wajib membaca data murni dari `.agents/forge_manifest.json` |
 | **Membaca Seluruh Blueprint Sekaligus** | Menghabiskan token, memicu *lost in the middle* | Wajib hanya membaca blueprint yang ada di daftar `updated_blueprints` rilis |
 | **Mengetik Ulang Blueprint via `write_file`** | *Summarization bias*, typo frontmatter, 20–34× `"lanjut"` manual | Wajib gunakan `render_constitution.py` & `copy_static_assets.py` (Python 3.8+) |
-| **Menyentuh Berkas Non-Blueprint** | Menimpa PRD, Roadmap, Onboarding, atau MCP config | DILARANG menyentuh `PRD.md`, `ROADMAP.md` *(atau `DEVELOPMENT_ROADMAP.md` pada proyek legacy)*, `ONBOARDING.md`, atau `mcp_config.json` |
+| **Menyentuh Berkas Non-Blueprint** | Menimpa PRD, Roadmap, Onboarding, atau MCP config | DILARANG menyentuh `PRD.md`, `ROADMAP.md` *(atau `DEVELOPMENT_ROADMAP.md` pada proyek legacy)*, `ONBOARDING.md`, `mcp_config.example.json`, atau `mcp_config.json` |

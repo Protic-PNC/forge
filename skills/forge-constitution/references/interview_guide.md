@@ -175,7 +175,7 @@ Saat melangkah ke Tahap 4, AI **WAJIB** membuka dengan orientasi 4 dimensi:
   > *"Di atas adalah panca indera yang relevan dengan arsitektur kita. Apakah ada MCP lain yang menurut Anda relevan tapi belum saya cantumkan? Atau ada yang ingin Anda nonaktifkan karena alasan keamanan? Saya terbuka untuk menyesuaikan."*
 
 - **Handling Keraguan:** Jika developer ragu atau bertanya "Apa itu MCP?", AI **DILARANG** melanjutkan. AI wajib menjelaskan dengan analogi sederhana: *"Bayangkan Anda menyuruh tukang merenovasi rumah, tapi tukangnya tidak boleh masuk rumah dan hanya boleh menebak posisi dinding dari luar. Itulah AI tanpa MCP. Dengan MCP, tukang tersebut bisa masuk, mengukur, dan bekerja dengan presisi."*
-- **Output Fase 4.1:** Setelah developer memilih, AI menyimpan keputusan MCP untuk digunakan sebagai variabel saat mencetak `.agents/mcp_config.json` (yang otomatis dilindungi oleh `.gitignore` agar PAT/kredensial lokal tidak ter-commit ke Git) dan instruksi wajib di `MASTER_RULES.md` pada Tahap 5.
+- **Output Fase 4.1:** Setelah developer memilih, AI menyimpan keputusan MCP untuk digunakan sebagai variabel saat mencetak **`.agents/mcp_config.example.json`** (100% *placeholder* aman di-commit untuk seluruh tim agar disalin ke config global `~/.gemini/config/mcp_config.json`) dan instruksi wajib di `MASTER_RULES.md` pada Tahap 5.
 
 **Fase 4.2: Pengenalan Persenjataan (The Arsenal Introduction)**
 - **Pedagogi:** Aturan tanpa alat penegak adalah omong kosong. Kenalkan "Senjata" kita secara proporsional (bedakan senjata harian vs senjata event-driven 1x).
@@ -193,19 +193,20 @@ Saat melangkah ke Tahap 4, AI **WAJIB** membuka dengan orientasi 4 dimensi:
 **Fase 4.4: Penyusunan Panduan Onboarding & Setup Toolchain (`ONBOARDING.md`)**
 - **Pedagogi:** File konfigurasi saja tidak cukup jika anggota tim lain tidak tahu cara melakukan setup *environment* lokal (Python runtime, token GitHub, browser Playwright, Penpot MCP, atau OpenAPI Spec Exporter).
 - **Coaching Aktif:** Jelaskan: *"Karena prasyarat Python, token rahasia, browser Playwright, Penpot MCP, maupun OpenAPI Exporter harus disiapkan di laptop masing-masing (dan dieksekusi pada **Epik 0 Bootstrap**), kita wajib membuat satu dokumen panduan instalasi `ONBOARDING.md`."*
-- **4 Klausul Wajib Kontekstual di Dalam `ONBOARDING.md`:**
+- **5 Klausul Wajib Kontekstual di Dalam `ONBOARDING.md`:**
   1. **Wajib di 100% Proyek — Runtime Python 3.8+ (0 `pip install`):** Seluruh skrip deterministik FORGE (`classify_blast_radius.py`, `api_linter.py`, `finish_lint.py`, `changelog_generator.py`, dll.) menggunakan *Python Standard Library* murni. Cantumkan verifikasi `python --version` dan panduan instalasi cepat (Windows: `winget install Python.Python.3.12` dengan centang *"Add Python to PATH"*; macOS: `brew install python3`) serta tegaskan **tidak perlu `pip install` apa pun**.
-  2. **Khusus Proyek Backend / REST API — OpenAPI Spec Exporter:**
+  2. **Wajib di 100% Proyek — Aktivasi MCP Global dari `.agents/mcp_config.example.json`:** Jelaskan tegas bahwa **Antigravity hanya memuat `mcp_config.json` dari config global `~/.gemini/config/mcp_config.json`** (atau config MCP profil aktif bila menggunakan wrapper berprofil terisolasi seperti T3 Code) dan **TIDAK memuat langsung dari folder repo proyek**. Pandu tiap anggota tim menyalin/menggabungkan entri dari `.agents/mcp_config.example.json` ke `~/.gemini/config/mcp_config.json` lalu mengisi PAT/kredensial lokal di sana (**DILARANG** mengisi token asli di dalam folder repositori Git).
+  3. **Khusus Proyek Backend / REST API — OpenAPI Spec Exporter:**
      - **Laravel:** `composer require dedoc/scramble` $\rightarrow$ ekspor via `php artisan scramble:export --path=docs/api/openapi.json`
      - **FastAPI:** Bawaan gratis (ekspor dari `/openapi.json` ke `docs/api/openapi.json`)
      - **NestJS:** `npm install @nestjs/swagger` $\rightarrow$ ekspor ke `docs/api/openapi.json`
      - **Express / Next.js polos:** Tanpa package tambahan (AI menyinkronkan `docs/api/openapi.json` langsung).
-  3. **Khusus Proyek UI (Web / Mobile / Fullstack — Dinamis Sesuai Stack Fase 1.3 & 3.1):**
+  4. **Khusus Proyek UI (Web / Mobile / Fullstack — Dinamis Sesuai Stack Fase 1.3 & 3.1):**
      - **Bila Stack Web UI:** Panduan **Playwright Visual Smoke** (`npm install -D @playwright/test && npx playwright install chromium`, dengan garansi *Graceful Fallback* tidak memblokir audit bila belum dipasang).
      - **Bila Stack Mobile Native / Flutter:** **JANGAN** cantumkan `npm install @playwright/test`! Cantumkan panduan toolchain uji UI native sesuai keputusan Fase 3.1 (misal untuk **Flutter:** `flutter analyze`, `flutter test`, dan panduan **Flutter Golden Tests** `flutter test --update-goldens` beserta kesepakatan OS/CI baseline agar bebas *font-rendering drift*; untuk **Android/iOS/RN:** setup `Paparazzi`/`Roborazzi`/`swift-snapshot-testing`/`Maestro`).
      - **Penpot MCP (`penpot/penpot-mcp`) *(bila diadopsi di Fase 4.1)*:** Panduan menjalankan server lokal (`npm run start:all`), memastikan plugin Penpot berstatus *"Connected"*, serta tabel troubleshooting cepat (pastikan port `4400, 4401, 4402` tidak diblokir firewall, dan izinkan *localhost access* / matikan Brave Shield jika koneksi WebSocket gagal).
      - **Opsional Khusus 1 UI Lead (1x saat Epik 0):** Catatan referensi `nextlevelbuilder/ui-ux-pro-max-skill` sebagai alat bantu opsional 1 kali bagi Ketua/UI Lead saat mengkalibrasi `.agents/rules/DESIGN.md` di Epik 0 (anggota tim lain **tidak perlu** menginstalnya setelah `DESIGN.md` di-commit ke Git).
-  4. **Wajib di 100% Proyek — Catatan Literasi *Adversarial Reviewer Sub-Agent* (0 Instalasi):**
+  5. **Wajib di 100% Proyek — Catatan Literasi *Adversarial Reviewer Sub-Agent* (0 Instalasi):**
      - Jelaskan dalam 1 paragraf singkat bahwa pada tiket berisiko Medium/High (Auth, Migrasi/Mutasi DB, API/Payment, State Kompleks, atau Blast Radius $\ge 4$ berkas) maupun saat memicu flag `--adversarial` di `/plan` & `/review`, AI akan memanggil **Sub-Agent Read-Only bawaan IDE** (`invoke_subagent`) untuk meninjau celah dari 3 lensa (*Saboteur*, *New Hire*, *Security Auditor*) lalu menerjemahkannya dengan nada ramah Mentor. **Tidak ada instalasi atau konfigurasi apa pun** yang dibutuhkan mahasiswa; pada IDE tanpa dukungan sub-agent, sistem otomatis berjalan dalam mode *Graceful Fallback* sekuensial tanpa error.
 - **Pertanyaan Keputusan:** Tanyakan: *"Apakah Anda ingin saya membuatkan file `ONBOARDING.md` nantinya, yang berisi panduan copy-paste langkah demi langkah bagi tim tentang verifikasi Python 3.8+, setup LSP, MCP, serta kakas spesifik stack proyek kita untuk dieksekusi langsung di Epik 0?"*
 

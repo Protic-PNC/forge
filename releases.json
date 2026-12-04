@@ -1,7 +1,11 @@
 {
   "schema_version": "1.0",
-  "latest_version": "3.3.0",
+  "latest_version": "3.4.0",
   "releases": {
+    "3.4.0": {
+      "updated_blueprints": [],
+      "summary": "Pembaruan Arsitektur MCP Antigravity-Native v3.4.0 (Opsi A — Zero False Expectation & Zero PAT Leak): (1) Tahap 5 /forge-constitution kini mencetak '.agents/mcp_config.example.json' (100% template placeholder aman di-commit agar seluruh anggota tim menerima cetak biru MCP saat git clone) menggantikan '.agents/mcp_config.json' yang tidak pernah dimuat langsung oleh runtime Antigravity; (2) ONBOARDING.md Fase 4.4 (Klausul 2 wajib) kini memandu penyalinan/penggabungan template ke lokasi resmi Antigravity '~/.gemini/config/mcp_config.json' (beserta catatan profil terisolasi untuk wrapper seperti T3 Code); (3) validate_constitution.py menambahkan Secret Pattern Guard (SECRET_LEAK_IN_MCP_EXAMPLE, Exit Code 1) yang memblokir pola token nyata (ghp_, github_pat_, sk-, AIza, xox*) pada '.agents/mcp_config.example.json' sambil tetap mempertahankan .gitignore guard '.agents/mcp_config.json' sebagai jaring pengaman proyek legacy."
+    },
     "3.3.0": {
       "updated_blueprints": [
         "feature-spec.template.md",
