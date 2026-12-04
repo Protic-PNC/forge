@@ -1,7 +1,13 @@
 {
   "schema_version": "1.0",
-  "latest_version": "3.4.0",
+  "latest_version": "3.4.1",
   "releases": {
+    "3.4.1": {
+      "updated_blueprints": [
+        "prototype.template.md"
+      ],
+      "summary": "Pembaruan Penpot Remote MCP v3.4.1 (Hosted Streamable HTTP Default + userToken Secret Guard): (1) Menjadikan Penpot Remote MCP resmi ('url': 'https://design.penpot.app/mcp/stream?userToken=<YOUR_PENPOT_MCP_KEY>') sebagai jalur utama di interview_guide.md (Fase 4.1 & 4.4 ONBOARDING.md) — 0 clone repo & 0 server lokal npm run start:all — sambil memindahkan mode self-hosted localhost:4401 sebagai jalur alternatif; (2) Memperbarui Fase 3 prototype.template.md agar netral Remote/Self-Hosted serta menyertakan troubleshooting cepat error 'No plugin instance connected for user token'; (3) Memperluas Secret Pattern Guard di validate_constitution.py untuk mendeteksi dan memblokir kebocoran parameter 'userToken=' nyata di '.agents/mcp_config.example.json'."
+    },
     "3.4.0": {
       "updated_blueprints": [],
       "summary": "Pembaruan Arsitektur MCP Antigravity-Native v3.4.0 (Opsi A — Zero False Expectation & Zero PAT Leak): (1) Tahap 5 /forge-constitution kini mencetak '.agents/mcp_config.example.json' (100% template placeholder aman di-commit agar seluruh anggota tim menerima cetak biru MCP saat git clone) menggantikan '.agents/mcp_config.json' yang tidak pernah dimuat langsung oleh runtime Antigravity; (2) ONBOARDING.md Fase 4.4 (Klausul 2 wajib) kini memandu penyalinan/penggabungan template ke lokasi resmi Antigravity '~/.gemini/config/mcp_config.json' (beserta catatan profil terisolasi untuk wrapper seperti T3 Code); (3) validate_constitution.py menambahkan Secret Pattern Guard (SECRET_LEAK_IN_MCP_EXAMPLE, Exit Code 1) yang memblokir pola token nyata (ghp_, github_pat_, sk-, AIza, xox*) pada '.agents/mcp_config.example.json' sambil tetap mempertahankan .gitignore guard '.agents/mcp_config.json' sebagai jaring pengaman proyek legacy."

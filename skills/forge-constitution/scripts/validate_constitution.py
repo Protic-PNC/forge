@@ -119,12 +119,22 @@ MCP_SECRET_PATTERNS = [
 ]
 
 
+PENPOT_USER_TOKEN_RE = re.compile(r"userToken=([^&\s\"'<>]+)", re.IGNORECASE)
+PLACEHOLDER_HINTS = ("your_", "your-", "placeholder", "replace", "example", "token_here", "key_here", "changeme", "xxx")
+
+
 def find_secret_leaks(text):
     """Deteksi pola token/kredensial nyata yang tidak boleh masuk ke berkas template .example.json."""
     hits = []
     for label, pattern in MCP_SECRET_PATTERNS:
         if pattern.search(text):
             hits.append(label)
+    for m in PENPOT_USER_TOKEN_RE.finditer(text):
+        val = m.group(1).strip()
+        low = val.lower()
+        if len(val) >= 8 and not any(ch in val for ch in "[]{}<>") and not any(h in low for h in PLACEHOLDER_HINTS):
+            hits.append("Penpot MCP userToken")
+            break
     return hits
 
 

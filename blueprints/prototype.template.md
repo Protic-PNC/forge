@@ -61,9 +61,10 @@ Sebelum menyentuh kanvas, baca `references/anti_slop_design_guide.md` dan sajika
 
 ---
 
-### FASE 3: EKSPERIMEN INTERAKTIF DI KANVAS PENPOT (`penpot/penpot-mcp`)
+### FASE 3: EKSPERIMEN INTERAKTIF DI KANVAS PENPOT (Remote Hosted `design.penpot.app` / Self-Hosted MCP)
 
-#### 🟢 Jalur Utama — Jika Server Penpot MCP Aktif:
+#### 🟢 Jalur Utama — Jika Penpot MCP Aktif & Terhubung:
+*(Prasyarat cepat: pastikan tab file desain di `design.penpot.app` sedang terbuka dan status MCP di toolbar **`Connected`**. Jika muncul `No plugin instance connected for user token`, arahkan developer membuka tab kanvas Penpot & memastikan `userToken` di `~/.gemini/config/mcp_config.json` cocok).*
 Gunakan 4 tool resmi Penpot MCP (`github/awesome-copilot/skills/penpot-uiux-design`):
 1. **`mcp__penpot__penpot_api_info`:** Cek dokumentasi API Penpot live terlebih dahulu bila ragu properti Flexbox/Grid agar bebas error skrip.
 2. **`mcp__penpot__execute_code`:** Bangun frame sesuai target platform di `DESIGN.md` (Desktop & Mobile untuk Web; frame Mobile acuan untuk Mobile-Only) menggunakan **Auto-Layout Penpot**, terapkan token warna/tipografi dari `DESIGN.md`, dan sertakan variasi state penting (*Empty/Error/Loading*).
