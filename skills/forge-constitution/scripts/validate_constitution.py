@@ -106,6 +106,16 @@ def parse_frontmatter(raw_bytes):
     return data, body, errors
 
 
+LEGACY_V2_TERM_RE = re.compile(
+    r"(?:DEVELOPMENT_ROADMAP\.md|(?<![A-Za-z0-9_/-])/(?:edeate|grill-me|audit)(?![A-Za-z0-9_-]))"
+)
+
+
+def find_legacy_v2_terms(text):
+    """Deteksi sisa istilah legacy v2.x (umumnya berasal dari directives.* manifest lama)."""
+    return sorted(set(LEGACY_V2_TERM_RE.findall(text)))
+
+
 def check_rule_file(path, check_placeholders=True):
     raw = open(path, "rb").read()
     size_bytes = len(raw)
@@ -143,6 +153,12 @@ def check_rule_file(path, check_placeholders=True):
             errors.append("UNRENDERED_PLACEHOLDER: Masih ditemukan placeholder '{{VAR}}' yang belum disubstitusi.")
         if "<!-- GENERATION_DIRECTIVE:" in full_text:
             errors.append("UNRENDERED_DIRECTIVE: Masih ditemukan blok '<!-- GENERATION_DIRECTIVE:' yang belum dirender.")
+        legacy_hits = find_legacy_v2_terms(full_text)
+        if legacy_hits:
+            warnings.append(
+                f"LEGACY_V2_TERM_IN_RENDERED: Ditemukan istilah legacy v2.x {legacy_hits} "
+                "(perbarui teks terkait di `.agents/forge_manifest.json` -> `directives.*` ke `ROADMAP.md` / `/feature-spec` / `/design-review` / `/review`)."
+            )
 
     return {
         "file": path,
@@ -173,6 +189,12 @@ def check_skill_file(path, check_placeholders=True):
             errors.append("UNRENDERED_PLACEHOLDER: Masih ditemukan placeholder '{{VAR}}' yang belum disubstitusi.")
         if "<!-- GENERATION_DIRECTIVE:" in full_text:
             errors.append("UNRENDERED_DIRECTIVE: Masih ditemukan blok '<!-- GENERATION_DIRECTIVE:' yang belum dirender.")
+        legacy_hits = find_legacy_v2_terms(full_text)
+        if legacy_hits:
+            warnings.append(
+                f"LEGACY_V2_TERM_IN_RENDERED: Ditemukan istilah legacy v2.x {legacy_hits} "
+                "(perbarui teks terkait di `.agents/forge_manifest.json` -> `directives.*` ke `ROADMAP.md` / `/feature-spec` / `/design-review` / `/review`)."
+            )
 
     return {
         "file": path,

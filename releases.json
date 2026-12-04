@@ -1,7 +1,16 @@
 {
   "schema_version": "1.0",
-  "latest_version": "3.2.0",
+  "latest_version": "3.3.0",
   "releases": {
+    "3.3.0": {
+      "updated_blueprints": [
+        "feature-spec.template.md",
+        "epic_persistence.template.md",
+        "review.template.md",
+        "references/review_handoff_package.md"
+      ],
+      "summary": "Pembaruan Siklus Closed-Loop Split-Story & Epic Persistence v3.3.0 (Hasil Evaluasi UAT Nyata — 100% Menjaga Aset Upstream Lossless): (1) Split-Story Guard di feature-spec.template.md (Fase 6 wajib menulis sub-bullet anak terindentasi + tautan docs/epics/ di ROADMAP.md) & Hukum Anti-Premature Parent Check di review.template.md + review_handoff_package.md (dilarang mencentang [x] story induk sebelum 100% sub-bullet anaknya [x]); (2) Mandatory Cross-Skill Trigger di feature-spec.template.md Fase 4 & 6 yang mewajibkan AI membaca project-epic-persistence/SKILL.md agar docs/epics/*.md selalu mengikuti skema YAML frontmatter & Master Checklist resmi (termasuk log utang teknis lintas fase); (3) Anti-Orphaned Epic Artifact: Pre-Flight Audit Fase 0 /feature-spec kini otomatis memindai docs/epics/ untuk berkas berstatus IN_PROGRESS; (4) Closed-Loop /review sync ke docs/epics/*.md (mencentang fase selesai, menambah Log Perjalanan, dan mengubah status ke COMPLETED bila 100% fase tuntas); (5) Detektor warning LEGACY_V2_TERM_IN_RENDERED di validate_constitution.py untuk mendeteksi sisa istilah v2.x dari directives.* manifest lama, serta penyelarasan 3 istilah stack-agnostic terakhir di feature-spec.template.md."
+    },
     "3.2.0": {
       "updated_blueprints": [
         "master_rules.template.md",
