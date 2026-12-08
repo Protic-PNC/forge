@@ -69,7 +69,7 @@ assignees: ""
 *Aturan ketat yang melindungi sistem dari korupsi data atau manipulasi:*
 * **Anti-Spoofing (Server Injection):** [Atribut yang DILARANG diambil dari form input client dan WAJIB dari server, misal: `auth.user.id` untuk `creator_id`].
 * **Immutability (Kolom Kekal):** [Atribut yang DILARANG diubah saat operasi UPDATE, misal: `user_id`, `created_at`, atau relasi induk].
-* **Konkurensi & Anti-Race Condition:** [Apakah butuh `Cache::lock` / Database Transaction / UUID unik sementara untuk aksi tulis massal?].
+* **Konkurensi & Anti-Race Condition *(Khusus profil `production`; lewati pada `academic` bila tidak diminta)*:** [Apakah butuh `Cache::lock` / Database Transaction / UUID unik sementara untuk aksi tulis massal?].
 * **Sanitasi Data Sensitif (OWASP):** [Daftar field yang WAJIB disaring/dibuang sebelum data dikirim ke client JSON, misal: `password`, `token`].
 
 ---
@@ -93,7 +93,7 @@ assignees: ""
 <!-- VARIAN A: JIKA TIKET BACKEND / DATA MUTATION -->
 - [ ] 1. **Policy / Guard:** Buat aturan otorisasi sesuai Matriks Otorisasi di Bagian 2.
 - [ ] 2. **Request Validation:** Buat schema/FormRequest validasi input. Pastikan field anti-spoofing tidak diambil dari payload client.
-- [ ] 3. **Service Layer:** Ekstraksi logika bisnis ke Service terisolasi dengan transaksi atomik dan proteksi konkurensi jika ada mutasi kritis.
+- [ ] 3. **Logika Bisnis / Service Layer:** *(Pada `production`)* Ekstraksi logika bisnis ke Service terisolasi dengan transaksi atomik dan proteksi konkurensi bila kritis. *(Pada `academic`)* Tulis logika alur fitur secara datar dan mudah diikuti di Controller/Model tanpa membuat Interface/Factory/Lock berlapis yang tidak perlu.
 - [ ] 4. **Controller / Handler Ramping:** Bersihkan controller dari validasi inline dan logika tebal; delegasikan ke Service.
 - [ ] 5. **Resource Serialization:** Transformasikan entitas ke DTO/Resource JSON dengan sanitasi field sensitif.
 
@@ -115,7 +115,7 @@ assignees: ""
 - [ ] **Linter & Standar Gaya:** Lolos 100% format linter proyek tanpa peringatan.
 - [ ] **Regresi Automated Test Eksisting:** Seluruh suite pengujian otomatis lama tetap HIJAU (Pass).
 - [ ] **Automated Test Baru:** Mencakup skenario otorisasi lolos, otorisasi ditolak (403), validasi gagal (422), dan eksekusi sukses.
-- [ ] **Keamanan & Integritas:** Bebas spoofing identitas, bebas kebocoran kredensial sensitif, dan bebas kueri N+1.
+- [ ] **Keamanan & Integritas:** Bebas spoofing identitas, bebas kebocoran kredensial sensitif *(dan bebas kueri N+1 pada `production`)*.
 - [ ] **Kriteria Penolakan PR (Hard Rejection Triggers):**
   - PR ditolak jika tidak ada automated test yang memvalidasi business invariants.
   - PR ditolak jika mengubah berkas di luar daftar Blast Radius tanpa izin Tech Lead.

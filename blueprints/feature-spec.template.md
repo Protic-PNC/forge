@@ -89,11 +89,20 @@ IDE MENTAH ➔ GATEWAY 1 (Hulu: /feature-spec) ➔ TIKET LEVEL 3 (GitHub Issue) 
 
 ---
 
+<!-- TIER:PRODUCTION_START -->
 ### FASE 3 — Pilar Keamanan, Concurrency, & Invariant
 - Deteksi risiko laten: otorisasi akses liar, race condition, data corruption.
 - Kunci **Minimal 1–2 Business Invariant Absolut** dan **Rejection Criteria** (kapan PR wajib ditolak).
 - *Topic Collapsing:* Pada tiket publik/UI murni, fokuskan ke UI Invariant (stabilitas layout/anti-overflow, A11y). Pada Track B, fokuskan ke Toolchain Invariant (Build/Test CI green).
 - 🛑 **HARD STOP:** 1 topik per respons. Tunggu konfirmasi developer.
+<!-- TIER:PRODUCTION_END -->
+<!-- TIER:ACADEMIC_START -->
+### FASE 3 — Pilar Validasi, Hak Akses Dasar, & Aturan Data
+- Fokuskan diskusi pada hal praktis yang langsung menjaga fitur berjalan benar: validasi input kosong/format salah, siapa yang boleh mengakses/mengubah data, dan pesan gagal yang ramah bagi pengguna. *(Hindari membebani diskusi dengan istilah infrastruktur berat seperti race condition, rate limiting, atau idempotency kecuali memang diminta user).*
+- Kunci **1–2 Aturan Wajib Data / Layar** dan **Kriteria Selesai** yang jelas.
+- *Topic Collapsing:* Pada tiket publik/UI murni, fokuskan ke stabilitas tampilan (Loading/Empty/Error). Pada Track B, fokuskan ke Build/Test CI lulus.
+- 🛑 **HARD STOP:** 1 topik per respons. Tunggu konfirmasi developer.
+<!-- TIER:ACADEMIC_END -->
 
 ---
 

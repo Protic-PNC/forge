@@ -22,6 +22,7 @@ if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 REQUIRED_ROOT_KEYS = ['forge_version', 'project_name', 'dna', 'directives']
+VALID_TIERS = ('academic', 'production')
 
 REQUIRED_DNA_KEYS = [
     'BUSINESS_DOMAIN_SUMMARY',
@@ -53,6 +54,7 @@ STRUCTURAL_DIRECTIVES = [
     'DYNAMIC_GRILL_QUESTIONS',
     'EXECUTION_HIERARCHY',
     'ENTERPRISE_CODE_STANDARDS',
+    'ACADEMIC_CODE_STANDARDS',
     'DESIGN_SYSTEM_FOUNDATION',
     'PLAN_PROACTIVE_TRIGGERS',
     'EXECUTE_PROACTIVE_TRIGGERS',
@@ -108,10 +110,18 @@ def validate_manifest(manifest_path, strict_markdown=False):
             "warnings": []
         }
 
-    # 2. Periksa Root Keys
+    # 2. Periksa Root Keys & rigor_tier
     for key in REQUIRED_ROOT_KEYS:
         if key not in data:
             issues.append(f"Missing root key: '{key}'")
+
+    rigor_tier = data.get('rigor_tier')
+    if rigor_tier is None or not str(rigor_tier).strip():
+        warnings.append("MISSING_RIGOR_TIER: Field 'rigor_tier' ('academic' | 'production') belum ditetapkan (manifest proyek legacy <= v3.5.0). Pilih tier saat /forge-update.")
+    else:
+        rt = str(rigor_tier).strip().lower()
+        if rt not in VALID_TIERS:
+            issues.append(f"INVALID_RIGOR_TIER: '{rigor_tier}' tidak valid (wajib 'academic' atau 'production').")
 
     # 3. Periksa DNA Keys
     dna = data.get('dna', {})
@@ -165,6 +175,7 @@ def validate_manifest(manifest_path, strict_markdown=False):
         "manifest_path": manifest_path,
         "forge_version": data.get('forge_version', 'Unknown'),
         "project_name": data.get('project_name', 'Unnamed'),
+        "rigor_tier": data.get('rigor_tier', 'legacy-unset'),
         "dna_count": len(dna) if isinstance(dna, dict) else 0,
         "directives_count": len(data.get('directives', {})) if isinstance(data.get('directives', dict), dict) else 0,
         "issues": issues,
@@ -194,7 +205,7 @@ def main():
     # Output Bottom Line First!
     if result['valid']:
         print(f"**Vonis Integritas DNA: ✅ VALID (Grade A - Siap Operasional)**")
-        print(f"Proyek: **{result['project_name']}** (FORGE v{result['forge_version']})\n")
+        print(f"Proyek: **{result['project_name']}** (FORGE v{result['forge_version']} | Tier: `{result['rigor_tier']}`)\n")
         print(f"- Path Manifest: `{result['manifest_path']}`")
         print(f"- Total Entri DNA: {result['dna_count']} variabel")
         print(f"- Total Directives: {result['directives_count']} direktif")

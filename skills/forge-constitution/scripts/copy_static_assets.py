@@ -28,46 +28,51 @@ if hasattr(sys.stdout, "reconfigure"):
 if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
-# Pemetaan aset statis: (relatif terhadap FORGE root, relatif terhadap proyek target, kondisi profil)
-# Profil yang didukung: "all", "fe", "be", "db"
+# Pemetaan aset statis: (relatif terhadap FORGE root, relatif terhadap proyek target, kondisi stack, kondisi tier)
+# Kondisi stack: "all", "fe", "be", "db"
+# Kondisi tier: "all", "production", "academic"
 ASSET_MANIFEST = [
     # /feature-spec references (Wajib semua proyek)
-    ("blueprints/references/dual_track_protocol.md", ".agents/skills/project-feature-spec/references/dual_track_protocol.md", "all"),
-    ("blueprints/references/ticket_variants.md", ".agents/skills/project-feature-spec/references/ticket_variants.md", "all"),
-    ("blueprints/references/anti_patterns.md", ".agents/skills/project-feature-spec/references/anti_patterns.md", "all"),
+    ("blueprints/references/dual_track_protocol.md", ".agents/skills/project-feature-spec/references/dual_track_protocol.md", "all", "all"),
+    ("blueprints/references/ticket_variants.md", ".agents/skills/project-feature-spec/references/ticket_variants.md", "all", "all"),
+    ("blueprints/references/anti_patterns.md", ".agents/skills/project-feature-spec/references/anti_patterns.md", "all", "all"),
 
     # /design-review references (Wajib semua proyek)
-    ("blueprints/references/design_review_cards.md", ".agents/skills/project-design-review/references/design_review_cards.md", "all"),
+    ("blueprints/references/design_review_cards.md", ".agents/skills/project-design-review/references/design_review_cards.md", "all", "all"),
 
-    # /plan references
-    ("blueprints/references/adversarial_review_lens.md", ".agents/skills/project-plan/references/adversarial_review_lens.md", "all"),
-    ("blueprints/references/database_design_checklist.md", ".agents/skills/project-plan/references/database_design_checklist.md", "db"),
+    # /plan references (Swappable by tier)
+    ("blueprints/references/adversarial_review_lens.md", ".agents/skills/project-plan/references/adversarial_review_lens.md", "all", "production"),
+    ("blueprints/references/pedagogy_review_lens.md", ".agents/skills/project-plan/references/pedagogy_review_lens.md", "all", "academic"),
+    ("blueprints/references/database_design_checklist.md", ".agents/skills/project-plan/references/database_design_checklist.md", "db", "production"),
 
-    # /review references & scripts (Wajib semua proyek)
-    ("blueprints/references/review_handoff_package.md", ".agents/skills/project-review/references/review_handoff_package.md", "all"),
-    ("blueprints/references/adversarial_review_lens.md", ".agents/skills/project-review/references/adversarial_review_lens.md", "all"),
-    ("skills/forge-constitution/scripts/classify_blast_radius.py", ".agents/skills/project-review/scripts/classify_blast_radius.py", "all"),
+    # /review references & scripts
+    ("blueprints/references/review_handoff_package.md", ".agents/skills/project-review/references/review_handoff_package.md", "all", "all"),
+    ("blueprints/references/adversarial_review_lens.md", ".agents/skills/project-review/references/adversarial_review_lens.md", "all", "production"),
+    ("blueprints/references/pedagogy_review_lens.md", ".agents/skills/project-review/references/pedagogy_review_lens.md", "all", "academic"),
+    ("skills/forge-constitution/scripts/classify_blast_radius.py", ".agents/skills/project-review/scripts/classify_blast_radius.py", "all", "all"),
 
     # /review FE/Fullstack assets
-    ("blueprints/references/review_visual_gate.md", ".agents/skills/project-review/references/review_visual_gate.md", "fe"),
-    ("skills/forge-constitution/scripts/finish_lint.py", ".agents/skills/project-review/scripts/finish_lint.py", "fe"),
-    ("skills/forge-constitution/scripts/state_matrix_checker.py", ".agents/skills/project-review/scripts/state_matrix_checker.py", "fe"),
+    ("blueprints/references/review_visual_gate.md", ".agents/skills/project-review/references/review_visual_gate.md", "fe", "all"),
+    ("skills/forge-constitution/scripts/finish_lint.py", ".agents/skills/project-review/scripts/finish_lint.py", "fe", "all"),
+    ("skills/forge-constitution/scripts/state_matrix_checker.py", ".agents/skills/project-review/scripts/state_matrix_checker.py", "fe", "all"),
 
-    # /review BE/Fullstack assets (OpenAPI Gate)
-    ("blueprints/references/review_api_checklist.md", ".agents/skills/project-review/references/review_api_checklist.md", "be"),
-    ("skills/forge-constitution/scripts/api_linter.py", ".agents/skills/project-review/scripts/api_linter.py", "be"),
-    ("skills/forge-constitution/scripts/breaking_change_detector.py", ".agents/skills/project-review/scripts/breaking_change_detector.py", "be"),
-    ("skills/forge-constitution/scripts/api_scorecard.py", ".agents/skills/project-review/scripts/api_scorecard.py", "be"),
+    # /review BE/Fullstack assets (OpenAPI Gate — khusus production)
+    ("blueprints/references/review_api_checklist.md", ".agents/skills/project-review/references/review_api_checklist.md", "be", "production"),
+    ("skills/forge-constitution/scripts/api_linter.py", ".agents/skills/project-review/scripts/api_linter.py", "be", "production"),
+    ("skills/forge-constitution/scripts/breaking_change_detector.py", ".agents/skills/project-review/scripts/breaking_change_detector.py", "be", "production"),
+    ("skills/forge-constitution/scripts/api_scorecard.py", ".agents/skills/project-review/scripts/api_scorecard.py", "be", "production"),
 
     # /ship scripts (Wajib semua proyek)
-    ("skills/forge-constitution/scripts/changelog_generator.py", ".agents/skills/project-ship/scripts/changelog_generator.py", "all"),
+    ("skills/forge-constitution/scripts/changelog_generator.py", ".agents/skills/project-ship/scripts/changelog_generator.py", "all", "all"),
 
     # /prototype FE/Fullstack assets
-    ("blueprints/references/anti_slop_design_guide.md", ".agents/skills/project-prototype/references/anti_slop_design_guide.md", "fe"),
-    ("skills/forge-constitution/scripts/design_token_generator.py", ".agents/skills/project-prototype/scripts/design_token_generator.py", "fe"),
-    ("skills/forge-constitution/scripts/finish_lint.py", ".agents/skills/project-prototype/scripts/finish_lint.py", "fe"),
-    ("skills/forge-constitution/scripts/state_matrix_checker.py", ".agents/skills/project-prototype/scripts/state_matrix_checker.py", "fe"),
+    ("blueprints/references/anti_slop_design_guide.md", ".agents/skills/project-prototype/references/anti_slop_design_guide.md", "fe", "all"),
+    ("skills/forge-constitution/scripts/design_token_generator.py", ".agents/skills/project-prototype/scripts/design_token_generator.py", "fe", "all"),
+    ("skills/forge-constitution/scripts/finish_lint.py", ".agents/skills/project-prototype/scripts/finish_lint.py", "fe", "all"),
+    ("skills/forge-constitution/scripts/state_matrix_checker.py", ".agents/skills/project-prototype/scripts/state_matrix_checker.py", "fe", "all"),
 ]
+
+VALID_TIERS = ("academic", "production")
 
 
 def sha256_file(path):
@@ -92,16 +97,41 @@ def active_tags(profile, has_db):
     return tags
 
 
-def copy_assets(forge_root, target_root, profile, has_db, dry_run=False):
+def resolve_tier(target_root, cli_tier=None):
+    if cli_tier:
+        tier = cli_tier.strip().lower()
+    else:
+        tier = "production"
+        mpath = os.path.join(target_root, ".agents", "forge_manifest.json")
+        if os.path.isfile(mpath):
+            try:
+                data = json.load(open(mpath, "r", encoding="utf-8"))
+                if data.get("rigor_tier"):
+                    tier = str(data["rigor_tier"]).strip().lower()
+            except Exception:
+                pass
+    if tier not in VALID_TIERS:
+        raise ValueError(f"INVALID_RIGOR_TIER: '{tier}' (wajib salah satu dari {VALID_TIERS})")
+    return tier
+
+
+def copy_assets(forge_root, target_root, profile, has_db, dry_run=False, cli_tier=None):
+    tier = resolve_tier(target_root, cli_tier)
     tags = active_tags(profile, has_db)
     results = []
+    pruned = []
     errors = []
 
-    for src_rel, dst_rel, tag in ASSET_MANIFEST:
-        if tag not in tags:
+    for src_rel, dst_rel, tag, tier_tag in ASSET_MANIFEST:
+        dst = os.path.join(target_root, dst_rel)
+        if tag not in tags or tier_tag not in ("all", tier):
+            # Bersihkan aset statis milik tier lawan jika ada (misal saat switch tier di /forge-update)
+            if tier_tag != "all" and tier_tag != tier and os.path.isfile(dst):
+                if not dry_run:
+                    os.remove(dst)
+                pruned.append(dst_rel)
             continue
         src = os.path.join(forge_root, src_rel)
-        dst = os.path.join(target_root, dst_rel)
 
         if not os.path.isfile(src):
             errors.append(f"SOURCE_NOT_FOUND: {src}")
@@ -142,7 +172,7 @@ def copy_assets(forge_root, target_root, profile, has_db, dry_run=False):
             else:
                 results.append({"file": dst_rel, "status": "SHA256_VERIFIED", "bytes": os.path.getsize(dst), "sha256": dst_hash[:16]})
 
-    return {"ok": len(errors) == 0, "profile": profile, "copied": len(results), "results": results, "errors": errors}
+    return {"ok": len(errors) == 0, "profile": profile, "tier": tier, "copied": len(results), "results": results, "pruned": pruned, "errors": errors}
 
 
 def main():
@@ -152,22 +182,33 @@ def main():
     parser.add_argument("--target-root", required=True, help="Path ke root direktori proyek target")
     parser.add_argument("--profile", choices=["fe", "be", "fullstack", "minimal"], required=True,
                         help="Profil stack proyek: fe (Frontend statis), be (Pure Backend), fullstack, atau minimal")
+    parser.add_argument("--tier", choices=list(VALID_TIERS), default=None,
+                        help="Tier kompleksitas konstitusi: academic atau production (default: baca forge_manifest.json)")
     parser.add_argument("--has-db", action="store_true", help="Paksa salin checklist DB (otomatis aktif pada be/fullstack)")
     parser.add_argument("--dry-run", action="store_true", help="Pratinjau daftar file yang akan disalin tanpa menulis ke disk")
     parser.add_argument("--json", action="store_true", help="Output dalam format JSON")
     args = parser.parse_args()
 
-    report = copy_assets(args.forge_root, args.target_root, args.profile, args.has_db, args.dry_run)
+    try:
+        report = copy_assets(args.forge_root, args.target_root, args.profile, args.has_db, args.dry_run, args.tier)
+    except ValueError as e:
+        report = {"ok": False, "profile": args.profile, "tier": args.tier, "copied": 0, "results": [], "pruned": [], "errors": [str(e)]}
 
     if args.json:
         print(json.dumps(report, indent=2))
         sys.exit(0 if report["ok"] else 1)
 
     status_label = "✅ 100% LOSSLESS SHA-256 VERIFIED" if report["ok"] else "❌ GAGAL / MISMATCH"
-    print(f"**Vonis Penyalinan Aset Statis ({args.profile.upper()}): {status_label}**")
+    tier_lbl = str(report.get("tier") or "unknown").upper()
+    print(f"**Vonis Penyalinan Aset Statis ({args.profile.upper()} | TIER: {tier_lbl}): {status_label}**")
     print(f"- Total Berkas Diproses: {report['copied']}\n")
     for item in report["results"]:
         print(f"  - [{item['status']}] `{item['file']}` (sha256: `{item['sha256']}...`)")
+    if report.get("pruned"):
+        plbl = "WOULD_PRUNE" if args.dry_run else "PRUNED_OTHER_TIER"
+        print("\n🧹 **Pembersihan Aset Tier Lawan:**")
+        for p in report["pruned"]:
+            print(f"  - [{plbl}] `{p}`")
     if report["errors"]:
         print("\n🚨 **Errors:**")
         for err in report["errors"]:

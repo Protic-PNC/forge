@@ -138,7 +138,7 @@ Jika di tengah-tengah giliran developer mengajukan pertanyaan teknis pendukung (
 
 ### C. Dimensi Panduan Perumusan Topik Keamanan & Invariant (Fase 3):
 - **Prinsip Topic Collapsing & Proteksi Kontekstual (Anti-Fiksi Keamanan):**
-  * *Backend / Data Mutation:* Otorisasi (Middleware vs Policy), Concurrency (Race conditions), Invariant.
+  * *Backend / Data Mutation:* Pada profil `production`, gali Otorisasi (Middleware vs Policy), Concurrency (Race conditions), & Invariant. Pada profil `academic`, cukup fokus pada **Validasi input wajib, siapa boleh akses/ubah apa, & pesan gagal yang jelas** (tanpa memaksakan jargon *race condition*, *rate limiting*, atau *row locking*).
   * *Frontend UI / Publik:* DILARANG mengarang ancaman otorisasi fiktif. Satukan menjadi Invariant UI (Zero Layout Shift, Empty State, A11y).
   * *Track B Toolchain:* Satukan menjadi Toolchain Invariant (Build CI lolos, backward compatibility).
 - **Dimensi Invariant & Rejection Criteria — Kontrak Absolut Level 3:** Minimal 1–2 Invariant absolut dan minimal 1–2 Rejection Criteria.

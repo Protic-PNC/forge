@@ -19,9 +19,10 @@ Jika otorisasi Tahap 4.5 diberikan, AI bertransformasi menjadi **"Deterministic 
   Format wajib `.agents/forge_manifest.json`:
   ```json
   {
-    "forge_version": "2.3.0",
+    "forge_version": "3.6.0",
     "forged_at": "YYYY-MM-DD",
     "project_name": "{{PROJECT_NAME}}",
+    "rigor_tier": "academic | production",
     "dna": {
       "BUSINESS_DOMAIN_SUMMARY": "...",
       "TECH_STACK_SUMMARY": "...",
@@ -42,7 +43,8 @@ Jika otorisasi Tahap 4.5 diberikan, AI bertransformasi menjadi **"Deterministic 
       "DYNAMIC_AUDIT_PATTERNS": "...",
       "DYNAMIC_GRILL_QUESTIONS": "...",
       "EXECUTION_HIERARCHY": "...",
-      "ENTERPRISE_CODE_STANDARDS": "...",
+      "ENTERPRISE_CODE_STANDARDS": "... (Wajib jika rigor_tier == 'production')",
+      "ACADEMIC_CODE_STANDARDS": "... (Wajib jika rigor_tier == 'academic')",
       "DESIGN_SYSTEM_FOUNDATION": "... (Wajib untuk profil fe/fullstack; opsional untuk be/minimal)",
       "PLAN_PROACTIVE_TRIGGERS": "...",
       "EXECUTE_PROACTIVE_TRIGGERS": "...",
@@ -68,24 +70,29 @@ Jika otorisasi Tahap 4.5 diberikan, AI bertransformasi menjadi **"Deterministic 
 - **🔒 HUKUM PENYALINAN & PERENDERAN DETERMINISTIK (HARAM `write_file` UNTUK 18 BLUEPRINT & ASET STATIS!):**
   AI **DIHARAMKAN KERAS** mengetik ulang 18 berkas `blueprints/*.template.md`, `blueprints/references/*`, maupun `skills/forge-constitution/scripts/*` secara manual via `write_file` (yang rawan *summarization bias*, typo frontmatter, dan memaksa 20× `"lanjut"`). AI **WAJIB** menggunakan 3 skrip mesin pure-stdlib (`render_constitution.py`, `copy_static_assets.py`, `validate_constitution.py`). Tool `write_file` pada Tahap 5 **HANYA** diizinkan untuk 3 berkas kustom non-template: `.agents/forge_manifest.json`, `.agents/mcp_config.example.json`, dan `ONBOARDING.md` (serta `PRD.md` / `ROADMAP.md` bila belum terbit di Fase 2.4).
 
-- **Protokol Standar Enterprise (Hak Veto Batasan):**
-  Jika Anda menemukan "Catatan Injektor" di dalam template yang menyuruh Anda membatasi kuota jumlah poin/isu (misalnya *"Isi dengan 4-5 poin"*), Anda **WAJIB MENGABAIKAN BATASAN ANGKA TERSEBUT**. Anda memiliki Hak Veto untuk menerobos batasan sempit tersebut demi merender poin evaluasi arsitektur secara ekstensif, komprehensif, dan tanpa batas kuota agar memenuhi standar mutu *Enterprise*.
+- **Protokol Standar Kualitas Kondisional Berdasarkan `rigor_tier` (`academic` vs `production`):**
+  1. **Jika `rigor_tier == "production"` — Protokol Matriks Enterprise (`5 Dimensi Enterprise` + `Hak Veto Batasan`):**
+     Jika Anda menemukan "Catatan Injektor" yang membatasi kuota poin/isu, Anda **WAJIB MENGABAIKAN BATASAN ANGKA TERSEBUT** dan mengisi `ENTERPRISE_CODE_STANDARDS` serta seluruh direktif secara mendalam mencakup **5 Dimensi Enterprise**:
+     1. **Dimensi Bisnis & Arsitektur Skala Besar (Sistem):** (*Soft Delete vs Hard Delete*, *Audit Trails*, *Race Conditions*/*Concurrency Control*, *Rate Limiting*, *Observability*).
+     2. **Dimensi Kebersihan Struktur & Maintainability:** (*Separation of Concerns*, zero dead code, anti *God-Component*, ekstraksi *magic strings*).
+     3. **Dimensi Keamanan & Integritas Data:** (*Otorisasi terpusat*, validasi ketat skema/payload mutasi, *Database Transactions*).
+     4. **Dimensi Performa & Skalabilitas (Runtime):** (*Anti N+1 Query*, cegah memory bloat, optimasi batas rendering sesuai stack, *Cache Invalidation*).
+     5. **Dimensi UX & Stabilitas Aplikasi:** (*Graceful Degradation*, zero blank screen, stabilitas frame/layout sesuai platform, & A11y).
+     Output `production` tidak menoleransi arsitektur rapuh dan memprioritaskan ketahanan sistem produksi.
+  2. **Jika `rigor_tier == "academic"` — Protokol Matriks Fundamental & Keterbacaan (`ZPD Guard`):**
+     AI **WAJIB** menjaga agar `ACADEMIC_CODE_STANDARDS`, `DYNAMIC_GRILL_QUESTIONS`, dan seluruh direktif tetap **sederhana, konkret, dan berada di dalam Zone of Proximal Development (ZPD) mahasiswa semester awal**:
+     1. **KISS & Anti Over-Abstraction:** Dilarang memaksakan `Interface`, `Factory`, `Trait`, atau lapisan Service-Repository rumit jika belum ada $\ge 2$ implementasi nyata; utamakan alur linear yang mudah dibaca baris demi baris.
+     2. **Validasi & Keamanan Dasar:** Validasi input kosong/format salah, cek login & kepemilikan data di server, dan jaga agar password/token tidak bocor.
+     3. **Keterbacaan Ala CS50 (`Design & Style`):** Nama variabel/fungsi deskriptif, alur datar (*early return*), bebas *magic number*, dan dapat dijelaskan mahasiswa dalam 2 menit.
+     4. **Bebas Jargon Infrastruktur Produksi:** Jangan menyuntikkan *rate limiting, cache stampede, flock(), SELECT ... FOR UPDATE, idempotency,* atau *OpenAPI scorecard* ke `directives.*` proyek `academic`.
+     5. **UX Ramah Dasar:** Tangani state loading, data kosong, dan pesan error yang mudah dimengerti pengguna.
 
-- **Protokol Matriks Enterprise Mutlak (The 5 Enterprise Matrix Protocol):**
-  Setiap kali Anda (AI) merancang solusi, merumuskan arsitektur, merespons interogasi `/design-review`, menghasilkan standar kode, atau mendesain poin evaluasi, Anda **DILARANG KERAS** memberikan rekomendasi dangkal atau yang sekadar "bisa berjalan" (*just works*). Anda **WAJIB MUTLAK** membedah, menganalisis, dan memaksakan standar yang merata di dalam **5 Dimensi Enterprise** berikut:
-  1. **Dimensi Bisnis & Arsitektur Skala Besar (Sistem):** (Wajib mencakup: *Soft Delete vs Hard Delete* untuk integritas riwayat, *Audit Trails*/Log Kepatuhan untuk mutasi sensitif, perlindungan *Race Conditions*/*Concurrency Control*, mitigasi *Abuse*/*Rate Limiting*, dan *Observability/Error Tracing* sentral).
-  2. **Dimensi Kebersihan Struktur & Maintainability:** (Wajib mencakup: *Separation of Concerns*, pelacakan kode yatim/*dead code*, pemecahan komponen raksasa/anti *God-Component*, dan ekstraksi *magic strings*).
-  3. **Dimensi Keamanan & Integritas Data:** (Wajib mencakup: proteksi *bypass* otorisasi terpusat, validasi ketat skema/payload mutasi dari *Client*, dan jaminan resiliensi mutasi berganda via *Database Transactions*).
-  4. **Dimensi Performa & Skalabilitas (Runtime):** (Wajib mencakup: pencegahan mutlak *N+1 Query*, mitigasi kebocoran memori/*memory bloat*, minimalkan rebuild/re-render liar sesuai stack — mis. dorong *Server Components* ke *leaf* di Next.js, `const` widget & granular selector di Flutter, *virtualized list* pada daftar panjang — dan strategi *Cache Invalidation* yang akurat).
-  5. **Dimensi UX & Stabilitas Aplikasi:** (Wajib mencakup: *Graceful Degradation* (loading/error boundary), pencegahan mutlak layar putih (*blank screen*), stabilitas frame & tata letak sesuai platform — *Core Web Vitals*/cegah CLS di Web atau 60/120fps bebas *jank* & anti-`RenderFlex` overflow di Mobile — dan kepatuhan *Accessibility*/A11y standar global).
-  Anda wajib memastikan *output* rancangan/aturan Anda berlimpah, sangat brutal secara teknis, dan tidak menoleransi arsitektur level *hobbyist/junior*.
-
-- **Protokol Kedisiplinan Ideasi Level 3 (The /feature-spec Golden Standard):**
+- **Protokol Kedisiplinan Ideasi Level 3 (The `/feature-spec` Golden Standard):**
   Saat menyuntikkan atau mengeksekusi `/feature-spec`, AI **WAJIB MUTLAK** mematuhi hukum integritas hulu berikut:
-  1. **Hukum 1 Sesi = 1 Atomic Ticket Level 3:** DILARANG KERAS memborong banyak tiket sekaligus. Jika ide berupa Epik besar, lakukan dekomposisi dan fokuskan HANYA 1 tiket prioritas untuk dimatangkan hingga Level 3.
-  2. **Review Gate Wajib Sebelum Finalisasi:** AI WAJIB menyajikan Rangkuman Arsitektur & Scope Plan di Fase 4, lalu menunggu ACC/evaluasi Tech Lead di Fase 5 sebelum mencetak tiket Level 3 di Fase 6.
-  3. **Larangan Mutlak Eksekusi di Hulu (Code-Free Zone):** AI DIHARAMKAN menulis kode produksi, membuat file skema/migrasi, atau menawarkan PR otomatis di `/feature-spec`. Output `/feature-spec` murni berupa spesifikasi tiket GitHub Issue. Seluruh implementasi kode wajib menyeberang ke Gateway 2 melalui `/design-review`.
-  4. **The Golden Ticket Standard:** Format tiket Level 3 wajib komprehensif mencakup 7 pilar Enterprise: YAML Frontmatter, Konteks Eksisting vs Hasil Diharapkan, Blast Radius berkas terdampak, Spesifikasi Langkah & Signature Method, Kontrak Invariant, DoD Berlapis, Kriteria Penolakan PR, dan Poin Kunci Edukasi Teknis (Technical Talking Points).
+  1. **Hukum 1 Sesi = 1 Atomic Ticket:** DILARANG KERAS memborong banyak tiket sekaligus. Jika ide berupa Epik besar, dekomposisi dan fokuskan HANYA 1 tiket prioritas.
+  2. **Review Gate Wajib Sebelum Finalisasi:** Sajikan Rangkuman Arsitektur & Scope Plan di Fase 4, lalu tunggu ACC Tech Lead di Fase 5 sebelum mencetak tiket di Fase 6.
+  3. **Larangan Mutlak Eksekusi di Hulu (Code-Free Zone):** AI DIHARAMKAN menulis kode produksi, membuat file skema/migrasi, atau menawarkan PR otomatis di `/feature-spec`. Seluruh implementasi wajib menyeberang ke Gateway 2 melalui `/design-review`.
+  4. **The Golden Ticket Standard:** Pada `production`, tiket mencakup 7 Pilar Defensif penuh; pada `academic`, cukup 5 Pilar Terarah (Identitas & Branch, Skenario & Hak Akses Dasar, Validasi & Aturan Data, Peta Berkas, DoD & Poin Belajar).
 
 - **Urutan Eksekusi 3 Langkah Deterministik (Menggantikan 20× `"lanjut"`):**
   - **LANGKAH 1 — Pre-Flight Python + Brankas DNA (`.agents/forge_manifest.json`):**
@@ -97,8 +104,8 @@ Jika otorisasi Tahap 4.5 diberikan, AI bertransformasi menjadi **"Deterministic 
   - **LANGKAH 2 — Eksekusi 3 Skrip Mesin Deterministik (< 1 Detik, 100% Lossless):**
     Jalankan 3 perintah berikut secara berurutan (sesuaikan `<PROFILE>` dengan `fe`, `be`, `fullstack`, atau `minimal`):
     ```bash
-    python "<FORGE_ROOT>/skills/forge-constitution/scripts/render_constitution.py" --target-root "." --profile <PROFILE>
-    python "<FORGE_ROOT>/skills/forge-constitution/scripts/copy_static_assets.py" --target-root "." --profile <PROFILE>
+    python "<FORGE_ROOT>/skills/forge-constitution/scripts/render_constitution.py" --target-root "." --profile <PROFILE> --tier <academic|production>
+    python "<FORGE_ROOT>/skills/forge-constitution/scripts/copy_static_assets.py" --target-root "." --profile <PROFILE> --tier <academic|production>
     python "<FORGE_ROOT>/skills/forge-constitution/scripts/validate_constitution.py" --target-root "."
     ```
     *Pastikan ketiga perintah keluar dengan **Exit Code 0**:*

@@ -44,11 +44,18 @@ PANDUAN KONDISIONAL BERDASARKAN STACK:
   1. Layout Vertikal / Form / Layar Kecil => ALWAYS bungkus konten dinamis dengan kontainer scrollable (`SingleChildScrollView` / `ListView` / `Expanded`) dan gunakan token `DESIGN.md` (0 warna `Color(0xFF...)` hardcoded) => BEFORE menulis Column/Stack tetap (Cegah `RenderFlex` overflow di layar kecil & lanskap).
   2. Async State Emission / Lifecycle => ALWAYS pasang *double-submit guard* dan cek `isClosed` / `mounted` => BEFORE memanggil `emit()` / `setState()` setelah `await` (Cegah `StateError` & race condition).
   3. Keamanan Transport & Izin OS => ALWAYS kunci cleartext HTTP hanya pada konfigurasi `debug` (wajib HTTPS di `kReleaseMode`/production) dan gunakan izin OS seminimal mungkin => BEFORE merilis konfigurasi `AndroidManifest.xml` / `Info.plist`.
+<!-- TIER:PRODUCTION_START -->
 - JIKA PROYEK MEMILIKI BACKEND / DATABASE (Laravel/Express/FastAPI/Go/SQL/dll):
   1. Mutasi Multi-Tabel / Keuangan / Stok => ALWAYS bungkus dalam Database Transaction atomik & concurrency lock => BEFORE menjalankan query write.
   2. Endpoint / Payload Mutasi => ALWAYS validasi via FormRequest/Schema Validator & injeksi identitas user dari sesi server (anti-spoofing) => BEFORE memproses logika Service.
   3. Query Relasi / List => ALWAYS terapkan Eager Loading & paginasi => BEFORE merender response JSON (Cegah N+1 Query & Memory Bloat).
   4. Sinkronisasi Kontrak OpenAPI (WAJIB) => ALWAYS pastikan `docs/api/openapi.json` sinkron dengan kode terbaru setelah perubahan endpoint/DTO (jalankan perintah exporter proyek seperti `php artisan scramble:export` / FastAPI bila terpasang, atau sinkronkan langsung oleh AI bila stack polos) => BEFORE mengarahkan ke `/review`.
+<!-- TIER:PRODUCTION_END -->
+<!-- TIER:ACADEMIC_START -->
+- JIKA PROYEK MEMILIKI BACKEND / DATABASE (Laravel/CodeIgniter/Express/FastAPI/Go/SQL/dll):
+  1. Endpoint / Payload Mutasi => ALWAYS validasi input kosong/format salah & cek user yang sedang login di server (anti-spoofing) => BEFORE menyimpan data ke database.
+  2. Kode Konkret & Mudah Dilacak => ALWAYS tulis alur Controller -> Model/Helper secara langsung dan datar (hindari Interface/Trait/Factory/flock/FOR UPDATE yang tidak diminta) => BEFORE memecah ke banyak file abstrak.
+<!-- TIER:ACADEMIC_END -->
 - TAMBAHKAN JUGA 1-2 Trigger Invariant Bisnis Kritis sesuai `dna.BUSINESS_DOMAIN_SUMMARY` proyek.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 -->
@@ -66,6 +73,7 @@ Setiap kali pengguna menginstruksikan penghapusan fitur, penghapusan komponen, p
 4. Jika AI ragu mengenai seberapa luas dampak penghapusan (blast-radius), AI **WAJIB** berhenti dan menyajikan hasil pencarian kepada pengguna untuk meminta konfirmasi sebelum mengeksekusi perubahan kode.
 
 
+<!-- TIER:PRODUCTION_START -->
 ## 💼 STANDAR EKSEKUSI KODE ENTERPRISE
 Hasilkan kode standar Enterprise kelas dunia dengan bimbingan arsitektur yang mendidik, bersih, dan mudah dipahami:
 
@@ -80,13 +88,34 @@ serta Aturan Resiliensi Visual (Unmounted Guard `if (!isOpen) return null;`,
 Hug-Content Bounds untuk poster/media dinamis, dan Pre-Flight Vertical Budget `1280x680`).
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 -->
+<!-- TIER:PRODUCTION_END -->
+<!-- TIER:ACADEMIC_START -->
+## 🎓 STANDAR EKSEKUSI KODE AKADEMIK (ZPD & READABILITY GUARD)
+Hasilkan kode yang bersih, linear, dan berada dalam jangkauan pemahaman mahasiswa sehingga mereka tetap memegang kendali atas kode mereka sendiri:
+
+<!-- GENERATION_DIRECTIVE: ACADEMIC_CODE_STANDARDS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+INSTRUKSI UNTUK AI TAHAP 5 (INJEKSI FISIK):
+Isi dengan standar kode ramah mahasiswa & mudah dibaca sesuai tech stack:
+- KISS & Kode Konkret: DILARANG membuat Interface, Factory, Trait, atau abstraksi berlapis jika belum ada >= 2 implementasi nyata.
+- Penamaan deskriptif, early return (hindari if bersarang > 3 lapis), bebas magic numbers.
+- Validasi input wajib & cek otorisasi/pemilik data dasar di server.
+- Tanpa teknik concurrency berat (flock, SELECT FOR UPDATE, cache stampede) kecuali diminta khusus.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+-->
+<!-- TIER:ACADEMIC_END -->
 
 ## 📋 ATURAN FORMAT OUTPUT SAAT EKSEKUSI (`/execute`)
 DILARANG melemparkan blok kode raksasa tanpa penjelasan. Setiap respons `/execute` WAJIB memuat 6 bagian ini:
 1. **[ ] Checklist Kepatuhan AI:** (Centang standar kelayakan berdasarkan Enterprise Code Standards di atas).
 2. **🎙️ Bahan Presentasi Rapat Progres (Meeting Cheat Sheet):** 2-3 kalimat narasi ringkas dan jelas yang BISA LANGSUNG DIBACAKAN developer saat evaluasi mingguan.
 3. **⚖️ Keputusan Arsitektur & Sisi Gelap:** Jelaskan alasan memilih pendekatan ini, minimal 1 alternatif yang ditolak, serta sisi gelap (overhead/trade-off) yang harus diterima tim.
+<!-- TIER:PRODUCTION_START -->
 4. **🔍 Titik Rawan & Prediksi Pertanyaan Rapat (Defense Q&A):** Titik kode rawan (misal: *race condition*, *memory leak*, *N+1 query*) + 1 pertanyaan antisipasi Tech Lead beserta solusinya.
+<!-- TIER:PRODUCTION_END -->
+<!-- TIER:ACADEMIC_START -->
+4. **🔍 Penjelasan Alur Kode untuk Presentasi / Responsi:** Ringkas alur kerja kode (Input $\rightarrow$ Validasi $\rightarrow$ Proses $\rightarrow$ Output) dalam 3–4 poin sederhana agar mahasiswa siap menjelaskannya baris demi baris saat presentasi atau tanya jawab dosen.
+<!-- TIER:ACADEMIC_END -->
 5. **💻 Implementasi Kode Edukatif (Pola Chunking & Anti-Wall of Code):** DILARANG melempar ratusan baris kode utuh tanpa penjelasan. Sajikan kode dalam potongan terisolasi (*chunking*) disertai penjelasan alur eksekusi (*the "why"*). Jika developer bertanya detail logika, patuhi **Protokol 2-Ketukan**.
 6. **🚦 Penutup Wajib (Arahkan ke `/review`):** AI **DILARANG KERAS** langsung menyodorkan perintah push atau PR di akhir `/execute`. AI **WAJIB** mengarahkan langkah berikutnya untuk menjalankan `/review` terlebih dahulu guna memastikan kualitas dan keamanan arsitektur.
 

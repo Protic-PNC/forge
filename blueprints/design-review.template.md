@@ -81,7 +81,13 @@ Setiap kali pengguna membawa/menempelkan tiket operasional ATAU memicu perintah 
        2. Keselarasan Arah Visual dengan `.agents/rules/DESIGN.md` (cegah AI Visual Slop).
        3. Hierarki Aksi (CTA Primer vs Sekunder) & perilaku 5 State UX (Default, Loading, Empty, Error, Focus).
        4. Penguncian Batas Field Data & Input di Layar (pastikan semua elemen yang akan digambar di `/prototype` sudah terakomodasi kontrak API/DB sebelum masuk `/plan`).
+       <!-- TIER:PRODUCTION_START -->
        Misal BE: "Bagaimana strategi Indexing, transaksi atomik, dan keamanan Race Condition-nya?"
+       <!-- TIER:PRODUCTION_END -->
+       <!-- TIER:ACADEMIC_START -->
+       Misal BE: "Bagaimana struktur relasi tabel, alur validasi input, dan pemecahan fungsi controller/model-nya agar mudah dibaca?"
+       (Di profil academic, JANGAN memaksakan topik cache stampede, flock(), rate limit, atau row-level locking kecuali diminta user.)
+       <!-- TIER:ACADEMIC_END -->
        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
        -->
      * **Protokol Kartu Arsitektur, Detektor Blindspot, & Jaring Pengaman (WAJIB BACA ON-DEMAND):**

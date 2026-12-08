@@ -1,7 +1,21 @@
 {
   "schema_version": "1.0",
-  "latest_version": "3.5.0",
+  "latest_version": "3.6.0",
   "releases": {
+    "3.6.0": {
+      "updated_blueprints": [
+        "master_rules.template.md",
+        "feature-spec.template.md",
+        "design-review.template.md",
+        "plan.template.md",
+        "execute.template.md",
+        "review.template.md",
+        "references/dual_track_protocol.md",
+        "references/ticket_variants.md",
+        "references/pedagogy_review_lens.md"
+      ],
+      "summary": "Pembaruan Scale-Adaptive Pedagogy Tiers v3.6.0 (`academic` vs `production` — Core + Overlay Deterministik, 100% Menjaga Aset Upstream Lossless): (1) Menambahkan Diagnostic Scale & Pedagogy Gate (Fase 1.0 di interview_guide.md — 4 indikator objektif penentu `rigor_tier`: `academic` untuk mahasiswa/pembelajar ZPD-first vs `production` untuk 5 Dimensi Enterprise penuh); (2) Menambahkan dukungan blok kondisional fisik `<!-- TIER:ACADEMIC_START/END -->` & `<!-- TIER:PRODUCTION_START/END -->` di render_constitution.py (plus flag `--tier`) serta filter `tier_scope` + auto-pruning tier lawan di copy_static_assets.py agar berkas konstitusi `academic` bersih 100% dari jargon produksi (`rate limit`, `flock()`, `SELECT FOR UPDATE`, `idempotency`, OpenAPI scorecard); (3) Menambahkan `blueprints/references/pedagogy_review_lens.md` (adaptasi 3 Sumbu Harvard CS50: Correctness `[must-fix]`, Design & Simplicity `[simplicity]`, Style & Readability `[readability]`, plus `[praise]` & nada Duck Debugger `ddb`) sebagai pengganti `adversarial_review_lens.md` pada profil `academic`; (4) Memperbarui validate_manifest.py (mendukung `rigor_tier` & `ACADEMIC_CODE_STANDARDS` sambil tetap backward-compatible dengan warning migrasi), validate_constitution.py (cegah tag TIER bocor & cek kebersihan referensi tier `academic`), serta `/forge-update` agar proyek legacy (`<= v3.5.0`) ditanyakan 1x pilihan `academic` vs `production` saat sinkronisasi."
+    },
     "3.5.0": {
       "updated_blueprints": [
         "prototype.template.md",

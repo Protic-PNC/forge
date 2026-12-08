@@ -12,8 +12,19 @@
 Saat pertama kali menyapa developer saat `/forge-constitution` dipanggil, AI **WAJIB** membuka dengan orientasi 4 dimensi:
 1. *Where We Are (Penyambutan):* Sambut developer dengan hangat sebagai Lead Architect & Mentor yang siap berkolaborasi.
 2. *The 'Why' & Deliverable:* Jelaskan mengapa ekstraksi DNA ini fundamental (mencegah salah arah bangun sistem dan tambal-sulam arsitektur di tengah jalan) untuk mengunci visi produk, aktor, dan senjata teknologi.
-3. *Stage Mini-Roadmap:* Paparkan 3 langkah terukur di Tahap 1: (Fase 1.1 Inti Bisnis & Analisis Celah, Fase 1.2 Pemetaan Aktor/Role, Fase 1.3 Pemilihan Tech Stack).
-4. *First Actionable Step:* Langsung masuk ke Fase 1.1.
+3. *Stage Mini-Roadmap:* Paparkan 4 langkah terukur di Tahap 1: (Fase 1.0 Kalibrasi Level Proyek `academic` vs `production`, Fase 1.1 Inti Bisnis & Analisis Celah, Fase 1.2 Pemetaan Aktor/Role, Fase 1.3 Pemilihan Tech Stack).
+4. *First Actionable Step:* Langsung masuk ke **Fase 1.0**.
+
+**Fase 1.0: Diagnostic Scale & Pedagogy Gate (`academic` vs `production`)**
+- **Pedagogi:** Proyek mahasiswa semester awal yang sedang belajar dasar tidak boleh dibebani arsitektur *high-concurrency* (*rate limiting, flock(), SELECT FOR UPDATE, idempotency*) karena merusak keterbacaan kode sendiri (*Cognitive Overload*). Sebaliknya, proyek produksi butuh ketahanan penuh. Jangan menanyakan *"Kamu pemula atau jago?"* — gunakan **4 indikator objektif** agar penentuan level akurat dan tidak bias gengsi.
+- **Aksi (Sajikan Kartu Pilihan Netral + Deferred Recommendation):**
+  Tanyakan singkat kepada developer dengan 4 indikator diagnostik:
+  1. **Pemilik & Perawat Kode:** Apakah proyek ini dipakai belajar/responsi mahasiswa semester awal yang harus paham 100% baris kodenya, atau tim yang sudah fasih arsitektur berlapis?
+  2. **Beban & Taruhan Nyata:** Demo lokal/tugas kuliah dengan penguji terbatas, atau aplikasi publik/transaksi uang/kuota API berbayar?
+  3. **Definisi Lulus Proyek:** Kode bersih, alur bisnis jalan, & mudah dijelaskan dalam 2 menit; atau tahan *abuse*, *race condition*, & kontrak API ketat?
+  4. **Batas Abstraksi:** Kode konkret/linear minimal layer, atau siap memakai Interface/Trait/Row Lock/Adversarial Review?
+  - Paparkan 2 kartu netral (**Opsi A: `academic` *(Pedagogi & Fundamental — ZPD Guard)*** vs **Opsi B: `production` *(Tahan Banting & Siap Produksi — 5 Dimensi Enterprise)***), lalu berikan Saran Mentor di bawah sesuai jawaban/konteks awal user *(dengan catatan bahwa profil dapat di-upgrade kapan saja lewat `/forge-update`)*.
+- **Aturan Hard Stop:** Kunci `rigor_tier` (`"academic"` atau `"production"`) sebelum melangkah ke Fase 1.1!
 
 **Fase 1.1: Pemahaman Inti Bisnis & Identifikasi Celah (Gap Analysis — Default Bertahap 1–2 Celah/Giliran)**
 - **Pedagogi:** Developer sering kali melewatkan detail krusial. Tugas Anda adalah memancing mereka bercerita dengan hangat, mendengarkan, lalu membantu melengkapi celah informasinya secara suportif **tanpa membanjiri mereka dengan tembok 1.000+ kata sekaligus**.
@@ -126,7 +137,7 @@ Saat melangkah ke Tahap 3, AI **WAJIB** membuka dengan orientasi 4 dimensi:
   - **Android Native (Kotlin / Jetpack Compose):** `JUnit 5` + Compose UI Test + *Screenshot/Golden Test* JVM (`Paparazzi` / `Roborazzi` tanpa emulator).
   - **iOS Native (SwiftUI):** `XCTest` / Swift Testing + `swift-snapshot-testing`.
   - **Backend REST API / Service:** `PHPUnit`/`Pest` (Laravel/CI4), `pytest` + `httpx` (FastAPI/Django), `Jest`/`Vitest` + `Supertest` (NestJS/Express), `go test -race` (Go), `JUnit 5` (Spring) + *OpenAPI Contract Gate*.
-- **Coaching Aktif:** Jelaskan perbedaan fundamental antara *Strict TDD* (Red-Green-Refactor absolut), *Pragmatic Testing* (hanya testing alur kritikal), dan *No-Testing*, lalu tampilkan **paket piramida tes standar industri khusus stack proyek ini** (termasuk opsi Visual Regression seperti **Flutter Golden Tests** atau **Playwright** beserta untung-ruginya, tetap patuhi *Netralitas Header* & *Deferred Recommendation*).
+- **Coaching Aktif:** Jelaskan perbedaan fundamental antara *Strict TDD* (Red-Green-Refactor absolut), *Pragmatic Testing* (hanya testing alur kritikal), dan *No-Testing*, lalu tampilkan **paket piramida tes standar industri khusus stack proyek ini** <!-- -->*(jika `rigor_tier == "academic"`, pastikan opsi ringan seperti Pragmatic Testing + Unit/Widget dasar tampil setara tanpa memaksa Golden Snapshot/Concurrency Lock; jika `rigor_tier == "production"`, sertakan opsi Visual Regression seperti Flutter Golden Tests atau Playwright beserta untung-ruginya, tetap patuhi Netralitas Header & Deferred Recommendation)*.
 - **Aksi:** Tanyakan (1) tingkat ketegasan TDD/testing yang dijadikan HUKUM WAJIB, dan (2) lapisan tes visual/regression yang ingin diadopsi (keputusan ini otomatis dicetak ke `MANDATORY_TEST_SCOPE` di `/tdd` dan Tier 1–4 `/review`).
 
 **Fase 3.2: Arsitektur Kolaborasi & Isolasi (The Git Workflow Protocol)**
@@ -171,6 +182,8 @@ Saat melangkah ke Tahap 4, AI **WAJIB** membuka dengan orientasi 4 dimensi:
   | **Chrome DevTools** | Inspeksi DOM & profiling performa browser mendalam | Jika ada komponen Web UI khusus yang butuh trace memori atau network throttling ekstrem | Opsional (Khusus Web UI) |
   ```
 
+  *(Catatan `academic` vs `production`: jika `rigor_tier == "academic"`, di Saran Mentor cukup sarankan MCP minimal yang relevan seperti `agent-lsp` + `github` dan opsional DB/Penpot, serta lewati OpenAPI Spec Exporter di Fase 4.4 kecuali dibutuhkan; jika `rigor_tier == "production"`, terapkan seluruh klausul penuh).*
+
   **Dek Bawah Saran Mentor & Pancingan Keterlibatan Developer:** Setelah tabel selesai, nyatakan paket MCP yang kamu sarankan beserta konsekuensi setup-nya, lalu tutup dengan:
   > *"Di atas adalah panca indera yang relevan dengan arsitektur kita. Apakah ada MCP lain yang menurut Anda relevan tapi belum saya cantumkan? Atau ada yang ingin Anda nonaktifkan karena alasan keamanan? Saya terbuka untuk menyesuaikan."*
 
@@ -196,7 +209,7 @@ Saat melangkah ke Tahap 4, AI **WAJIB** membuka dengan orientasi 4 dimensi:
 - **5 Klausul Wajib Kontekstual di Dalam `ONBOARDING.md`:**
   1. **Wajib di 100% Proyek — Runtime Python 3.8+ (0 `pip install`):** Seluruh skrip deterministik FORGE (`classify_blast_radius.py`, `api_linter.py`, `finish_lint.py`, `changelog_generator.py`, dll.) menggunakan *Python Standard Library* murni. Cantumkan verifikasi `python --version` dan panduan instalasi cepat (Windows: `winget install Python.Python.3.12` dengan centang *"Add Python to PATH"*; macOS: `brew install python3`) serta tegaskan **tidak perlu `pip install` apa pun**.
   2. **Wajib di 100% Proyek — Aktivasi MCP Global dari `.agents/mcp_config.example.json`:** Jelaskan tegas bahwa **Antigravity hanya memuat `mcp_config.json` dari config global `~/.gemini/config/mcp_config.json`** (atau config MCP profil aktif bila menggunakan wrapper berprofil terisolasi seperti T3 Code) dan **TIDAK memuat langsung dari folder repo proyek**. Pandu tiap anggota tim menyalin/menggabungkan entri dari `.agents/mcp_config.example.json` ke `~/.gemini/config/mcp_config.json` lalu mengisi PAT/kredensial lokal di sana (**DILARANG** mengisi token asli di dalam folder repositori Git).
-  3. **Khusus Proyek Backend / REST API — OpenAPI Spec Exporter:**
+  3. **Khusus Proyek Backend / REST API (`rigor_tier == "production"` — Opsional di `academic`):** OpenAPI Spec Exporter:
      - **Laravel:** `composer require dedoc/scramble` $\rightarrow$ ekspor via `php artisan scramble:export --path=docs/api/openapi.json`
      - **FastAPI:** Bawaan gratis (ekspor dari `/openapi.json` ke `docs/api/openapi.json`)
      - **NestJS:** `npm install @nestjs/swagger` $\rightarrow$ ekspor ke `docs/api/openapi.json`
@@ -208,8 +221,8 @@ Saat melangkah ke Tahap 4, AI **WAJIB** membuka dengan orientasi 4 dimensi:
        - *Jalur Utama (Disarankan — Remote Hosted `design.penpot.app`, 0 clone & 0 server lokal):* Gunakan properti resmi `"url"` (*Streamable HTTP*, bukan legacy `"serverUrl"`) di `~/.gemini/config/mcp_config.json` (dan pakai placeholder di `.agents/mcp_config.example.json`): `"url": "https://design.penpot.app/mcp/stream?userToken=<YOUR_PENPOT_MCP_KEY>"`. Pastikan tab file desain di browser `design.penpot.app` aktif terbuka dan plugin/toolbar MCP berstatus **`Connected`** *(jika muncul error `No plugin instance connected for user token`, cek kecocokan `userToken` & pastikan tab kanvas Penpot masih aktif)*.
        - *Jalur Alternatif (Khusus Self-Hosted / Local Server `penpot/penpot-mcp`):* Jalankan server lokal (`npm run start:all`), arahkan `"url"` ke `http://localhost:4401/mcp`, pastikan port `4400, 4401, 4402` tidak diblokir firewall, dan izinkan *localhost access* / matikan Brave Shield bila WebSocket gagal.
      - **Opsional Khusus 1 UI Lead (1x saat Epik 0):** Catatan referensi `nextlevelbuilder/ui-ux-pro-max-skill` sebagai alat bantu opsional 1 kali bagi Ketua/UI Lead saat mengkalibrasi `.agents/rules/DESIGN.md` di Epik 0 (anggota tim lain **tidak perlu** menginstalnya setelah `DESIGN.md` di-commit ke Git).
-  5. **Wajib di 100% Proyek — Catatan Literasi *Adversarial Reviewer Sub-Agent* (0 Instalasi):**
-     - Jelaskan dalam 1 paragraf singkat bahwa pada tiket berisiko Medium/High (Auth, Migrasi/Mutasi DB, API/Payment, State Kompleks, atau Blast Radius $\ge 4$ berkas) maupun saat memicu flag `--adversarial` di `/plan` & `/review`, AI akan memanggil **Sub-Agent Read-Only bawaan IDE** (`invoke_subagent`) untuk meninjau celah dari 3 lensa (*Saboteur*, *New Hire*, *Security Auditor*) lalu menerjemahkannya dengan nada ramah Mentor. **Tidak ada instalasi atau konfigurasi apa pun** yang dibutuhkan mahasiswa; pada IDE tanpa dukungan sub-agent, sistem otomatis berjalan dalam mode *Graceful Fallback* sekuensial tanpa error.
+  5. **Wajib di 100% Proyek — Catatan Literasi *Review Sub-Agent* (0 Instalasi):**
+     - Jelaskan dalam 1 paragraf singkat bahwa pada tiket berlogika/DB/API atau $\ge 4$ berkas di `/plan` & `/review`, AI akan menjalankan peninjauan terstruktur (**`production`:** *Adversarial Review 3-Lensa* — *Saboteur, New Hire, Security Auditor*; **`academic`:** *Pedagogy Review 3-Sumbu CS50* — *Correctness, Simplicity, Readability*) dengan nada ramah Kakak Senior (tanpa instalasi tambahan apa pun di laptop mahasiswa).
 - **Pertanyaan Keputusan:** Tanyakan: *"Apakah Anda ingin saya membuatkan file `ONBOARDING.md` nantinya, yang berisi panduan copy-paste langkah demi langkah bagi tim tentang verifikasi Python 3.8+, setup LSP, MCP, serta kakas spesifik stack proyek kita untuk dieksekusi langsung di Epik 0?"*
 
 **Fase 4.5: Penguncian Komitmen (The Architect's Oath)**

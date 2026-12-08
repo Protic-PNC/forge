@@ -39,7 +39,8 @@ description: >-
 | `design-review.template.md` *(alias lama: `grill-me.template.md`)* | `.agents/skills/project-design-review/SKILL.md` |
 | `references/design_review_cards.md` | `.agents/skills/project-design-review/references/design_review_cards.md` |
 | `plan.template.md` | `.agents/skills/project-plan/SKILL.md` |
-| `references/adversarial_review_lens.md` | `.agents/skills/project-plan/references/adversarial_review_lens.md` & `.agents/skills/project-review/references/adversarial_review_lens.md` |
+| `references/adversarial_review_lens.md` | `.agents/skills/project-plan/references/adversarial_review_lens.md` & `.agents/skills/project-review/references/adversarial_review_lens.md` *(Khusus `production`)* |
+| `references/pedagogy_review_lens.md` | `.agents/skills/project-plan/references/pedagogy_review_lens.md` & `.agents/skills/project-review/references/pedagogy_review_lens.md` *(Khusus `academic`)* |
 | `references/database_design_checklist.md` | `.agents/skills/project-plan/references/database_design_checklist.md` *(Khusus Proyek dengan DB)* |
 | `prototype.template.md` | `.agents/skills/project-prototype/SKILL.md` *(Khusus Proyek FE/Fullstack)* |
 | `references/anti_slop_design_guide.md` | `.agents/skills/project-prototype/references/anti_slop_design_guide.md` *(Khusus Proyek FE/Fullstack)* |
@@ -76,7 +77,8 @@ description: >-
    *(Lewati langkah ini jika Forge diinstal melalui Antigravity Marketplace tanpa folder `.git`, karena Antigravity mengelola pembaruan plugin secara otomatis).*
 1. Periksa keberadaan berkas fisik `.agents/forge_manifest.json` di repositori lokal menggunakan tools pembaca file:
    - **Jika TIDAK ADA:** AI wajib menginformasikan: *"Berkas `.agents/forge_manifest.json` belum ditemukan (proyek ini di-forge sebelum versi 1.1.0). Jalankan `/forge-constitution` sekali lagi untuk menggenerasi manifest DNA resmi proyek ini."* → **STOP.**
-2. Baca `forge_version` dari `.agents/forge_manifest.json`.
+2. Baca `forge_version` dan `rigor_tier` (jika ada) dari `.agents/forge_manifest.json`.
+   - **Pemeriksaan Migrasi `rigor_tier` (Proyek Legacy `<= v3.5.0`):** Jika field `"rigor_tier"` belum ada di `.agents/forge_manifest.json`, AI **WAJIB bertanya 1× di langkah ini** dengan 2 kartu netral (*`academic`: fokus keterbacaan kode mahasiswa & bebas jargon produksi vs `production`: 5 Dimensi Enterprise penuh + OpenAPI + Adversarial Review*) dan *Deferred Recommendation* sebelum melanjutkan ke Fase 1. Setelah user memilih, simpan `"rigor_tier"` ke manifest dan tandai bahwa render penuh perlu dijalankan agar seluruh blueprint selaras dengan tier terpilih!
 3. Baca `version` global dari `plugin.json` dan riwayat `releases` dari `releases.json` di root direktori Forge global.
 4. **Evaluasi Versi & Force Bypass:**
    - **Pemeriksaan Opsi Force Re-sync:** Jika developer menyertakan argumen `--force` (misal: `/forge-update --force`), atau secara eksplisit meminta perbaikan/sinkronisasi ulang berkas:
@@ -99,7 +101,7 @@ description: >-
 
 **Aksi:**
 1. Telusuri objek `releases` di `releases.json` untuk semua versi yang berada di antara `local_version` (eksklusif) hingga `global_version` (inklusif).
-2. Kumpulkan seluruh `updated_blueprints` secara unik (deduplikasi).
+2. *(Khusus jika `rigor_tier` baru saja ditetapkan dari proyek legacy atau user mengubah `rigor_tier`)*: Tetapkan seluruh blueprint aktif untuk dirender ulang (`--only` dihilangkan / full render) agar blok `<!-- TIER:... -->` pada semua rules & skills bersih sesuai tier baru! Jika `rigor_tier` tidak berubah, kumpulkan seluruh `updated_blueprints` secara unik (deduplikasi).
 3. Kumpulkan seluruh `summary` pembaruan dari versi-versi terkait.
 4. Petakan nama blueprint ke jalur berkas lokal menggunakan **Tabel Mapping** di atas.
 5. **Deteksi Berkas Baru (New File Ingestion):** Periksa apakah berkas target lokal sudah ada di disk. Jika berkas fisik target belum ada (misal ada blueprint baru yang ditambahkan di rilis Forge global), tandai statusnya sebagai `[BERKAS BARU]`. Jika sudah ada, tandai sebagai `[PEMBARUAN]`.
@@ -150,7 +152,7 @@ description: >-
    ```bash
    python "<FORGE_ROOT>/skills/forge-constitution/scripts/render_constitution.py" --target-root "." --profile <PROFILE> --update --dry-run --only <bp_1.template.md> <bp_2.template.md> ...
    ```
-2. **Jika dry-run melaporkan `MISSING_MANIFEST_FIELDS` (variabel `dna` atau `directives` baru belum ada di manifest lokal):**
+2. **Jika dry-run melaporkan `MISSING_MANIFEST_FIELDS` (variabel `dna` atau `directives` baru belum ada di manifest lokal — mis. `ACADEMIC_CODE_STANDARDS` saat beralih ke `academic`):**
    - **Jalur Cepat (Derivasi dari DNA Eksisting):** Jika directive baru dapat diturunkan langsung secara objektif dari `dna.TECH_STACK_SUMMARY` & `dna.BUSINESS_DOMAIN_SUMMARY` (misal: `PLAN/EXECUTE/AUDIT_PROACTIVE_TRIGGERS`), rumuskan draf nilainya secara mendalam, sajikan 1 konfirmasi singkat ke developer, lalu simpan ke `.agents/forge_manifest.json`.
    - **Jalur Micro-Interview:** Jika variabel membutuhkan keputusan kebijakan baru (misal `VISUAL_BRAND_TONE`), ajukan 1 pertanyaan terarah lalu simpan jawabannya ke `.agents/forge_manifest.json`.
 3. Jika dry-run sudah `✅ DRY-RUN` Exit 0, langsung lanjut ke Langkah 3B!
@@ -161,7 +163,7 @@ Jalankan 2 perintah deterministik berikut (otomatis menjaga zona `<!-- ADR_LOG_S
 python "<FORGE_ROOT>/skills/forge-constitution/scripts/render_constitution.py" --target-root "." --profile <PROFILE> --update --only <bp_1.template.md> <bp_2.template.md> ...
 python "<FORGE_ROOT>/skills/forge-constitution/scripts/copy_static_assets.py" --target-root "." --profile <PROFILE>
 ```
-*(Jika rentang rilis hanya memperbarui aset statis `references/*`/`scripts/*` tanpa `.template.md`, cukup jalankan `copy_static_assets.py` saja).*
+*(Kedua skrip otomatis membaca `rigor_tier` dari `.agents/forge_manifest.json`, menyalin aset sesuai tier, dan membersihkan aset milik tier lawan bila proyek berganti tier. Jika `rigor_tier` baru ditetapkan/diubah, jalankan `render_constitution.py` tanpa `--only` agar seluruh berkas selaras).*
 AI **DILARANG KERAS** menulis ulang berkas blueprint atau aset statis secara manual via `write_file`!
 
 `[TUGAS AI BERHENTI DI SINI. DILARANG MERENDER FASE SELANJUTNYA SEBELUM ADA BALASAN USER]`

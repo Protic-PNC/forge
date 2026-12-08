@@ -74,6 +74,11 @@ PRESERVED_ZONES = {
     "design.template.md": [("<!-- DDR_LOG_START -->", "<!-- DDR_LOG_END -->")],
 }
 
+VALID_TIERS = ("academic", "production")
+TIER_BLOCK_RE = re.compile(
+    r"<!--\s*TIER:(ACADEMIC|PRODUCTION)_START\s*-->(.*?)<!--\s*TIER:\1_END\s*-->",
+    re.DOTALL,
+)
 DIRECTIVE_RE = re.compile(
     r"(?m)^([ \t]*)<!--\s*GENERATION_DIRECTIVE:\s*([A-Z0-9_]+)\b.*?-->",
     re.DOTALL,
@@ -187,8 +192,32 @@ def apply_update_timestamp(rendered, kind, updated_at):
         )
 
 
-def render_single(bp_name, bp_path, dst_path, kind, manifest, global_version, update_mode, today):
+def resolve_tier(manifest, cli_tier=None):
+    tier = (cli_tier or manifest.get("rigor_tier") or "production").strip().lower()
+    if tier not in VALID_TIERS:
+        raise ValueError(f"INVALID_RIGOR_TIER: '{tier}' (wajib salah satu dari {VALID_TIERS})")
+    return tier
+
+
+def apply_tier_blocks(content, tier):
+    """Pertahankan blok milik tier aktif (tanpa tag pembungkus) dan hapus blok tier lawan secara fisik."""
+    active_label = tier.upper()
+
+    def _repl(match):
+        label = match.group(1)
+        inner = match.group(2)
+        if label == active_label:
+            return inner.strip("\r\n")
+        return ""
+
+    out = TIER_BLOCK_RE.sub(_repl, content)
+    out = re.sub(r"\n{3,}", "\n\n", out)
+    return out
+
+
+def render_single(bp_name, bp_path, dst_path, kind, manifest, global_version, update_mode, today, tier="production"):
     template = open(bp_path, "r", encoding="utf-8").read().replace("\r\n", "\n")
+    template = apply_tier_blocks(template, tier)
 
     dna = manifest.get("dna") or {}
     directives = manifest.get("directives") or {}
@@ -249,7 +278,7 @@ def render_single(bp_name, bp_path, dst_path, kind, manifest, global_version, up
     return rendered, sorted(set(missing_vars)), sorted(set(missing_dirs)), preserved
 
 
-def render_all(forge_root, target_root, profile, manifest_path=None, only=None, update_mode=False, dry_run=False):
+def render_all(forge_root, target_root, profile, manifest_path=None, only=None, update_mode=False, dry_run=False, cli_tier=None):
     mpath = manifest_path or os.path.join(target_root, ".agents", "forge_manifest.json")
     if not os.path.isfile(mpath):
         return {"ok": False, "error": f"MANIFEST_NOT_FOUND: {mpath}", "rendered": [], "missing": []}
@@ -258,6 +287,11 @@ def render_all(forge_root, target_root, profile, manifest_path=None, only=None, 
         manifest = json.load(open(mpath, "r", encoding="utf-8"))
     except json.JSONDecodeError as e:
         return {"ok": False, "error": f"MANIFEST_INVALID_JSON: {e}", "rendered": [], "missing": []}
+
+    try:
+        tier = resolve_tier(manifest, cli_tier)
+    except ValueError as e:
+        return {"ok": False, "error": str(e), "rendered": [], "missing": []}
 
     plugin_json = os.path.join(forge_root, "plugin.json")
     global_version = None
@@ -286,7 +320,7 @@ def render_all(forge_root, target_root, profile, manifest_path=None, only=None, 
             continue
 
         rendered, m_vars, m_dirs, preserved = render_single(
-            bp_name, bp_path, dst_path, kind, manifest, global_version, update_mode, today
+            bp_name, bp_path, dst_path, kind, manifest, global_version, update_mode, today, tier=tier
         )
         if m_vars or m_dirs:
             missing_report.append({
@@ -336,6 +370,7 @@ def render_all(forge_root, target_root, profile, manifest_path=None, only=None, 
     return {
         "ok": True,
         "profile": profile,
+        "tier": tier,
         "version": global_version or manifest.get("forge_version"),
         "count": len(results),
         "rendered": results,
@@ -361,6 +396,12 @@ def main():
         required=True,
         help="Profil stack proyek: fe, be, fullstack, atau minimal",
     )
+    parser.add_argument(
+        "--tier",
+        choices=list(VALID_TIERS),
+        default=None,
+        help="Tier kompleksitas konstitusi: academic (ZPD/pedagogi) atau production (Enterprise). Default membaca manifest['rigor_tier'].",
+    )
     parser.add_argument("--manifest", help="Path kustom ke forge_manifest.json (opsional)")
     parser.add_argument(
         "--only",
@@ -384,6 +425,7 @@ def main():
         only=args.only,
         update_mode=args.update,
         dry_run=args.dry_run,
+        cli_tier=args.tier,
     )
 
     if args.json:
@@ -404,7 +446,7 @@ def main():
         sys.exit(1)
 
     mode_lbl = "DRY-RUN" if args.dry_run else "100% LOSSLESS RENDERED"
-    print(f"**Vonis Render Konstitusi ({args.profile.upper()} — FORGE v{report['version']}): ✅ {mode_lbl}**")
+    print(f"**Vonis Render Konstitusi ({args.profile.upper()} | TIER: {report['tier'].upper()} — FORGE v{report['version']}): ✅ {mode_lbl}**")
     print(f"- Total Berkas Dirender: {report['count']}\n")
     for item in report["rendered"]:
         pz = f" [preserved: {', '.join(item['preserved_zones'])}]" if item["preserved_zones"] else ""

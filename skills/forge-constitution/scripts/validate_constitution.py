@@ -109,6 +109,7 @@ def parse_frontmatter(raw_bytes):
 LEGACY_V2_TERM_RE = re.compile(
     r"(?:DEVELOPMENT_ROADMAP\.md|(?<![A-Za-z0-9_/-])/(?:edeate|grill-me|audit)(?![A-Za-z0-9_-]))"
 )
+UNRENDERED_TIER_RE = re.compile(r"<!--\s*TIER:(?:ACADEMIC|PRODUCTION)_(?:START|END)\s*-->")
 MCP_SECRET_PATTERNS = [
     ("GitHub Classic PAT", re.compile(r"\bghp_[A-Za-z0-9]{20,}\b")),
     ("GitHub Fine-Grained PAT", re.compile(r"\bgithub_pat_[A-Za-z0-9_]{20,}\b")),
@@ -180,6 +181,8 @@ def check_rule_file(path, check_placeholders=True):
             errors.append("UNRENDERED_PLACEHOLDER: Masih ditemukan placeholder '{{VAR}}' yang belum disubstitusi.")
         if "<!-- GENERATION_DIRECTIVE:" in full_text:
             errors.append("UNRENDERED_DIRECTIVE: Masih ditemukan blok '<!-- GENERATION_DIRECTIVE:' yang belum dirender.")
+        if UNRENDERED_TIER_RE.search(full_text):
+            errors.append("UNRENDERED_TIER_TAG: Masih ditemukan tag '<!-- TIER:... -->' yang belum dirender.")
         legacy_hits = find_legacy_v2_terms(full_text)
         if legacy_hits:
             warnings.append(
@@ -216,6 +219,8 @@ def check_skill_file(path, check_placeholders=True):
             errors.append("UNRENDERED_PLACEHOLDER: Masih ditemukan placeholder '{{VAR}}' yang belum disubstitusi.")
         if "<!-- GENERATION_DIRECTIVE:" in full_text:
             errors.append("UNRENDERED_DIRECTIVE: Masih ditemukan blok '<!-- GENERATION_DIRECTIVE:' yang belum dirender.")
+        if UNRENDERED_TIER_RE.search(full_text):
+            errors.append("UNRENDERED_TIER_TAG: Masih ditemukan tag '<!-- TIER:... -->' yang belum dirender.")
         legacy_hits = find_legacy_v2_terms(full_text)
         if legacy_hits:
             warnings.append(
@@ -254,6 +259,17 @@ def validate_blueprints(forge_root):
     always_on_tokens = sum(r["est_tokens"] for r in results if r["kind"] == "rule" and r["trigger"] == "always_on")
     if always_on_tokens > MAX_ALWAYS_ON_TOKENS:
         global_errors.append(f"ALWAYS_ON_BUDGET_EXCEEDED: Estimasi ~{always_on_tokens} token > batas {MAX_ALWAYS_ON_TOKENS}.")
+
+    # Cek keseimbangan tag TIER di seluruh blueprints/*.template.md
+    for fn in sorted(os.listdir(bp_dir)):
+        if not fn.endswith(".template.md"):
+            continue
+        txt = open(os.path.join(bp_dir, fn), "r", encoding="utf-8", errors="replace").read()
+        for tname in ("ACADEMIC", "PRODUCTION"):
+            starts = len(re.findall(rf"<!--\s*TIER:{tname}_START\s*-->", txt))
+            ends = len(re.findall(rf"<!--\s*TIER:{tname}_END\s*-->", txt))
+            if starts != ends:
+                global_errors.append(f"UNBALANCED_TIER_TAG in '{fn}': TIER:{tname}_START={starts}, END={ends}.")
 
     total_errors = len(global_errors) + sum(len(r["errors"]) for r in results)
     return {
@@ -343,6 +359,40 @@ def validate_project(target_root):
                 f"SECRET_LEAK_IN_MCP_EXAMPLE: Terdeteksi pola rahasia nyata ({', '.join(leaks)}) di '.agents/mcp_config.example.json'! "
                 "Ganti dengan placeholder (mis. '<YOUR_GITHUB_PAT>') dan simpan token asli HANYA di config global '~/.gemini/config/mcp_config.json'."
             )
+
+    # 5. Validasi konsistensi tier jika forge_manifest.json menetapkan rigor_tier
+    manifest_path = os.path.join(target_root, ".agents", "forge_manifest.json")
+    rigor_tier = None
+    if os.path.isfile(manifest_path):
+        try:
+            rigor_tier = (json.load(open(manifest_path, "r", encoding="utf-8")).get("rigor_tier") or "").strip().lower() or None
+        except Exception:
+            rigor_tier = None
+
+    if rigor_tier == "academic":
+        prod_only_files = [
+            ".agents/skills/project-plan/references/adversarial_review_lens.md",
+            ".agents/skills/project-review/references/adversarial_review_lens.md",
+            ".agents/skills/project-review/references/review_api_checklist.md",
+            ".agents/skills/project-review/scripts/api_scorecard.py",
+        ]
+        for rel in prod_only_files:
+            if os.path.isfile(os.path.join(target_root, rel)):
+                global_warnings.append(
+                    f"STALE_PRODUCTION_ASSET_IN_ACADEMIC: '{rel}' masih ada di disk pada proyek 'academic' (jalankan copy_static_assets.py untuk pruning otomatis)."
+                )
+        for sk_name, forbidden_ref in [
+            ("project-plan", "adversarial_review_lens.md"),
+            ("project-review", "adversarial_review_lens.md"),
+            ("project-review", "review_api_checklist.md"),
+        ]:
+            sk_path = os.path.join(skills_dir, sk_name, "SKILL.md")
+            if os.path.isfile(sk_path):
+                sk_txt = open(sk_path, "r", encoding="utf-8", errors="replace").read()
+                if forbidden_ref in sk_txt:
+                    global_errors.append(
+                        f"ORPHAN_PRODUCTION_REF_IN_ACADEMIC: '{sk_name}/SKILL.md' masih merujuk '{forbidden_ref}'."
+                    )
 
     total_errors = len(global_errors) + sum(len(r["errors"]) for r in results)
     return {
