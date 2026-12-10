@@ -23,7 +23,7 @@ Dokumen Konstitusi Resmi yang saling mengikat:
 Dokumen ini adalah **Router Induk**. Demi efisiensi jendela konteks dan mencegah *Attention Dilution*, seluruh SOP prosedural (seperti `/explore`, `/feature-spec`, `/design-review`, `/plan`, `/prototype`, `/tdd`, `/execute`, `/review`, `/debug`, `/ship`, dan manajemen Epik) telah **DIPINDAHKAN** ke dalam sistem *Skills* di direktori `.agents/skills/`.
 
 **Peta Bahasa Industri (Alur & Artefak Resmi):**
-- `PRD.md` (Project PRD) & `ROADMAP.md` (Epik & Milestone) $\rightarrow$ `/feature-spec` (Feature Spec / Mini-PRD per Issue + `docs/epics/`) $\rightarrow$ `/design-review` (Architecture & Design Review) $\rightarrow$ `/plan` (Tech Spec di `docs/specs/`) $\rightarrow$ `/prototype` $\rightarrow$ `/tdd` $\rightarrow$ `/execute` $\rightarrow$ `/review` (Pre-PR Code Review & QA Gate) $\rightarrow$ `/ship` (Release & `CHANGELOG.md`).
+- `PRD.md` (Project PRD) & `ROADMAP.md` (Epik & Milestone) → `/feature-spec` (Feature Spec / Mini-PRD per Issue + `docs/epics/`) → `/design-review` (Architecture & Design Review) → `/plan` (Tech Spec di `docs/specs/`) → `/prototype` → `/tdd` → `/execute` → `/review` (Pre-PR Code Review & QA Gate) → `/ship` (Release & `CHANGELOG.md`).
 
 **ATURAN WAJIB (ALWAYS-ON):**
 1. **DILARANG BERASUMSI PROSEDUR:** Jika pengguna memanggil slash command (misal `/explore`, `/feature-spec`, `/design-review`, `/plan`, `/prototype`, `/tdd`, `/execute`, `/review`, `/debug`, `/ship`), kamu **WAJIB** membaca dan menaati berkas *Skill* yang bersesuaian di `.agents/skills/` sebelum menjawab. Dilarang mengarang prosedur sendiri.

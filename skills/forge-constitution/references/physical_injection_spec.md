@@ -9,8 +9,8 @@ Jika otorisasi Tahap 4.5 diberikan, AI bertransformasi menjadi **"Deterministic 
 
 - **🔒 PRASYARAT MUTLAK PRA-INJEKSI: PYTHON 3.8+ WAJIB AKTIF (TANPA FALLBACK LLM!)**
   Sebelum mencetak berkas apa pun, AI **WAJIB** menjalankan `python --version` (atau `py --version`) di terminal:
-  - Jika Python 3.8+ tersedia $\rightarrow$ lanjut ke **Langkah 1**.
-  - Jika Python **belum terpasang** (atau terkena Windows Store stub error `The file cannot be accessed by the system`) $\rightarrow$ **HARD STOP!** AI **DILARANG** menyalin 18 berkas blueprint secara manual lewat `write_file`. Berikan panduan instalasi 1 perintah (*Windows:* `winget install Python.Python.3.12` + restart terminal; *macOS:* `brew install python3`) dan tunggu hingga `python --version` berhasil!
+  - Jika Python 3.8+ tersedia → lanjut ke **Langkah 1**.
+  - Jika Python **belum terpasang** (atau terkena Windows Store stub error `The file cannot be accessed by the system`) → **HARD STOP!** AI **DILARANG** menyalin 18 berkas blueprint secara manual lewat `write_file`. Berikan panduan instalasi 1 perintah (*Windows:* `winget install Python.Python.3.12` + restart terminal; *macOS:* `brew install python3`) dan tunggu hingga `python --version` berhasil!
 
 - **Artefak Ke-0 Mutlak: Brankas DNA Fisik (`.agents/forge_manifest.json` — HUKUM *WYSIWYG RICH-MARKDOWN DIRECTIVES*):**
   Sebelum menjalankan mesin render, AI **WAJIB MUTLAK** mencetak file `.agents/forge_manifest.json` ke disk lokal. Karena `render_constitution.py` menyuntikkan nilai `directives.*` **secara harfiah 1-to-1 (*WYSIWYG*)** ke berkas Markdown target:
@@ -81,7 +81,7 @@ Jika otorisasi Tahap 4.5 diberikan, AI bertransformasi menjadi **"Deterministic 
      Output `production` tidak menoleransi arsitektur rapuh dan memprioritaskan ketahanan sistem produksi.
   2. **Jika `rigor_tier == "academic"` — Protokol Matriks Fundamental & Keterbacaan (`ZPD Guard`):**
      AI **WAJIB** menjaga agar `ACADEMIC_CODE_STANDARDS`, `DYNAMIC_GRILL_QUESTIONS`, dan seluruh direktif tetap **sederhana, konkret, dan berada di dalam Zone of Proximal Development (ZPD) mahasiswa semester awal**:
-     1. **KISS & Anti Over-Abstraction:** Dilarang memaksakan `Interface`, `Factory`, `Trait`, atau lapisan Service-Repository rumit jika belum ada $\ge 2$ implementasi nyata; utamakan alur linear yang mudah dibaca baris demi baris.
+     1. **KISS & Anti Over-Abstraction:** Dilarang memaksakan `Interface`, `Factory`, `Trait`, atau lapisan Service-Repository rumit jika belum ada ≥ 2 implementasi nyata; utamakan alur linear yang mudah dibaca baris demi baris.
      2. **Validasi & Keamanan Dasar:** Validasi input kosong/format salah, cek login & kepemilikan data di server, dan jaga agar password/token tidak bocor.
      3. **Keterbacaan Ala CS50 (`Design & Style`):** Nama variabel/fungsi deskriptif, alur datar (*early return*), bebas *magic number*, dan dapat dijelaskan mahasiswa dalam 2 menit.
      4. **Bebas Jargon Infrastruktur Produksi:** Jangan menyuntikkan *rate limiting, cache stampede, flock(), SELECT ... FOR UPDATE, idempotency,* atau *OpenAPI scorecard* ke `directives.*` proyek `academic`.
@@ -109,9 +109,9 @@ Jika otorisasi Tahap 4.5 diberikan, AI bertransformasi menjadi **"Deterministic 
     python "<FORGE_ROOT>/skills/forge-constitution/scripts/validate_constitution.py" --target-root "."
     ```
     *Pastikan ketiga perintah keluar dengan **Exit Code 0**:*
-    - `render_constitution.py` $\rightarrow$ **`✅ 100% LOSSLESS RENDERED`** (15–18 berkas `.agents/rules/*.md` & `.agents/skills/*/SKILL.md` terbit seketika dengan 0% *summarization bias*, serta otomatis menambahkan `.agents/mcp_config.json` ke `.gitignore` proyek target secara idempoten).
-    - `copy_static_assets.py` $\rightarrow$ **`✅ 100% LOSSLESS SHA-256 VERIFIED`** (9–24 berkas `references/` & `scripts/` tersalin bit-for-bit).
-    - `validate_constitution.py` $\rightarrow$ **`✅ PASS — 100% ANTIGRAVITY COMPLIANT`** (8 Invariant lulus: 0 BOM, 100% valid `trigger:`, 0 unknown YAML keys di rules, 0 placeholder bocor, `< 24 KB/file`, `< 20k` token `always_on`, dan `.agents/mcp_config.json` terlindungi di `.gitignore`).
+    - `render_constitution.py` → **`✅ 100% LOSSLESS RENDERED`** (15–18 berkas `.agents/rules/*.md` & `.agents/skills/*/SKILL.md` terbit seketika dengan 0% *summarization bias*, serta otomatis menambahkan `.agents/mcp_config.json` ke `.gitignore` proyek target secara idempoten).
+    - `copy_static_assets.py` → **`✅ 100% LOSSLESS SHA-256 VERIFIED`** (9–24 berkas `references/` & `scripts/` tersalin bit-for-bit).
+    - `validate_constitution.py` → **`✅ PASS — 100% ANTIGRAVITY COMPLIANT`** (8 Invariant lulus: 0 BOM, 100% valid `trigger:`, 0 unknown YAML keys di rules, 0 placeholder bocor, `< 24 KB/file`, `< 20k` token `always_on`, dan `.agents/mcp_config.json` terlindungi di `.gitignore`).
     - **🛑 HARD STOP #2:** Laporkan hasil ketiga mesin di atas, lalu minta izin `"Lanjut"` untuk mencetak 2 berkas kustom penutup (`mcp_config.example.json` & `ONBOARDING.md`).
   - **LANGKAH 3 — 2 Berkas Kustom Non-Template & Serah Terima Akhir:**
     1. Verifikasi keberadaan `PRD.md` dan `ROADMAP.md` di *root* proyek hasil Fase 2.4 (hanya cetak jika belum ada).

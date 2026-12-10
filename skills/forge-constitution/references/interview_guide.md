@@ -31,7 +31,7 @@ Saat pertama kali menyapa developer saat `/forge-constitution` dipanggil, AI **W
 - **Aksi:** Minta developer menceritakan bisnis utama produk sedetail mungkin (atau membaca dokumen laporan/brief jika dilampirkan).
 - **Validasi AI & Pacing Bertahap (Ergonomi Baca — 0% Pengurangan Konten):**
   1. Rangkum poin bisnis inti yang Anda tangkap secara bernapas (maksimal 3 baris per paragraf + *bold* frasa kunci). Jika alur bisnis utama bercabang, sertakan **1 diagram Mermaid `flowchart LR` mini (5–7 node)** tepat di atas penjelasan.
-  2. Jika terdapat $\ge 3$ celah bisnis penting, tampilkan dulu **Peta Daftar Judul Celah (1 baris per celah)** agar gambaran besarnya terlihat utuh, lalu **bedah hanya 1–2 celah bisnis terpenting pada giliran ini** secara tuntas tanpa memangkas makna (analogi diletakkan di blockquote `>`, opsi bernomor `1A, 1B`, dan diakhiri kotak aksi `🎯 Yang Perlu Kamu Jawab Sekarang`).
+  2. Jika terdapat ≥ 3 celah bisnis penting, tampilkan dulu **Peta Daftar Judul Celah (1 baris per celah)** agar gambaran besarnya terlihat utuh, lalu **bedah hanya 1–2 celah bisnis terpenting pada giliran ini** secara tuntas tanpa memangkas makna (analogi diletakkan di blockquote `>`, opsi bernomor `1A, 1B`, dan diakhiri kotak aksi `🎯 Yang Perlu Kamu Jawab Sekarang`).
   3. Cantumkan catatan ramah: *"Kita bahas bertahap 1–2 celah per giliran biar santai dibaca dan tidak terburu-buru ya — tapi kalau kamu ingin langsung melihat semua celah sekaligus, cukup bilang **'bahas semua sekaligus'**."*
   4. Ulangi hingga seluruh celah pada Peta Daftar Judul selesai disepakati. Jangan lanjut ke Fase 1.2 sebelum seluruh celah bisnis terkunci!
 
@@ -65,7 +65,7 @@ Saat pertama kali membuka Tahap 2, AI **WAJIB** membuka dengan orientasi 4 dimen
   1. **Peta Daftar Isi 1-Baris di Atas (Wajib jika >4 opsi):** Kelompokkan judul ringkasnya ke dalam 3 zona (*Zona Inti MVP*, *Zona Pendukung*, *Zona Lanjutan*) agar mata pembaca tidak tersesat saat memindai 6–9 kartu.
   2. **Format Kartu Keputusan Vertikal Netral (Selaras *Deferred Recommendation*):**
      * Judul Kartu **WAJIB NETRAL** (DILARANG menyematkan `⭐ Rekomendasi Utama` di judul kartu agar bebas *Anchoring Bias*).
-     * *Gejala Masalah:* Realitas kendala operasional yang terjadi di lapangan (paragraf bernapas $\le 3$ baris + *bold* kata kunci).
+     * *Gejala Masalah:* Realitas kendala operasional yang terjadi di lapangan (paragraf bernapas ≤ 3 baris + *bold* kata kunci).
      * *Pilih opsi ini jika:* Kondisi nyata kapan kebutuhan ini mutlak harus diambil.
      * *Hindari opsi ini jika:* Kondisi nyata kapan kebutuhan ini sebaiknya diabaikan atau ditunda demi efisiensi rilis awal.
   3. **Dek Bawah Rekomendasi Tertunda:** Barulah di bagian bawah setelah seluruh kartu selesai dipaparkan, AI menyatakan 2–3 nomor opsi yang direkomendasikan sebagai fondasi MVP awal beserta alasannya.
@@ -78,7 +78,7 @@ Saat pertama kali membuka Tahap 2, AI **WAJIB** membuka dengan orientasi 4 dimen
 **Fase 2.2: Pemetaan Touchpoint & Inventaris Halaman (Page Inventory — Ketukan 2)**
 - **Pedagogi:** Hubungkan masalah yang dipilih di Ketukan 1 secara langsung ke titik sentuh pengguna (*touchpoint*). Mahasiswa memikirkan aplikasi dari sudut pandang halaman (*"halamannya apa saja?"*) dan tombol-tombolnya.
 - **Aksi & Pancingan Interaktif (Ketukan 2 — Ergonomi Baca Bertahap):** Berdasarkan masalah yang disepakati di Ketukan 1, AI menyajikan usulan inventaris halaman yang terbagi menjadi dua ruang lingkup (*Sisi Etalase Publik* vs *Sisi Dapur/CMS*).
-  * **Aturan Pacing Ergonomis:** Jika total halaman atau temuan audit efisiensi UX cukup banyak ($> 4$ temuan/grup berat), tampilkan **Peta Kelompok Layar 1-Baris** dulu di atas lalu bedah bertahap per sisi (*Gerbang & Etalase* dulu, baru *Dapur Operasional* di giliran berikutnya — tetap berikan opsi *"bahas semua sekaligus"*).
+  * **Aturan Pacing Ergonomis:** Jika total halaman atau temuan audit efisiensi UX cukup banyak (> 4 temuan/grup berat), tampilkan **Peta Kelompok Layar 1-Baris** dulu di atas lalu bedah bertahap per sisi (*Gerbang & Etalase* dulu, baru *Dapur Operasional* di giliran berikutnya — tetap berikan opsi *"bahas semua sekaligus"*).
   * *Sisi Etalase Publik:* Halaman apa saja yang mutlak dilewati pengunjung/publik untuk memvalidasi solusi masalah tersebut (misal: Landing Page, Galeri Prestasi, Struktur Organisasi).
   * *Sisi Dapur (CMS):* Form, tabel, atau dashboard apa yang mutlak dibutuhkan agar pengurus dapat memproduksi data tersebut tanpa membebani developer.
 - **Aturan Hard Stop:** Tunggu konfirmasi developer atas inventaris halaman sebelum membedah matriks CRUD.
@@ -210,9 +210,9 @@ Saat melangkah ke Tahap 4, AI **WAJIB** membuka dengan orientasi 4 dimensi:
   1. **Wajib di 100% Proyek — Runtime Python 3.8+ (0 `pip install`):** Seluruh skrip deterministik FORGE (`classify_blast_radius.py`, `api_linter.py`, `finish_lint.py`, `changelog_generator.py`, dll.) menggunakan *Python Standard Library* murni. Cantumkan verifikasi `python --version` dan panduan instalasi cepat (Windows: `winget install Python.Python.3.12` dengan centang *"Add Python to PATH"*; macOS: `brew install python3`) serta tegaskan **tidak perlu `pip install` apa pun**.
   2. **Wajib di 100% Proyek — Aktivasi MCP Global dari `.agents/mcp_config.example.json`:** Jelaskan tegas bahwa **Antigravity hanya memuat `mcp_config.json` dari config global `~/.gemini/config/mcp_config.json`** (atau config MCP profil aktif bila menggunakan wrapper berprofil terisolasi seperti T3 Code) dan **TIDAK memuat langsung dari folder repo proyek**. Pandu tiap anggota tim menyalin/menggabungkan entri dari `.agents/mcp_config.example.json` ke `~/.gemini/config/mcp_config.json` lalu mengisi PAT/kredensial lokal di sana (**DILARANG** mengisi token asli di dalam folder repositori Git).
   3. **Khusus Proyek Backend / REST API (`rigor_tier == "production"` — Opsional di `academic`):** OpenAPI Spec Exporter:
-     - **Laravel:** `composer require dedoc/scramble` $\rightarrow$ ekspor via `php artisan scramble:export --path=docs/api/openapi.json`
+     - **Laravel:** `composer require dedoc/scramble` → ekspor via `php artisan scramble:export --path=docs/api/openapi.json`
      - **FastAPI:** Bawaan gratis (ekspor dari `/openapi.json` ke `docs/api/openapi.json`)
-     - **NestJS:** `npm install @nestjs/swagger` $\rightarrow$ ekspor ke `docs/api/openapi.json`
+     - **NestJS:** `npm install @nestjs/swagger` → ekspor ke `docs/api/openapi.json`
      - **Express / Next.js polos:** Tanpa package tambahan (AI menyinkronkan `docs/api/openapi.json` langsung).
   4. **Khusus Proyek UI (Web / Mobile / Fullstack — Dinamis Sesuai Stack Fase 1.3 & 3.1):**
      - **Bila Stack Web UI:** Panduan **Playwright Visual Smoke** (`npm install -D @playwright/test && npx playwright install chromium`, dengan garansi *Graceful Fallback* tidak memblokir audit bila belum dipasang).
@@ -222,7 +222,7 @@ Saat melangkah ke Tahap 4, AI **WAJIB** membuka dengan orientasi 4 dimensi:
        - *Jalur Alternatif (Khusus Self-Hosted / Local Server `penpot/penpot-mcp`):* Jalankan server lokal (`npm run start:all`), arahkan `"url"` ke `http://localhost:4401/mcp`, pastikan port `4400, 4401, 4402` tidak diblokir firewall, dan izinkan *localhost access* / matikan Brave Shield bila WebSocket gagal.
      - **Opsional Khusus 1 UI Lead (1x saat Epik 0):** Catatan referensi `nextlevelbuilder/ui-ux-pro-max-skill` sebagai alat bantu opsional 1 kali bagi Ketua/UI Lead saat mengkalibrasi `.agents/rules/DESIGN.md` di Epik 0 (anggota tim lain **tidak perlu** menginstalnya setelah `DESIGN.md` di-commit ke Git).
   5. **Wajib di 100% Proyek — Catatan Literasi *Review Sub-Agent* (0 Instalasi):**
-     - Jelaskan dalam 1 paragraf singkat bahwa pada tiket berlogika/DB/API atau $\ge 4$ berkas di `/plan` & `/review`, AI akan menjalankan peninjauan terstruktur (**`production`:** *Adversarial Review 3-Lensa* — *Saboteur, New Hire, Security Auditor*; **`academic`:** *Pedagogy Review 3-Sumbu CS50* — *Correctness, Simplicity, Readability*) dengan nada ramah Kakak Senior (tanpa instalasi tambahan apa pun di laptop mahasiswa).
+     - Jelaskan dalam 1 paragraf singkat bahwa pada tiket berlogika/DB/API atau ≥ 4 berkas di `/plan` & `/review`, AI akan menjalankan peninjauan terstruktur (**`production`:** *Adversarial Review 3-Lensa* — *Saboteur, New Hire, Security Auditor*; **`academic`:** *Pedagogy Review 3-Sumbu CS50* — *Correctness, Simplicity, Readability*) dengan nada ramah Kakak Senior (tanpa instalasi tambahan apa pun di laptop mahasiswa).
 - **Pertanyaan Keputusan:** Tanyakan: *"Apakah Anda ingin saya membuatkan file `ONBOARDING.md` nantinya, yang berisi panduan copy-paste langkah demi langkah bagi tim tentang verifikasi Python 3.8+, setup LSP, MCP, serta kakas spesifik stack proyek kita untuk dieksekusi langsung di Epik 0?"*
 
 **Fase 4.5: Penguncian Komitmen (The Architect's Oath)**

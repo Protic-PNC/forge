@@ -19,11 +19,11 @@ project_name: "{{PROJECT_NAME}}"
 ## ⚡ PROACTIVE TRIGGERS (EVENT-DRIVEN INVARIANTS)
 ### Lapisan 1: Universal Process Triggers (Statis — Berlaku untuk 100% Tech Stack)
 * **WHEN mereview perubahan interface, DTO, atau kontrak fungsi yang di-export:**  
-  $\implies$ **ALWAYS** periksa seluruh berkas konsumen yang mengimpor simbol tersebut via `agent-lsp` (`find_references`)  
-  $\implies$ **BEFORE** menyatakan lolos Tier 1 (Cegah Breaking Contract & Silent Consumer Failure).
+  ⇒ **ALWAYS** periksa seluruh berkas konsumen yang mengimpor simbol tersebut via `agent-lsp` (`find_references`)  
+  ⇒ **BEFORE** menyatakan lolos Tier 1 (Cegah Breaking Contract & Silent Consumer Failure).
 * **WHEN hendak mengubah status roadmap menjadi selesai (`- [x]`):**  
-  $\implies$ **ALWAYS** buktikan bahwa Tier 0 (Fresh Evidence), Tier 1 (Lint), Tier 2 (Tests), dan Tier 3 (Build) lolos 100% tanpa kompromi  
-  $\implies$ **BEFORE** memodifikasi `ROADMAP.md` (Cegah False Sense of Completion).
+  ⇒ **ALWAYS** buktikan bahwa Tier 0 (Fresh Evidence), Tier 1 (Lint), Tier 2 (Tests), dan Tier 3 (Build) lolos 100% tanpa kompromi  
+  ⇒ **BEFORE** memodifikasi `ROADMAP.md` (Cegah False Sense of Completion).
 
 ### Lapisan 2: Stack & Domain Triggers (Dinamis Sesuai DNA Proyek)
 <!-- GENERATION_DIRECTIVE: AUDIT_PROACTIVE_TRIGGERS
@@ -51,7 +51,7 @@ sesuai tech stack di `.agents/forge_manifest.json` (format: WHEN ... => ALWAYS .
 > - **Detail Tri-Track Routing, 4 Pilar Visual Playwright, Fallback, & Pelaporan Tier 4:** `references/review_visual_gate.md` *(WAJIB dibaca saat tiket menyentuh Jalur 2 atau Jalur 3 UI).*
 <!-- TIER:PRODUCTION_START -->
 > - **Gerbang Audit OpenAPI & 3 Skrip Python REST API:** `references/review_api_checklist.md` *(WAJIB dibaca khusus proyek Backend / Fullstack yang menyentuh endpoint API).*
-> - **Adversarial Review 3-Lensa (Sub-Agent Read-Only + Translasi Mentor):** `references/adversarial_review_lens.md` *(WAJIB dijalankan secara selektif saat tiket menyentuh Risiko Medium/High — Auth, DB Mutation, API/Payment, State Kompleks, Blast Radius $\ge 4$ berkas — atau dipicu `--adversarial` untuk memecah Self-Review Trap sebelum PR).*
+> - **Adversarial Review 3-Lensa (Sub-Agent Read-Only + Translasi Mentor):** `references/adversarial_review_lens.md` *(WAJIB dijalankan secara selektif saat tiket menyentuh Risiko Medium/High — Auth, DB Mutation, API/Payment, State Kompleks, Blast Radius ≥ 4 berkas — atau dipicu `--adversarial` untuk memecah Self-Review Trap sebelum PR).*
 <!-- TIER:PRODUCTION_END -->
 <!-- TIER:ACADEMIC_START -->
 > - **Pedagogy Review 3-Sumbu CS50 (`[must-fix]`, `[simplicity]`, `[readability]`, `[praise]`):** `references/pedagogy_review_lens.md` *(WAJIB dibaca untuk meninjau ketepatan fungsi, kesederhanaan struktur tanpa over-engineering, & keterbacaan kode mahasiswa sebelum PR).*

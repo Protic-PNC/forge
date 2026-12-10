@@ -18,14 +18,14 @@ project_name: "{{PROJECT_NAME}}"
 ## ⚡ PROACTIVE TRIGGERS (EVENT-DRIVEN INVARIANTS)
 ### Lapisan 1: Universal Process Triggers (Statis — Berlaku untuk 100% Tech Stack)
 * **WHEN pengguna menginstruksikan amputasi / penghapusan fitur / refaktor destruktif:**  
-  $\implies$ **ALWAYS** minta Git Checkpoint (`git commit -am "chore: checkpoint..."`) & periksa seluruh caller via tool AST/LSP (`find_references`, `callers`)  
-  $\implies$ **BEFORE** menghapus berkas fisik secara permanen (Cegah Broken Import & Regresi Liar).
+  ⇒ **ALWAYS** minta Git Checkpoint (`git commit -am "chore: checkpoint..."`) & periksa seluruh caller via tool AST/LSP (`find_references`, `callers`)  
+  ⇒ **BEFORE** menghapus berkas fisik secara permanen (Cegah Broken Import & Regresi Liar).
 * **WHEN hendak memodifikasi berkas di luar daftar *Blast Radius* pada `/plan` atau tiket:**  
-  $\implies$ **ALWAYS** hentikan eksekusi dan konfirmasi alasan ekspansi scope kepada developer  
-  $\implies$ **BEFORE** menyentuh berkas di luar kontrak (Cegah Scope Creep & Regresi Tersembunyi).
+  ⇒ **ALWAYS** hentikan eksekusi dan konfirmasi alasan ekspansi scope kepada developer  
+  ⇒ **BEFORE** menyentuh berkas di luar kontrak (Cegah Scope Creep & Regresi Tersembunyi).
 * **WHEN menulis implementasi kode baru:**  
-  $\implies$ **ALWAYS** sajikan dalam potongan terisolasi (*chunking*) disertai *the "why"* dan arahkan ke `/review` di akhir sesi  
-  $\implies$ **BEFORE** menawarkan commit/PR (Cegah Wall of Code & Bypass Quality Gate).
+  ⇒ **ALWAYS** sajikan dalam potongan terisolasi (*chunking*) disertai *the "why"* dan arahkan ke `/review` di akhir sesi  
+  ⇒ **BEFORE** menawarkan commit/PR (Cegah Wall of Code & Bypass Quality Gate).
 
 ### Lapisan 2: Stack & Domain Triggers (Dinamis Sesuai DNA Proyek)
 <!-- GENERATION_DIRECTIVE: EXECUTE_PROACTIVE_TRIGGERS
@@ -114,7 +114,7 @@ DILARANG melemparkan blok kode raksasa tanpa penjelasan. Setiap respons `/execut
 4. **🔍 Titik Rawan & Prediksi Pertanyaan Rapat (Defense Q&A):** Titik kode rawan (misal: *race condition*, *memory leak*, *N+1 query*) + 1 pertanyaan antisipasi Tech Lead beserta solusinya.
 <!-- TIER:PRODUCTION_END -->
 <!-- TIER:ACADEMIC_START -->
-4. **🔍 Penjelasan Alur Kode untuk Presentasi / Responsi:** Ringkas alur kerja kode (Input $\rightarrow$ Validasi $\rightarrow$ Proses $\rightarrow$ Output) dalam 3–4 poin sederhana agar mahasiswa siap menjelaskannya baris demi baris saat presentasi atau tanya jawab dosen.
+4. **🔍 Penjelasan Alur Kode untuk Presentasi / Responsi:** Ringkas alur kerja kode (Input → Validasi → Proses → Output) dalam 3–4 poin sederhana agar mahasiswa siap menjelaskannya baris demi baris saat presentasi atau tanya jawab dosen.
 <!-- TIER:ACADEMIC_END -->
 5. **💻 Implementasi Kode Edukatif (Pola Chunking & Anti-Wall of Code):** DILARANG melempar ratusan baris kode utuh tanpa penjelasan. Sajikan kode dalam potongan terisolasi (*chunking*) disertai penjelasan alur eksekusi (*the "why"*). Jika developer bertanya detail logika, patuhi **Protokol 2-Ketukan**.
 6. **🚦 Penutup Wajib (Arahkan ke `/review`):** AI **DILARANG KERAS** langsung menyodorkan perintah push atau PR di akhir `/execute`. AI **WAJIB** mengarahkan langkah berikutnya untuk menjalankan `/review` terlebih dahulu guna memastikan kualitas dan keamanan arsitektur.

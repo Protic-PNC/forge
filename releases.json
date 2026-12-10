@@ -1,7 +1,40 @@
 {
   "schema_version": "1.0",
-  "latest_version": "3.6.0",
+  "latest_version": "3.7.0",
   "releases": {
+    "3.7.0": {
+      "updated_blueprints": [
+        "meta_rules.template.md",
+        "master_rules.template.md",
+        "persona_mentor.template.md",
+        "design.template.md",
+        "design-review.template.md",
+        "references/design_review_cards.md",
+        "references/dual_track_protocol.md"
+      ],
+      "summary": "Perombakan Anti-Template-Filling Capture & Anti-Compliance Autopilot v3.7.0 (100% Menjaga Aset Upstream Lossless): (1) Membedakan tegas Mode Eksekusi State-Machine (/tdd, /execute, /review, /ship, /debug) vs Mode Diskusi First-Principles (/explore, /feature-spec, /design-review) di meta_rules.template.md, serta menghapus duplikasi META-RULE di master_rules.template.md; (2) Menambahkan hukum Anti-Compliance Autopilot & Evidence-Based Artifact Critique di META_RULES.md, DESIGN.md, dan design-review.template.md agar AI dilarang menjadikan kecocokan dokumen/mockup (Penpot/DESIGN.md/PRD.md) sebagai alasan utama rekomendasi dan wajib mengkritisi cacat domain/UX serta menawarkan opsi sintesis; (3) Membubarkan cetakan kaku Kartu 2-Parameter ([Parameter Relevan 1 & 2] + Pilih/Hindari) di design_review_cards.md & dual_track_protocol.md menjadi alur Diagnosa Ketegangan Nyata -> Opsi Terbuka (+ Dorongan Sintesis Kreatif) -> Deferred Recommendation; (4) De-bloat persona_mentor.template.md (~12.6 KB -> ~4 KB) dengan melonggarkan kewajiban mikro-format simultan agar attention budget LLM terfokus ke kedalaman analisis dan tujuan belajar ZPD di profil academic."
+    },
+    "3.6.1": {
+      "updated_blueprints": [
+        "00-router.template.md",
+        "master_rules.template.md",
+        "persona_mentor.template.md",
+        "debug.template.md",
+        "design-review.template.md",
+        "execute.template.md",
+        "explore.template.md",
+        "feature-spec.template.md",
+        "plan.template.md",
+        "prototype.template.md",
+        "review.template.md",
+        "ship.template.md",
+        "references/adversarial_review_lens.md",
+        "references/pedagogy_review_lens.md",
+        "references/design_review_cards.md",
+        "references/dual_track_protocol.md"
+      ],
+      "summary": "Perbaikan Kualitas Rendering CommonMark/Unicode v3.6.1 (Anti-Inline-LaTeX Mentah di Klien Non-KaTeX & 100% Menjaga Aset Upstream Lossless): (1) Mengganti seluruh 109 kemunculan inline LaTeX pada 19 berkas Markdown FORGE (12 blueprint template, 2 referensi lensa, 4 file builder forge-constitution, dan README.md) ke karakter Unicode/CommonMark polos (→, ⇒, ≥, ≤, >) serta merapikan 3 callout [!CAUTION] menjadi format Markdown universal agar tidak tampil mentah di T3 Code, terminal, maupun editor tanpa KaTeX; (2) Menambahkan klausul CommonMark & Unicode Polos di PERSONA_MENTOR.md (Always-On) untuk mencegah AI menulis panah/operator perbandingan dengan sintaks math LaTeX; (3) Menambahkan detektor find_inline_latex() di validate_constitution.py (Error pada --blueprint-mode & Warning INLINE_LATEX_IN_RENDERED pada --target-root bila masih ada sisa di directives.* manifest proyek lama)."
+    },
     "3.6.0": {
       "updated_blueprints": [
         "master_rules.template.md",

@@ -7,7 +7,7 @@
 **Enterprise AI Constitution Scaffolder & Senior Architect Mentor**  
 *Built for Google Antigravity & Hermes Agent — crafted by [Protic PNC](https://github.com/Protic-PNC)*
 
-[![Version](https://img.shields.io/badge/version-3.6.0-0ea5e9?style=for-the-badge)](plugin.json)
+[![Version](https://img.shields.io/badge/version-3.7.0-0ea5e9?style=for-the-badge)](plugin.json)
 [![Antigravity](https://img.shields.io/badge/Google%20Antigravity-Native%20Plugin-10b981?style=for-the-badge)](https://antigravity.google/docs/plugins)
 [![Python](https://img.shields.io/badge/Python-3.8%2B%20Stdlib%20Only-f59e0b?style=for-the-badge)](#prasyarat)
 [![Protic PNC](https://img.shields.io/badge/Maintainer-Protic%20PNC-6366f1?style=for-the-badge)](https://github.com/Protic-PNC)
@@ -139,7 +139,7 @@ Ikuti **5 Tahap Wawancara Arsitek**:
 2. **Blueprint Produk & Roadmap** — mencetak `PRD.md` (berbasis *BMAD-METHOD* MIT) dan `ROADMAP.md` (berbasis *BMAD + spec-kit* MIT).
 3. **Kalibrasi Hukum & Kualitas** — standar pengujian, review, & desain.
 4. **Konfigurasi Panca Indera (MCP & LSP)** — aktivasi tool relevan sesuai stack.
-5. **Injeksi Fisik Deterministik (3 Langkah, < 1 Detik)** — menulis `.agents/forge_manifest.json` $\rightarrow$ menjalankan `render_constitution.py`, `copy_static_assets.py` (SHA-256), & `validate_constitution.py` (8-Invariant Antigravity) $\rightarrow$ mencetak `ONBOARDING.md`.
+5. **Injeksi Fisik Deterministik (3 Langkah, < 1 Detik)** — menulis `.agents/forge_manifest.json` → menjalankan `render_constitution.py`, `copy_static_assets.py` (SHA-256), & `validate_constitution.py` (8-Invariant Antigravity) → mencetak `ONBOARDING.md`.
 
 ### 2. Memperbarui Plugin & Sinkronisasi Proyek (`/forge-update`)
 Tarik versi terbaru plugin FORGE ke lokal:
@@ -157,7 +157,7 @@ Lalu di dalam repositori proyek yang sudah pernah di-*forge*, jalankan:
 Mesin **Declarative Re-render** akan:
 - Mendeteksi secara presisi hanya blueprint yang berubah di rentang rilis `releases.json`.
 - Merender ulang secara *lossless* dalam `< 1 detik` sambil **menjaga 100% utuh** `ADR_LOG`, `DDR_LOG`, `PRD.md`, `ROADMAP.md`, dan `ONBOARDING.md`.
-- Otomatis membersihkan folder skill *legacy* saat migrasi dari `v2.x` $\rightarrow$ `v3.0.0`, lalu memvalidasi ulang 8 invariant Antigravity.
+- Otomatis membersihkan folder skill *legacy* saat migrasi dari `v2.x` → `v3.0.0`, lalu memvalidasi ulang 8 invariant Antigravity.
 
 ---
 

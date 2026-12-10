@@ -14,7 +14,7 @@ Agar tidak memboroskan kuota token dan waktu mahasiswa pada tiket ringan, gerban
   2. Migrasi skema database, transaksi atomik, atau mutasi data inti.
   3. Integrasi API eksternal, webhook, pembayaran, atau perubahan kontrak `docs/api/openapi.json`.
   4. Manajemen state kompleks / sinkronisasi *concurrency*.
-  5. *Blast Radius* $\ge 4$ berkas eksisting (terdeteksi dari rencana `/plan` atau `classify_blast_radius.py` di `/review`).
+  5. *Blast Radius* ≥ 4 berkas eksisting (terdeteksi dari rencana `/plan` atau `classify_blast_radius.py` di `/review`).
 - **✅ AKTIF MANUAL** kapan saja developer menyertakan flag `--adversarial` (misal: `/plan --adversarial` atau `/review --adversarial`).
 - **⏭️ OTOMATIS BYPASS** untuk tiket kosmetik ringan (ubah teks/copy, penyesuaian padding/warna minor, dokumentasi) tanpa menyentuh logika/data.
 
@@ -66,11 +66,11 @@ Setiap lensa **WAJIB** menghasilkan minimal 1 temuan nyata **ATAU** mencatat 1 a
 
 | Level | Definisi | Dampak ke Vonis |
 | :--- | :--- | :--- |
-| **CRITICAL** | Berpotensi memicu kehilangan data, celah keamanan fatal, atau crash produksi/fitur inti. | **`BLOCK`** ($\ge 1$ Critical $\rightarrow$ Wajib revisi sebelum lanjut) |
-| **WARNING** | Berisiko bug *edge-case*, performa menurun, atau menyulitkan pemeliharaan tim. | **`CONCERNS`** (0 Critical, $\ge 2$ Warning $\rightarrow$ Perbaiki atau terima risiko sadar) |
-| **NOTE** | Perapian minor, dokumentasi, atau peluang peningkatan kecil. | **`CLEAN`** (Hanya Note $\rightarrow$ Aman lanjut) |
+| **CRITICAL** | Berpotensi memicu kehilangan data, celah keamanan fatal, atau crash produksi/fitur inti. | **`BLOCK`** (≥ 1 Critical → Wajib revisi sebelum lanjut) |
+| **WARNING** | Berisiko bug *edge-case*, performa menurun, atau menyulitkan pemeliharaan tim. | **`CONCERNS`** (0 Critical, ≥ 2 Warning → Perbaiki atau terima risiko sadar) |
+| **NOTE** | Perapian minor, dokumentasi, atau peluang peningkatan kecil. | **`CLEAN`** (Hanya Note → Aman lanjut) |
 
-- **⚖️ Aturan Promosi Otomatis (*Severity Promotion*):** Jika isu yang sama tertangkap oleh **$\ge 2$ lensa berbeda**, tingkat keparahannya otomatis **naik 1 tingkat** (`NOTE` $\rightarrow$ `WARNING`, `WARNING` $\rightarrow$ `CRITICAL`).
+- **⚖️ Aturan Promosi Otomatis (*Severity Promotion*):** Jika isu yang sama tertangkap oleh **≥ 2 lensa berbeda**, tingkat keparahannya otomatis **naik 1 tingkat** (`NOTE` → `WARNING`, `WARNING` → `CRITICAL`).
 
 ---
 
@@ -84,7 +84,7 @@ Agen utama (**Kakak Tingkat Senior** sesuai `.agents/rules/PERSONA_MENTOR.md`) *
    - Kelompokkan tegas: **Wajib Dibereskan Dulu** (`CRITICAL`), **Perlu Dipertimbangkan** (`WARNING`), dan **Catatan Ringan** (`NOTE`).
    - Cantumkan lokasi berkas/langkah nyata, 1 saran perbaikan konkret per temuan, serta **klasifikasi Smart Triage** untuk mencegah *decision fatigue*:
      - **`[DETERMINISTIC]` (Bug Objektif / Pelanggaran Kontrak — ~70–80% Temuan):** Solusinya tunggal dan absolut (misal: typo liar, Strict Mode DB nonaktif, respons JSON `[]` melanggar skema `{}` OpenAPI, guard exception yang hilang). **DILARANG di-interview** (membuat opsi alternatif palsu melanggar *Hukum Anti-Strawman*); langsung bungkus seluruh item `[DETERMINISTIC]` ke dalam **1 paket *batch fix*** siap eksekusi (`"Rapikan semua"`).
-     - **`[DECISION]` (*Trade-Off* Arsitektur / Risiko Kebijakan — ~20–30% Temuan):** Memiliki $\ge 2$ opsi industri yang sama-sama sah atau melibatkan *accepted risk* (misal: *fail-open* vs *fail-closed* saat cache rusak, *accepted breaking fix* OpenAPI, atau cakupan middleware global vs per-rute). **WAJIB** tampilkan **Mini-Decision Gate** singkat 1-ketukan per item `[DECISION]` dengan mematuhi *Netralitas Header* & *Deferred Recommendation* (definisi opsi netral dulu di atas, baru Saran Mentor di bawah).
+     - **`[DECISION]` (*Trade-Off* Arsitektur / Risiko Kebijakan — ~20–30% Temuan):** Memiliki ≥ 2 opsi industri yang sama-sama sah atau melibatkan *accepted risk* (misal: *fail-open* vs *fail-closed* saat cache rusak, *accepted breaking fix* OpenAPI, atau cakupan middleware global vs per-rute). **WAJIB** tampilkan **Mini-Decision Gate** singkat 1-ketukan per item `[DECISION]` dengan mematuhi *Netralitas Header* & *Deferred Recommendation* (definisi opsi netral dulu di atas, baru Saran Mentor di bawah).
 3. **Nada Suportif & *Hard Stop* Pemberdayaan:**
    - Jika 100% temuan bertipe `[DETERMINISTIC]`: tawarkan 1 tombol aksi cepat (*"Balas **`Rapikan semua`** untuk menambal seluruh temuan di atas, atau kabari bagian mana yang ingin kamu pegang sendiri."*).
    - Jika ada campuran `[DETERMINISTIC]` + `[DECISION]`: tawarkan 1 paket *batch fix* untuk seluruh `[DETERMINISTIC]` + pilihan singkat bernomor khusus untuk item `[DECISION]` (termasuk jalur aman `"Ikut saranmu"`).

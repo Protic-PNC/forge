@@ -110,6 +110,11 @@ LEGACY_V2_TERM_RE = re.compile(
     r"(?:DEVELOPMENT_ROADMAP\.md|(?<![A-Za-z0-9_/-])/(?:edeate|grill-me|audit)(?![A-Za-z0-9_-]))"
 )
 UNRENDERED_TIER_RE = re.compile(r"<!--\s*TIER:(?:ACADEMIC|PRODUCTION)_(?:START|END)\s*-->")
+FENCED_CODE_RE = re.compile(r"(?ms)^[ \t]*(`{3,4}|~{3,4}).*?^[ \t]*\1[ \t]*$")
+INLINE_CODE_RE = re.compile(r"`[^`\n]+`")
+INLINE_LATEX_RE = re.compile(
+    r"\$(?:\\(?:rightarrow|leftarrow|leftrightarrow|implies|iff|ge|geq|le|leq|approx|times|neq|cdot|pm|to|Rightarrow|Leftarrow)\b[^$\n]*|[<>]=?\s*\d+[^$\n]*)\$"
+)
 MCP_SECRET_PATTERNS = [
     ("GitHub Classic PAT", re.compile(r"\bghp_[A-Za-z0-9]{20,}\b")),
     ("GitHub Fine-Grained PAT", re.compile(r"\bgithub_pat_[A-Za-z0-9_]{20,}\b")),
@@ -142,6 +147,13 @@ def find_secret_leaks(text):
 def find_legacy_v2_terms(text):
     """Deteksi sisa istilah legacy v2.x (umumnya berasal dari directives.* manifest lama)."""
     return sorted(set(LEGACY_V2_TERM_RE.findall(text)))
+
+
+def find_inline_latex(text):
+    """Deteksi inline LaTeX ($...$) di luar code block / inline code agar tidak tampil mentah di klien non-KaTeX."""
+    cleaned = FENCED_CODE_RE.sub("", text)
+    cleaned = INLINE_CODE_RE.sub("", cleaned)
+    return sorted(set(INLINE_LATEX_RE.findall(cleaned)))
 
 
 def check_rule_file(path, check_placeholders=True):
@@ -189,6 +201,12 @@ def check_rule_file(path, check_placeholders=True):
                 f"LEGACY_V2_TERM_IN_RENDERED: Ditemukan istilah legacy v2.x {legacy_hits} "
                 "(perbarui teks terkait di `.agents/forge_manifest.json` -> `directives.*` ke `ROADMAP.md` / `/feature-spec` / `/design-review` / `/review`)."
             )
+        latex_hits = find_inline_latex(full_text)
+        if latex_hits:
+            warnings.append(
+                f"INLINE_LATEX_IN_RENDERED: Ditemukan sintaks inline LaTeX {latex_hits} yang tampil mentah di klien non-KaTeX "
+                "(ganti ke Unicode polos `→`, `⇒`, `≥`, `≤`, `>` di `.agents/forge_manifest.json` -> `directives.*`)."
+            )
 
     return {
         "file": path,
@@ -227,6 +245,12 @@ def check_skill_file(path, check_placeholders=True):
                 f"LEGACY_V2_TERM_IN_RENDERED: Ditemukan istilah legacy v2.x {legacy_hits} "
                 "(perbarui teks terkait di `.agents/forge_manifest.json` -> `directives.*` ke `ROADMAP.md` / `/feature-spec` / `/design-review` / `/review`)."
             )
+        latex_hits = find_inline_latex(full_text)
+        if latex_hits:
+            warnings.append(
+                f"INLINE_LATEX_IN_RENDERED: Ditemukan sintaks inline LaTeX {latex_hits} yang tampil mentah di klien non-KaTeX "
+                "(ganti ke Unicode polos `→`, `⇒`, `≥`, `≤`, `>` di `.agents/forge_manifest.json` -> `directives.*`)."
+            )
 
     return {
         "file": path,
@@ -260,7 +284,7 @@ def validate_blueprints(forge_root):
     if always_on_tokens > MAX_ALWAYS_ON_TOKENS:
         global_errors.append(f"ALWAYS_ON_BUDGET_EXCEEDED: Estimasi ~{always_on_tokens} token > batas {MAX_ALWAYS_ON_TOKENS}.")
 
-    # Cek keseimbangan tag TIER di seluruh blueprints/*.template.md
+    # Cek keseimbangan tag TIER & kebersihan CommonMark/Unicode di blueprints/*.template.md & references/*.md (non-upstream)
     for fn in sorted(os.listdir(bp_dir)):
         if not fn.endswith(".template.md"):
             continue
@@ -270,6 +294,19 @@ def validate_blueprints(forge_root):
             ends = len(re.findall(rf"<!--\s*TIER:{tname}_END\s*-->", txt))
             if starts != ends:
                 global_errors.append(f"UNBALANCED_TIER_TAG in '{fn}': TIER:{tname}_START={starts}, END={ends}.")
+        latex_hits = find_inline_latex(txt)
+        if latex_hits:
+            global_errors.append(f"INLINE_LATEX_IN_BLUEPRINT ({fn}): {latex_hits} — gunakan Unicode polos (→, ⇒, ≥, ≤, >).")
+
+    ref_dir = os.path.join(bp_dir, "references")
+    if os.path.isdir(ref_dir):
+        for fn in sorted(os.listdir(ref_dir)):
+            fp = os.path.join(ref_dir, fn)
+            if os.path.isfile(fp) and fn.endswith(".md"):
+                txt = open(fp, "r", encoding="utf-8", errors="replace").read()
+                latex_hits = find_inline_latex(txt)
+                if latex_hits:
+                    global_errors.append(f"INLINE_LATEX_IN_BLUEPRINT (references/{fn}): {latex_hits} — gunakan Unicode polos (→, ⇒, ≥, ≤, >).")
 
     total_errors = len(global_errors) + sum(len(r["errors"]) for r in results)
     return {

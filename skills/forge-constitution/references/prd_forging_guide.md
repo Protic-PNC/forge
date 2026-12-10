@@ -29,9 +29,9 @@ Sebelum mencetak `PRD.md` di **root repositori proyek** (Fase 2.4a), AI **WAJIB*
 ## 🚫 2. Batas Anti-Duplikasi & Anti-Halusinasi (Prinsip BMAD)
 
 1. **DILARANG Duplikasi ke Dokumen FORGE Lain:**
-   - Seksi `Technical Approach / Architecture` $\rightarrow$ **DELEGASIKAN** (cukup 1 baris tautan ke `.agents/rules/ARCHITECTURE.md`).
-   - Seksi `Development Roadmap / Epik` $\rightarrow$ **DELEGASIKAN** (cukup 1 baris tautan ke `ROADMAP.md`).
-   - Seksi `Visual Design System` $\rightarrow$ **DELEGASIKAN** (cukup 1 baris tautan ke `.agents/rules/DESIGN.md` khusus FE/Fullstack).
+   - Seksi `Technical Approach / Architecture` → **DELEGASIKAN** (cukup 1 baris tautan ke `.agents/rules/ARCHITECTURE.md`).
+   - Seksi `Development Roadmap / Epik` → **DELEGASIKAN** (cukup 1 baris tautan ke `ROADMAP.md`).
+   - Seksi `Visual Design System` → **DELEGASIKAN** (cukup 1 baris tautan ke `.agents/rules/DESIGN.md` khusus FE/Fullstack).
 2. **Patuhi Hukum *Drop Unused Sections* BMAD:**
    Seksi opsional enterprise di `bmad_template_prd.md` (seperti *Hardware & Deployment*, *Consumer Migration*, *SLOs*, *AI Behavior*) **WAJIB DILEWATI** jika memang tidak relevan dengan proyek mahasiswa.
 3. **Hukum Anti-Karangan BMAD:**
