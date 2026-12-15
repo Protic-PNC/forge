@@ -1,7 +1,13 @@
 {
   "schema_version": "1.0",
-  "latest_version": "3.7.1",
+  "latest_version": "3.7.2",
   "releases": {
+    "3.7.2": {
+      "updated_blueprints": [
+        "scripts/check_forge_update.py"
+      ],
+      "summary": "Notifikasi Pembaruan Otomatis Proyek Lokal via Antigravity SessionStart Hook & Local-First Checker v3.7.2 (0 ms Jaringan, 100% Offline-Ready): (1) Menambahkan `hooks.json` di root plugin FORGE dengan event `SessionStart` yang otomatis membandingkan `.agents/forge_manifest.json` proyek terhadap `<PLUGIN_ROOT>/plugin.json` global lokal 1x saat membuka sesi baru (mencakup seluruh proyek lama maupun baru tanpa mengedit file proyek, 0 tool-call AI, strict protojson `injectSteps`, dan diam `{}` pada proyek non-FORGE atau yang sudah mutakhir); (2) Meng-upgrade `check_forge_update.py --mode project-check` menjadi Local-First (`max(local_global_plugin, remote_github_24h_cache)`) agar tetap mendeteksi pembaruan FORGE lokal secara offline di `/feature-spec` & Hermes CLI."
+    },
     "3.7.1": {
       "updated_blueprints": [
         "feature-spec.template.md",

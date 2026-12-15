@@ -7,7 +7,7 @@
 **Enterprise AI Constitution Scaffolder & Senior Architect Mentor**  
 *Built for Google Antigravity & Hermes Agent — crafted by [Protic PNC](https://github.com/Protic-PNC)*
 
-[![Version](https://img.shields.io/badge/version-3.7.1-0ea5e9?style=for-the-badge)](plugin.json)
+[![Version](https://img.shields.io/badge/version-3.7.2-0ea5e9?style=for-the-badge)](plugin.json)
 [![Antigravity](https://img.shields.io/badge/Google%20Antigravity-Native%20Plugin-10b981?style=for-the-badge)](https://antigravity.google/docs/plugins)
 [![Python](https://img.shields.io/badge/Python-3.8%2B%20Stdlib%20Only-f59e0b?style=for-the-badge)](#prasyarat)
 [![Protic PNC](https://img.shields.io/badge/Maintainer-Protic%20PNC-6366f1?style=for-the-badge)](https://github.com/Protic-PNC)
@@ -142,7 +142,8 @@ Ikuti **5 Tahap Wawancara Arsitek**:
 5. **Injeksi Fisik Deterministik (3 Langkah, < 1 Detik)** — menulis `.agents/forge_manifest.json` → menjalankan `render_constitution.py`, `copy_static_assets.py` (SHA-256), & `validate_constitution.py` (8-Invariant Antigravity) → mencetak `ONBOARDING.md`.
 
 ### 2. Memperbarui Plugin & Sinkronisasi Proyek (`/forge-update`)
-- **Otomatis saat dipanggil (*Pre-Flight Sync*):** Setiap kali kamu menjalankan `/forge-constitution` atau `/forge-update` pada instalasi *Git clone*, `check_forge_update.py` otomatis menarik rilis terbaru (`git pull --ff-only origin main`, *fail-open* saat offline). Di dalam proyek, `/feature-spec` juga menjalankan pengecekan versi ringan *read-only* (cooldown 24 jam) dan menampilkan 1 baris notifikasi bila ada rilis baru.
+- **Notifikasi Otomatis Proyek Tertinggal (`SessionStart` Hook + Local-First Checker):** Saat kamu membuka percakapan baru di proyek FORGE mana pun di Antigravity / T3 Code, `hooks.json` (`SessionStart`) otomatis membandingkan `.agents/forge_manifest.json` proyek melawan `plugin.json` FORGE global lokal di laptop (`< 30 ms`, 100% offline, 0 *tool call* AI) dan mengingatkan jika `/forge-update` tersedia. Selain itu, `/feature-spec` tetap membawa *Local-First + 24h Remote Checker* untuk lintas platform termasuk Hermes CLI.
+- **Otomatis saat dipanggil (*Pre-Flight Sync*):** Setiap kali kamu menjalankan `/forge-constitution` atau `/forge-update` pada instalasi *Git clone*, `check_forge_update.py` otomatis menarik rilis terbaru (`git pull --ff-only origin main`, *fail-open* saat offline).
 - **Pembaruan Manual (bila memakai Opsi A / non-Git):**
 ```powershell
 # Antigravity CLI (Opsi A — non-Git)

@@ -1,0 +1,11 @@
+{
+  "forge-project-update-notice": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python skills/forge-constitution/scripts/check_forge_update.py --mode session-hook",
+        "timeout": 5
+      }
+    ]
+  }
+}

@@ -3,7 +3,7 @@
 check_forge_update.py
 Ringan, Fail-Open, & Pure-Stdlib Update Sync / Checker untuk FORGE (0 pip install).
 
-Dua mode operasi:
+Dua mode utama + mode hook Antigravity:
 1. --mode plugin-sync --forge-root "<FORGE_ROOT>"
    Dipakai di awal /forge-constitution & /forge-update:
    - Jika <FORGE_ROOT> adalah repositori Git yang bersih, jalankan `git pull --ff-only origin main` (timeout 5s).
@@ -13,10 +13,18 @@ Dua mode operasi:
 
 2. --mode project-check --target-root "."
    Dipakai secara read-only di Fase 0 /feature-spec pada proyek target:
-   - Menggunakan cache cooldown 24 jam di direktori temp OS (0 berkas ditulis ke repo proyek).
-   - Membandingkan `forge_version` di `.agents/forge_manifest.json` vs `plugin.json` terbaru di GitHub (timeout 2.5s).
+   - Local-First (0 ms jaringan, 100% offline): cek `plugin.json` FORGE global lokal di laptop terlebih dahulu.
+   - Remote Fallback: cache cooldown 24 jam di direktori temp OS (0 berkas ditulis ke repo proyek) terhadap GitHub.
+   - Membandingkan `forge_version` di `.agents/forge_manifest.json` vs `max(local_global, remote)`.
    - Jika tertinggal, mencetak tepat 1 baris info ringan agar user tahu `/forge-update` tersedia.
-   - Jika sudah terbaru atau offline, diam (output kosong) dan selalu keluar dengan Exit Code 0.
+   - Jika sudah terbaru atau offline tanpa pembaruan lokal, diam (output kosong) dan selalu keluar dengan Exit Code 0.
+
+3. --mode session-hook
+   Dipakai otomatis 1x saat SessionStart oleh `<PLUGIN_ROOT>/hooks.json` di Google Antigravity / T3 Code:
+   - Membaca payload JSON dari stdin (`workspacePaths` / `cwd`) & `PLUGIN_ROOT` dari environment.
+   - 100% lokal di disk (0 ms jaringan, < 30 ms total).
+   - Jika workspace memiliki `.agents/forge_manifest.json` yang tertinggal dari `<PLUGIN_ROOT>/plugin.json`,
+     mengembalikan output resmi `injectSteps` (`systemMessage`); selain itu mencetak `{}`.
 """
 
 import argparse
@@ -57,6 +65,41 @@ def read_json_safe(path):
             return json.load(f)
     except Exception:
         return None
+
+
+def discover_local_global_version(explicit_forge_root=None):
+    """Cari versi tertinggi FORGE global yang terpasang secara lokal di laptop (0 ms jaringan, 100% offline)."""
+    candidates = []
+    if explicit_forge_root:
+        candidates.append(os.path.join(os.path.abspath(explicit_forge_root), "plugin.json"))
+    env_root = os.environ.get("PLUGIN_ROOT")
+    if env_root:
+        candidates.append(os.path.join(os.path.abspath(env_root), "plugin.json"))
+
+    home = os.path.expanduser("~")
+    candidates.extend([
+        os.path.join(home, ".gemini", "config", "plugins", "forge", "plugin.json"),
+        os.path.join(home, ".gemini", "config", "plugins", "forge-constitution", "plugin.json"),
+    ])
+    local_app_data = os.environ.get("LOCALAPPDATA")
+    if local_app_data:
+        candidates.append(os.path.join(local_app_data, "hermes", "forge", "plugin.json"))
+    candidates.append(os.path.join(home, ".local", "share", "hermes", "forge", "plugin.json"))
+
+    best_ver = None
+    seen = set()
+    for p in candidates:
+        norm = os.path.normcase(os.path.abspath(p))
+        if norm in seen:
+            continue
+        seen.add(norm)
+        data = read_json_safe(p)
+        if not data:
+            continue
+        ver = str(data.get("version") or "").strip()
+        if ver and (best_ver is None or parse_semver(ver) > parse_semver(best_ver)):
+            best_ver = ver
+    return best_ver
 
 
 def fetch_remote_version(url, timeout=2.5):
@@ -163,7 +206,7 @@ def get_cache_path(target_root):
     return os.path.join(tempfile.gettempdir(), f"forge_update_check_{key}.json")
 
 
-def run_project_check(target_root, remote_url, ttl_hours=24.0, timeout=2.5):
+def run_project_check(target_root, remote_url, ttl_hours=24.0, timeout=2.5, skip_local_global=False):
     target_root = os.path.abspath(target_root)
     manifest_path = os.path.join(target_root, ".agents", "forge_manifest.json")
     manifest = read_json_safe(manifest_path)
@@ -173,7 +216,9 @@ def run_project_check(target_root, remote_url, ttl_hours=24.0, timeout=2.5):
         "mode": "project-check",
         "target_root": target_root,
         "local_version": None,
+        "local_global_version": None,
         "remote_version": None,
+        "latest_version": None,
         "cached": False,
         "status": "NO_MANIFEST",
         "message": "",
@@ -187,6 +232,11 @@ def run_project_check(target_root, remote_url, ttl_hours=24.0, timeout=2.5):
     if not local_ver:
         return result
 
+    # 1. Local-First (0 ms jaringan, bekerja 100% offline terhadap FORGE global di laptop)
+    local_global_ver = None if skip_local_global else discover_local_global_version()
+    result["local_global_version"] = local_global_ver
+
+    # 2. Remote GitHub (cooldown cache 24 jam di temp OS)
     cache_path = get_cache_path(target_root)
     now = time.time()
     remote_ver = None
@@ -198,23 +248,32 @@ def run_project_check(target_root, remote_url, ttl_hours=24.0, timeout=2.5):
                 remote_ver = str(cached["remote_version"])
                 result["cached"] = True
 
-    if remote_ver is None:
+    if remote_ver is None and remote_url:
         fetched_ver, err = fetch_remote_version(remote_url, timeout=timeout)
-        if err or not fetched_ver:
-            result["status"] = "OFFLINE_SKIPPED"
-            return result
-        remote_ver = fetched_ver
-        try:
-            with open(cache_path, "w", encoding="utf-8") as f:
-                json.dump({"checked_at": now, "remote_version": remote_ver}, f)
-        except Exception:
-            pass
+        if not err and fetched_ver:
+            remote_ver = fetched_ver
+            try:
+                with open(cache_path, "w", encoding="utf-8") as f:
+                    json.dump({"checked_at": now, "remote_version": remote_ver}, f)
+            except Exception:
+                pass
 
     result["remote_version"] = remote_ver
-    if parse_semver(remote_ver) > parse_semver(local_ver):
+
+    # Pilih versi terbaru dari max(local_global_ver, remote_ver)
+    latest_ver = local_global_ver
+    if remote_ver and (latest_ver is None or parse_semver(remote_ver) > parse_semver(latest_ver)):
+        latest_ver = remote_ver
+    result["latest_version"] = latest_ver
+
+    if latest_ver is None:
+        result["status"] = "OFFLINE_SKIPPED"
+        return result
+
+    if parse_semver(latest_ver) > parse_semver(local_ver):
         result["status"] = "UPDATE_AVAILABLE"
         result["message"] = (
-            f"ℹ️ Pembaruan FORGE tersedia: v{local_ver} → v{remote_ver}. "
+            f"ℹ️ Pembaruan FORGE tersedia: v{local_ver} → v{latest_ver}. "
             "Jalankan `/forge-update` kapan pun kamu siap menyelaraskan konstitusi proyek ini."
         )
     else:
@@ -222,25 +281,94 @@ def run_project_check(target_root, remote_url, ttl_hours=24.0, timeout=2.5):
     return result
 
 
+def run_session_hook(forge_root=None):
+    """Handler resmi Antigravity SessionStart Hook (100% lokal di disk, < 30 ms, strict protojson output)."""
+    try:
+        raw_stdin = sys.stdin.read() if not sys.stdin.isatty() else ""
+        payload = json.loads(raw_stdin) if raw_stdin.strip() else {}
+    except Exception:
+        return {}
+
+    candidates = []
+    ws_paths = payload.get("workspacePaths")
+    if isinstance(ws_paths, list):
+        candidates.extend(str(p) for p in ws_paths if p)
+    if payload.get("cwd"):
+        candidates.append(str(payload["cwd"]))
+
+    global_ver = discover_local_global_version(explicit_forge_root=forge_root)
+    if not global_ver:
+        return {}
+
+    seen = set()
+    for ws in candidates:
+        abs_ws = os.path.abspath(ws)
+        norm = os.path.normcase(abs_ws)
+        if norm in seen:
+            continue
+        seen.add(norm)
+
+        # Lewati jika workspace adalah repositori FORGE sendiri
+        ws_plugin = read_json_safe(os.path.join(abs_ws, "plugin.json"))
+        if ws_plugin and ws_plugin.get("name") == "forge-constitution":
+            continue
+
+        manifest = read_json_safe(os.path.join(abs_ws, ".agents", "forge_manifest.json"))
+        if not manifest:
+            continue
+
+        local_ver = str(manifest.get("forge_version") or "").strip()
+        if local_ver and parse_semver(global_ver) > parse_semver(local_ver):
+            notice = (
+                f"FORGE Update Notice: Konstitusi lokal proyek ini berada di v{local_ver}, "
+                f"sedangkan plugin FORGE global di laptop sudah v{global_ver}. "
+                "Selipkan tepat 1 baris info ringan di akhir respons pertamamu bahwa `/forge-update` tersedia "
+                "untuk menyelaraskan konstitusi proyek ini (jangan mengganggu atau menghentikan tugas utama pengguna)."
+            )
+            return {
+                "injectSteps": [
+                    {
+                        "systemMessage": {
+                            "systemMessage": notice
+                        }
+                    }
+                ]
+            }
+
+    return {}
+
+
 def main():
     parser = argparse.ArgumentParser(description="FORGE Lightweight Fail-Open Update Sync & Checker (Pure Stdlib).")
-    parser.add_argument("--mode", choices=["plugin-sync", "project-check"], required=True)
+    parser.add_argument("--mode", choices=["plugin-sync", "project-check", "session-hook"], required=True)
     parser.add_argument(
         "--forge-root",
         default=os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..")),
-        help="Path ke root direktori plugin FORGE (untuk --mode plugin-sync)",
+        help="Path ke root direktori plugin FORGE (untuk --mode plugin-sync / session-hook)",
     )
     parser.add_argument("--target-root", default=".", help="Path ke root proyek target (untuk --mode project-check)")
     parser.add_argument("--remote-url", default=DEFAULT_REMOTE_PLUGIN_URL, help="URL raw plugin.json remote (opsional)")
     parser.add_argument("--ttl-hours", type=float, default=24.0, help="Cooldown cache jam untuk project-check (default: 24)")
     parser.add_argument("--timeout", type=float, default=3.0, help="Timeout jaringan/git dalam detik")
+    parser.add_argument("--skip-local-global", action="store_true", help="Lewati cek plugin.json lokal (khusus pengujian remote)")
     parser.add_argument("--json", action="store_true", help="Output JSON terstruktur")
     args = parser.parse_args()
+
+    if args.mode == "session-hook":
+        out = run_session_hook(forge_root=args.forge_root)
+        print(json.dumps(out, ensure_ascii=False))
+        sys.exit(0)
 
     if args.mode == "plugin-sync":
         report = run_plugin_sync(args.forge_root, args.remote_url, timeout=max(args.timeout, 4.0))
     else:
-        report = run_project_check(args.target_root, args.remote_url, ttl_hours=args.ttl_hours, timeout=args.timeout)
+        report = run_project_check(
+            args.target_root,
+            args.remote_url,
+            ttl_hours=args.ttl_hours,
+            timeout=args.timeout,
+            skip_local_global=args.skip_local_global,
+        )
 
     if args.json:
         print(json.dumps(report, indent=2, ensure_ascii=False))
