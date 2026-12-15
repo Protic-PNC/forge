@@ -1,7 +1,14 @@
 {
   "schema_version": "1.0",
-  "latest_version": "3.7.0",
+  "latest_version": "3.7.1",
   "releases": {
+    "3.7.1": {
+      "updated_blueprints": [
+        "feature-spec.template.md",
+        "scripts/check_forge_update.py"
+      ],
+      "summary": "Penambahan Lightweight Pre-Flight Update Sync & Checker v3.7.1 (Pure Stdlib, 100% Fail-Open, 0 Pip Install): (1) Menambahkan skrip pure-stdlib `check_forge_update.py` dengan dua mode — `--mode plugin-sync` untuk Pre-Flight Sync otomatis di `/forge-constitution` & `/forge-update` (`git pull --ff-only` bila clone bersih, atau cek versi remote GitHub bila instalasi non-Git `agy plugin install`), serta `--mode project-check` yang read-only dengan cooldown cache 24 jam di direktori temp OS (0 file mengotori repo proyek); (2) Mengintegrasikan pengecekan versi ringan di Fase 0 `/feature-spec` (disalin otomatis via `copy_static_assets.py`) agar mahasiswa mendapat 1 baris info non-intrusif bila versi konstitusi proyek tertinggal, dan diam/skip otomatis saat offline; (3) Memperbarui panduan pembaruan Opsi A/B/C di README.md."
+    },
     "3.7.0": {
       "updated_blueprints": [
         "meta_rules.template.md",

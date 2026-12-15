@@ -49,6 +49,13 @@ Untuk menjaga efisiensi jendela memori dan mencegah *Lost-in-the-Middle*, materi
 
 ## 🏛️ ALUR STATE-MACHINE SCAFFOLDING 5 TAHAP
 
+### PRE-FLIGHT SYNC PLUGIN (RINGAN & FAIL-OPEN)
+Sebelum menyapa pada Fase 1.0, jalankan 1 perintah singkat (timeout 4s, otomatis dilewati aman bila offline atau working tree kotor):
+```bash
+python "<FORGE_ROOT>/skills/forge-constitution/scripts/check_forge_update.py" --mode plugin-sync --forge-root "<FORGE_ROOT>"
+```
+Jika ada pembaruan otomatis (`git pull --ff-only`) atau pemberitahuan versi baru (`agy plugin install`), sampaikan singkat 1 baris lalu lanjutkan ke Tahap 1.
+
 ### TAHAP 1: EKSTRAKSI DNA PROYEK (Level, Bisnis, & Teknologi)
 0. **Fase 1.0:** Kalibrasi Level Proyek (`academic` vs `production` — Diagnostic Gate 4 Indikator).
 1. **Fase 1.1:** Pemahaman Inti Bisnis & Analisis Celah (*Gap Analysis*).

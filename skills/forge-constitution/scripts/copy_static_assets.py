@@ -32,10 +32,11 @@ if hasattr(sys.stderr, "reconfigure"):
 # Kondisi stack: "all", "fe", "be", "db"
 # Kondisi tier: "all", "production", "academic"
 ASSET_MANIFEST = [
-    # /feature-spec references (Wajib semua proyek)
+    # /feature-spec references & scripts (Wajib semua proyek)
     ("blueprints/references/dual_track_protocol.md", ".agents/skills/project-feature-spec/references/dual_track_protocol.md", "all", "all"),
     ("blueprints/references/ticket_variants.md", ".agents/skills/project-feature-spec/references/ticket_variants.md", "all", "all"),
     ("blueprints/references/anti_patterns.md", ".agents/skills/project-feature-spec/references/anti_patterns.md", "all", "all"),
+    ("skills/forge-constitution/scripts/check_forge_update.py", ".agents/skills/project-feature-spec/scripts/check_forge_update.py", "all", "all"),
 
     # /design-review references (Wajib semua proyek)
     ("blueprints/references/design_review_cards.md", ".agents/skills/project-design-review/references/design_review_cards.md", "all", "all"),

@@ -36,6 +36,7 @@ description: >-
 | `references/dual_track_protocol.md` | `.agents/skills/project-feature-spec/references/dual_track_protocol.md` |
 | `references/ticket_variants.md` | `.agents/skills/project-feature-spec/references/ticket_variants.md` |
 | `references/anti_patterns.md` | `.agents/skills/project-feature-spec/references/anti_patterns.md` |
+| `scripts/check_forge_update.py` | `.agents/skills/project-feature-spec/scripts/check_forge_update.py` |
 | `design-review.template.md` *(alias lama: `grill-me.template.md`)* | `.agents/skills/project-design-review/SKILL.md` |
 | `references/design_review_cards.md` | `.agents/skills/project-design-review/references/design_review_cards.md` |
 | `plan.template.md` | `.agents/skills/project-plan/SKILL.md` |
@@ -69,12 +70,12 @@ description: >-
 ## 🔬 FASE 0: FAST VERSION & MANIFEST CHECK
 
 **Aksi:**
-0. **Pre-Flight Remote Sync Check (Anti-Stale Cache — Khusus Instalasi Git Clone):**
-   Jika direktori plugin Forge global (`$HOME/.gemini/config/plugins/forge` pada Antigravity atau `$LOCALAPPDATA/hermes/forge` pada Hermes) adalah repositori Git (memiliki folder `.git`), jalankan sinkronisasi hening terlebih dahulu agar cache lokal mutakhir:
+0. **Pre-Flight Remote Sync & Version Check (Anti-Stale Cache — Ringan & Fail-Open):**
+   Jalankan skrip sinkronisasi ringan berikut sebelum membandingkan versi (otomatis menjalankan `git pull --ff-only origin main` bila instalasi Git clone yang bersih, atau mengecek versi terbaru GitHub bila instalasi non-Git `agy plugin install`; otomatis *fail-open* saat offline):
    ```bash
-   git -C "<FORGE_ROOT>" pull origin main
+   python "<FORGE_ROOT>/skills/forge-constitution/scripts/check_forge_update.py" --mode plugin-sync --forge-root "<FORGE_ROOT>"
    ```
-   *(Lewati langkah ini jika Forge diinstal melalui Antigravity Marketplace tanpa folder `.git`, karena Antigravity mengelola pembaruan plugin secara otomatis).*
+   *(Jika instalasi non-Git melaporkan versi plugin global masih tertinggal dari GitHub, sampaikan 1 baris instruksi `agy plugin install https://github.com/Protic-PNC/forge` sebelum melanjutkan).*
 1. Periksa keberadaan berkas fisik `.agents/forge_manifest.json` di repositori lokal menggunakan tools pembaca file:
    - **Jika TIDAK ADA:** AI wajib menginformasikan: *"Berkas `.agents/forge_manifest.json` belum ditemukan (proyek ini di-forge sebelum versi 1.1.0). Jalankan `/forge-constitution` sekali lagi untuk menggenerasi manifest DNA resmi proyek ini."* → **STOP.**
 2. Baca `forge_version` dan `rigor_tier` (jika ada) dari `.agents/forge_manifest.json`.
