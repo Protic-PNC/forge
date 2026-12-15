@@ -1,7 +1,14 @@
 {
   "schema_version": "1.0",
-  "latest_version": "3.7.2",
+  "latest_version": "3.7.3",
   "releases": {
+    "3.7.3": {
+      "updated_blueprints": [
+        "feature-spec.template.md",
+        "scripts/check_forge_update.py"
+      ],
+      "summary": "Upgrade SessionStart Hook ke Hybrid Local + GitHub Remote 1-Hour Shared Cache v3.7.3 (Fail-Open): (1) Memperluas `check_forge_update.py --mode session-hook` agar pada proyek FORGE ikut mengecek `raw.githubusercontent.com/Protic-PNC/forge/main/plugin.json` dengan cache temp OS bersama ber-TTL 1 jam (timeout 2s fail-open, 0 jaringan untuk proyek non-FORGE & repo FORGE sendiri), sehingga proyek langsung mendeteksi rilis baru di GitHub meski plugin global di laptop belum sempat `git pull`; (2) Menurunkan default TTL cache `/feature-spec` dari 24 jam menjadi 1 jam dan berbagi cache global temp OS yang sama dengan `SessionStart` hook."
+    },
     "3.7.2": {
       "updated_blueprints": [
         "scripts/check_forge_update.py"
