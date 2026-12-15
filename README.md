@@ -5,7 +5,7 @@
 # FORGE
 
 **Enterprise AI Constitution Scaffolder & Senior Architect Mentor**  
-*Built for Google Antigravity & Hermes Agent — crafted by [Protic PNC](https://github.com/Protic-PNC)*
+*Built for Google Antigravity — crafted by [Protic PNC](https://github.com/Protic-PNC)*
 
 [![Version](https://img.shields.io/badge/version-3.7.3-0ea5e9?style=for-the-badge)](plugin.json)
 [![Antigravity](https://img.shields.io/badge/Google%20Antigravity-Native%20Plugin-10b981?style=for-the-badge)](https://antigravity.google/docs/plugins)
@@ -106,31 +106,28 @@ proyek-kamu/
 ### Prasyarat
 - **Git** & **Python 3.8+** *(100% Python Standard Library — tidak butuh `pip install` atau `venv`)*.
 
-### Opsi A — Google Antigravity CLI *(Paling Cepat — 1 Baris)*
-```bash
-agy plugin install https://github.com/Protic-PNC/forge
-```
+### Instalasi (Google Antigravity IDE / App / CLI)
 
-### Opsi B — Google Antigravity IDE / App *(Manual Clone)*
+**Windows (PowerShell):**
 ```powershell
 New-Item -ItemType Directory -Force -Path "$HOME\.gemini\config\plugins"
 git clone https://github.com/Protic-PNC/forge.git "$HOME\.gemini\config\plugins\forge"
 ```
-> Buka **Customizations → Installed** di Antigravity dan pastikan plugin **FORGE** aktif (restart IDE bila baru pertama kali *clone*).
 
-### Opsi C — Hermes Agent CLI *(Windows PowerShell)*
-```powershell
-git clone https://github.com/Protic-PNC/forge.git "$env:LOCALAPPDATA\hermes\forge"
-New-Item -ItemType Junction -Path "$env:LOCALAPPDATA\hermes\skills\forge-constitution" -Value "$env:LOCALAPPDATA\hermes\forge\skills\forge-constitution"
-New-Item -ItemType Junction -Path "$env:LOCALAPPDATA\hermes\skills\forge-update" -Value "$env:LOCALAPPDATA\hermes\forge\skills\forge-update"
+**macOS / Linux:**
+```bash
+mkdir -p "$HOME/.gemini/config/plugins"
+git clone https://github.com/Protic-PNC/forge.git "$HOME/.gemini/config/plugins/forge"
 ```
+
+> Buka **Customizations → Installed** di Antigravity dan pastikan plugin **FORGE** aktif (restart IDE bila baru pertama kali *clone*). Instalasi via `git clone` menjaga folder `.git` tetap utuh agar fitur *Pre-Flight Auto-Sync* (`git pull --ff-only`) berjalan otomatis.
 
 ---
 
 ## 🚀 Cara Menggunakan
 
 ### 1. Menempa Proyek Baru (`/forge-constitution`)
-Buka proyekmu di Antigravity atau Hermes, lalu ketik:
+Buka proyekmu di Antigravity, lalu ketik:
 ```text
 /forge-constitution
 ```
@@ -142,18 +139,15 @@ Ikuti **5 Tahap Wawancara Arsitek**:
 5. **Injeksi Fisik Deterministik (3 Langkah, < 1 Detik)** — menulis `.agents/forge_manifest.json` → menjalankan `render_constitution.py`, `copy_static_assets.py` (SHA-256), & `validate_constitution.py` (8-Invariant Antigravity) → mencetak `ONBOARDING.md`.
 
 ### 2. Memperbarui Plugin & Sinkronisasi Proyek (`/forge-update`)
-- **Notifikasi Otomatis Proyek Tertinggal (`SessionStart` Hook + Local-First & GitHub 1h Cache):** Saat kamu membuka percakapan baru di proyek FORGE mana pun di Antigravity / T3 Code, `hooks.json` (`SessionStart`) otomatis membandingkan `.agents/forge_manifest.json` proyek melawan `max(plugin.json lokal di laptop, plugin.json GitHub cache 1 jam)` (0 *tool call* AI, 0 jaringan untuk proyek non-FORGE, dan *fail-open* saat offline) lalu mengingatkan jika `/forge-update` tersedia. Selain itu, `/feature-spec` tetap membawa *Local-First + 1h Remote Checker* untuk lintas platform termasuk Hermes CLI.
-- **Otomatis saat dipanggil (*Pre-Flight Sync*):** Setiap kali kamu menjalankan `/forge-constitution` atau `/forge-update` pada instalasi *Git clone*, `check_forge_update.py` otomatis menarik rilis terbaru (`git pull --ff-only origin main`, *fail-open* saat offline).
-- **Pembaruan Manual (bila memakai Opsi A / non-Git):**
+- **Notifikasi Otomatis Proyek Tertinggal (`SessionStart` Hook + Local-First & GitHub 1h Cache):** Saat kamu membuka percakapan baru di proyek FORGE mana pun di Antigravity / T3 Code, `hooks.json` (`SessionStart`) otomatis membandingkan `.agents/forge_manifest.json` proyek melawan `max(plugin.json lokal di laptop, plugin.json GitHub cache 1 jam)` (0 *tool call* AI, 0 jaringan untuk proyek non-FORGE, dan *fail-open* saat offline) lalu mengingatkan jika `/forge-update` tersedia. Selain itu, `/feature-spec` tetap membawa *Local-First + 1h Remote Checker*.
+- **Otomatis saat dipanggil (*Pre-Flight Sync*):** Setiap kali kamu menjalankan `/forge-constitution` atau `/forge-update`, `check_forge_update.py` otomatis menarik rilis terbaru (`git pull --ff-only origin main`, *fail-open* saat offline).
+- **Pembaruan Manual (opsional):**
 ```powershell
-# Antigravity CLI (Opsi A — non-Git)
-agy plugin install https://github.com/Protic-PNC/forge
-
-# Antigravity Clone (Opsi B)
+# Windows (PowerShell)
 git -C "$HOME\.gemini\config\plugins\forge" pull --ff-only
 
-# Hermes Agent (Opsi C)
-git -C "$env:LOCALAPPDATA\hermes\forge" pull --ff-only
+# macOS / Linux
+git -C "$HOME/.gemini/config/plugins/forge" pull --ff-only
 ```
 Lalu di dalam repositori proyek yang sudah pernah di-*forge*, jalankan:
 ```text
