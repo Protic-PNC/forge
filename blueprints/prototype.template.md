@@ -47,7 +47,12 @@ Awali setiap respons di **Baris 1 (Bottom Line First)** dengan status fase aktif
    - Serap aturan warna, font, radius, dan larangan dari `.agents/rules/DESIGN.md` (🟢 Verified). *(Jika `.agents/rules/DESIGN.md` masih berupa kerangka mentah v0 karena Epik 0 terlewat, ingatkan ramah 1 baris untuk mengkalibrasinya terlebih dahulu).*
    - Rujuk `Glossary` & `Users and Journeys (UJ-N)` di **`PRD.md`** *(jika tersedia di root proyek)* agar nama layanan, label status, dan istilah peran pada copy UI 100% seragam dengan kamus bisnis proyek.
    - Ekstrak daftar **Field Data Sah**, **Tombol Aksi + Endpoint**, dan **5 State Wajib** (*Default, Loading, Empty, Error, Focus*) dari `docs/specs/issue-XX-...md`.
+<!-- TIER:PRODUCTION_START -->
    - **Ekstrak Konstanta Backend & Kontrak (`🟢 Verified`):** Jika copy layar akan menyebut angka kebijakan nyata (mis. *OTP TTL*, *cooldown* kirim ulang, limit *rate-limit*, batas ukuran/jumlah upload, *auto-cancel* timer), verifikasi angkanya langsung dari kode sumber backend atau `docs/api/openapi.json` — **DILARANG menebak angka** dari ingatan.
+<!-- TIER:PRODUCTION_END -->
+<!-- TIER:ACADEMIC_START -->
+   - **Ekstrak Konstanta Backend (`🟢 Verified`):** Jika copy layar menyebut angka aturan nyata (mis. masa berlaku OTP, batas ukuran foto, atau timer), cek langsung dari kode backend atau `PRD.md` — **DILARANG menebak angka**.
+<!-- TIER:ACADEMIC_END -->
 
 ---
 
@@ -56,7 +61,12 @@ Sebelum menyentuh kanvas, baca `references/anti_slop_design_guide.md` dan sajika
 1. **Copywriting UI Asli (0 `Lorem Ipsum`, 0 Klise AI, 0 *Copy Leak*):**
    - Teks judul, label input, tombol CTA spesifik, dan pesan *Empty/Error state* yang membumi sesuai bisnis proyek serta cocok dengan konstanta backend (`🟢 Verified`).
    - **Copy Leak Check:** DILARANG menaruh catatan teknis/implementasi di teks yang tampil pada layar pengguna (mis. `"(angka tabular)"`, `"(44x44)"`, `"gunakan Cubit"`).
+<!-- TIER:PRODUCTION_START -->
    - **Pola Baku Keamanan Auth (*Anti-Enumeration* OWASP):** Untuk alur lupa sandi/OTP, gunakan pesan netral seragam (*"Jika email terdaftar, kode OTP telah dikirim..."*) agar penyerang tidak bisa memanen daftar email terdaftar.
+<!-- TIER:PRODUCTION_END -->
+<!-- TIER:ACADEMIC_START -->
+   - **Copy Auth Jelas & Aman:** Gunakan pesan konfirmasi/error login & lupa sandi yang jelas tanpa pernah membocorkan detail teknis server atau stack trace ke pengguna.
+<!-- TIER:ACADEMIC_END -->
 2. **Struktur Layout, Viewport Target, & Pemisahan State (`Satu Frame = Satu State`):**
    - **Hukum `Satu Frame = Satu State`:** DILARANG mencampur 2 state bertentangan di 1 frame (mis. form sebelum kirim dicampur banner konfirmasi sesudah kirim). Pisahkan menjadi 2 frame terpisah yang dihubungkan interaksi klik!
    - *Bila Web / Responsive Fullstack:* Rencana susunan Desktop (`1280 × 680` / `1440 × 900`) & Mobile (`375 × 812`) yang mematuhi *Named Rules* di `DESIGN.md`.
@@ -95,7 +105,12 @@ Sebelum menyentuh kanvas, baca `references/anti_slop_design_guide.md` dan sajika
 ### FASE 4: 🛡️ THE VISUAL CONTRACT GATE & PROTOTYPE MANIFEST (SATPAM SEBELUM `/execute`)
 Saat mahasiswa menyatakan desain prototipe selesai (setelah mereka bereksperimen/mengubah-ubah kanvas), AI **WAJIB** menginspeksi kanvas akhir (`execute_code` / `export_shape` atau screenshot mahasiswa) terhadap **4 pilar** sebelum mengizinkan `/tdd` atau `/execute`:
 1. **Keselarasan Kontrak `/plan` & `DESIGN.md`:** Seluruh field, tombol aksi, 5 state wajib, palet token, & *Visual Scope Lock* (item bertag `[PROTOTYPE-ONLY]` dicatat eksplisit sebagai non-kontrak).
+<!-- TIER:PRODUCTION_START -->
 2. **Rekonsiliasi Konstanta Backend (`🟢 Verified`):** Cocokkan seluruh angka kebijakan di copy UI (TTL OTP, *cooldown*, batas upload, *rate-limit*) langsung dengan kode backend / `docs/api/openapi.json` serta pastikan 0 *Copy Leak* teknis & 0 *State Mixing* (`Satu Frame = Satu State`).
+<!-- TIER:PRODUCTION_END -->
+<!-- TIER:ACADEMIC_START -->
+2. **Rekonsiliasi Konstanta Backend (`🟢 Verified`):** Cocokkan angka aturan di copy UI langsung dengan kode backend / `PRD.md` serta pastikan 0 *Copy Leak* teknis & 0 *State Mixing* (`Satu Frame = Satu State`).
+<!-- TIER:ACADEMIC_END -->
 3. **Audit Integritas Alur Interaktif (Khusus Jalur Penpot MCP):** Verifikasi 0 CTA/tombol tanpa interaksi, 0 *dead-end* tak terhubung, dan seluruh layar dapat dijangkau dari titik mulai *Play Flow* (`missing == 0`).
 
 - **KASUS A — 100% SELARAS (`✅ VISUAL CONTRACT: PASS`):**
@@ -107,7 +122,12 @@ Saat mahasiswa menyatakan desain prototipe selesai (setelah mereka bereksperimen
   Misalnya mahasiswa menambahkan kolom input baru di Penpot yang belum ada di skema database/API, menambah tombol fitur baru, atau menghapus field wajib di `/plan`.
   ⇒ **HARD STOP! AI DILARANG KERAS MENGIZINKAN `/execute`!** Sajikan temuan deviasi dengan ramah tanpa menyalahkan, lalu berikan **2 Opsi Rekonsiliasi Netral**:
   1. **Opsi 1 — Sesuaikan Kanvas Penpot ke Kontrak `/plan`:** Hapus/simpan dulu elemen tambahan tersebut untuk tiket berikutnya agar pengerjaan tiket saat ini tetap fokus dan sesuai jadwal.
+<!-- TIER:PRODUCTION_START -->
   2. **Opsi 2 — Perbarui Kontrak Hulu (`/plan` & API/DB):** Jika elemen baru hasil eksperimen visualmu memang krusial untuk fitur ini, kita kembali sebentar ke `/plan` untuk memperbarui skema database & `docs/api/openapi.json` secara resmi sebelum mulai menulis kode di `/execute`.
+<!-- TIER:PRODUCTION_END -->
+<!-- TIER:ACADEMIC_START -->
+  2. **Opsi 2 — Perbarui Kontrak Hulu (`/plan` & API/DB):** Jika elemen baru hasil eksperimen visualmu memang krusial untuk fitur ini, kita kembali sebentar ke `/plan` untuk memperbarui skema database & catatan endpoint di Tech Spec sebelum mulai menulis kode di `/execute`.
+<!-- TIER:ACADEMIC_END -->
 
 ---
 

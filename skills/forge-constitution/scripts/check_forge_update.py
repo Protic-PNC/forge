@@ -19,12 +19,14 @@ Dua mode utama + mode hook Antigravity:
    - Jika tertinggal, mencetak tepat 1 baris info ringan agar user tahu `/forge-update` tersedia.
    - Jika sudah terbaru atau offline tanpa pembaruan lokal, diam (output kosong) dan selalu keluar dengan Exit Code 0.
 
-3. --mode session-hook
-   Dipakai otomatis 1x saat SessionStart oleh `<PLUGIN_ROOT>/hooks.json` di Google Antigravity / T3 Code:
-   - Membaca payload JSON dari stdin (`workspacePaths` / `cwd`) & `PLUGIN_ROOT` dari environment.
-   - Proyek non-FORGE langsung keluar `{}` tanpa menyentuh jaringan sama sekali.
-   - Pada proyek FORGE, membandingkan `.agents/forge_manifest.json` vs `max(plugin.json global lokal, plugin.json GitHub cache 1 jam, timeout 2s fail-open)`.
-   - Jika tertinggal, mengembalikan output resmi `injectSteps` (`systemMessage`); selain itu mencetak `{}`.
+3. --mode pre-invocation-hook (default di hooks.json) & --mode session-hook (legacy/compat)
+   Dipakai otomatis oleh `<PLUGIN_ROOT>/hooks.json` di Google Antigravity / T3 Code:
+   - `pre-invocation-hook`: berjalan pada `PreInvocation`, langsung keluar `{}` bila `invocationNum != 0`
+     (tidak pernah menyuntik di tengah tool loop), melewati non-FORGE & repo FORGE sendiri tanpa jaringan,
+     dan menggunakan stamp cooldown per proyek (default 1 jam di temp OS) agar tetap bisa mengingatkan
+     secara berkala di dalam thread panjang yang sama menggunakan dialog 1-klik `ask_question`
+     (dengan fallback Callout Banner).
+   - `session-hook`: mode kompatibilitas `SessionStart` 1x di awal sesi.
 """
 
 import argparse
@@ -288,14 +290,80 @@ def run_project_check(target_root, remote_url, ttl_hours=1.0, timeout=2.5, skip_
     return result
 
 
-def run_session_hook(forge_root=None, remote_url=DEFAULT_REMOTE_PLUGIN_URL, ttl_hours=1.0, timeout=2.0):
-    """Handler resmi Antigravity SessionStart Hook (Local-First + GitHub 1h cache, fail-open, strict protojson)."""
-    try:
-        raw_stdin = sys.stdin.read() if not sys.stdin.isatty() else ""
-        payload = json.loads(raw_stdin) if raw_stdin.strip() else {}
-    except Exception:
-        return {}
+def prompt_cooldown_path(project_abs_path):
+    norm = os.path.normcase(os.path.abspath(project_abs_path))
+    digest = hashlib.sha256(norm.encode("utf-8")).hexdigest()[:12]
+    return os.path.join(tempfile.gettempdir(), f"forge_update_prompt_{digest}.json")
 
+
+def is_prompt_in_cooldown(project_abs_path, latest_ver, cooldown_hours=1.0):
+    if cooldown_hours <= 0:
+        return False
+    data = read_json_safe(prompt_cooldown_path(project_abs_path))
+    if not data:
+        return False
+    ts = float(data.get("last_prompted_at") or 0)
+    last_ver = str(data.get("last_prompted_ver") or "").strip()
+    if not ts or not last_ver:
+        return False
+    # Jika ada rilis lebih baru daripada yang terakhir ditanyakan, lewati cooldown
+    if parse_semver(latest_ver) > parse_semver(last_ver):
+        return False
+    return (time.time() - ts) < (cooldown_hours * 3600.0)
+
+
+def write_prompt_cooldown(project_abs_path, local_ver, latest_ver):
+    path = prompt_cooldown_path(project_abs_path)
+    try:
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(
+                {
+                    "last_prompted_at": time.time(),
+                    "last_prompted_ver": latest_ver,
+                    "project_ver": local_ver,
+                },
+                f,
+            )
+    except Exception:
+        pass
+
+
+def clear_prompt_cooldown(project_abs_path):
+    path = prompt_cooldown_path(project_abs_path)
+    try:
+        if os.path.isfile(path):
+            os.remove(path)
+    except Exception:
+        pass
+
+
+def build_update_notice(local_ver, latest_ver, local_global_ver, remote_ver):
+    if remote_ver and (not local_global_ver or parse_semver(remote_ver) > parse_semver(local_global_ver)):
+        source_detail = (
+            f"rilis FORGE terbaru di GitHub sudah v{latest_ver}"
+            f"{f' (plugin lokal laptop: v{local_global_ver})' if local_global_ver else ''}"
+        )
+    else:
+        source_detail = f"plugin FORGE global di laptop sudah v{latest_ver}"
+
+    return (
+        f"FORGE Update Notice: Konstitusi lokal proyek ini berada di v{local_ver}, sedangkan {source_detail}. "
+        "INSTRUKSI WAJIB (hanya 1x pada giliran ini): "
+        "(1) Jika pesan pengguna SUDAH meminta `/forge-update`, JANGAN bertanya lagi — langsung jalankan `/forge-update`. "
+        "(2) Selain itu, SEBELUM mengeksekusi tugas utama pengguna, panggil tool `ask_question` dengan 1 pertanyaan singkat: "
+        f"\"Konstitusi FORGE proyek ini masih di v{local_ver} (tersedia v{latest_ver}). Mau selaraskan sekarang?\" "
+        "dan 2 pilihan: "
+        f"\"(Recommended) Jalankan /forge-update sekarang (v{local_ver} → v{latest_ver})\" "
+        "serta \"Lewati dulu, lanjutkan sesi ini\". "
+        "Jika pengguna memilih update, jalankan `/forge-update` lebih dulu lalu lanjutkan permintaan awal pengguna; "
+        "jika memilih lewati, langsung kerjakan permintaan awal pengguna. "
+        "(3) Fallback: jika tool `ask_question` tidak tersedia di klien ini, tampilkan Callout Banner tebal "
+        f"(`> 🔄 **Pembaruan FORGE Tersedia (v{local_ver} → v{latest_ver})** — Ketik /forge-update ...`) "
+        "di baris paling atas responsmu."
+    )
+
+
+def _collect_forge_projects(payload):
     candidates = []
     ws_paths = payload.get("workspacePaths")
     if isinstance(ws_paths, list):
@@ -303,7 +371,6 @@ def run_session_hook(forge_root=None, remote_url=DEFAULT_REMOTE_PLUGIN_URL, ttl_
     if payload.get("cwd"):
         candidates.append(str(payload["cwd"]))
 
-    # Kumpulkan dulu proyek FORGE valid agar proyek non-FORGE tidak pernah menyentuh jaringan
     forge_projects = []
     seen = set()
     for ws in candidates:
@@ -324,8 +391,34 @@ def run_session_hook(forge_root=None, remote_url=DEFAULT_REMOTE_PLUGIN_URL, ttl_
 
         local_ver = str(manifest.get("forge_version") or "").strip()
         if local_ver:
-            forge_projects.append(local_ver)
+            forge_projects.append((abs_ws, local_ver))
+    return forge_projects
 
+
+def run_pre_invocation_hook(
+    forge_root=None,
+    remote_url=DEFAULT_REMOTE_PLUGIN_URL,
+    ttl_hours=1.0,
+    timeout=2.0,
+    cooldown_hours=1.0,
+):
+    """Handler resmi Antigravity PreInvocation Hook (gate invocationNum==0 + cooldown per proyek di %TEMP%)."""
+    try:
+        raw_stdin = sys.stdin.read() if not sys.stdin.isatty() else ""
+        payload = json.loads(raw_stdin) if raw_stdin.strip() else {}
+    except Exception:
+        return {}
+
+    # Gate ketat: hanya jalankan pada panggilan model pertama di tiap giliran user (abaikan tool-loop)
+    if payload.get("invocationNum", 0) != 0:
+        return {}
+
+    # Anti-loop langsung di level skrip jika user sudah memanggil /forge-update
+    last_input = str(payload.get("lastUserInput") or "").lower()
+    if "/forge-update" in last_input:
+        return {}
+
+    forge_projects = _collect_forge_projects(payload)
     if not forge_projects:
         return {}
 
@@ -339,23 +432,55 @@ def run_session_hook(forge_root=None, remote_url=DEFAULT_REMOTE_PLUGIN_URL, ttl_
     if not latest_ver:
         return {}
 
-    for local_ver in forge_projects:
+    for abs_ws, local_ver in forge_projects:
+        if parse_semver(latest_ver) <= parse_semver(local_ver):
+            clear_prompt_cooldown(abs_ws)
+            continue
+
+        if is_prompt_in_cooldown(abs_ws, latest_ver, cooldown_hours=cooldown_hours):
+            continue
+
+        write_prompt_cooldown(abs_ws, local_ver, latest_ver)
+        notice = build_update_notice(local_ver, latest_ver, local_global_ver, remote_ver)
+        return {
+            "injectSteps": [
+                {
+                    "systemMessage": {
+                        "systemMessage": notice
+                    }
+                }
+            ],
+            "terminationBehavior": "",
+        }
+
+    return {}
+
+
+def run_session_hook(forge_root=None, remote_url=DEFAULT_REMOTE_PLUGIN_URL, ttl_hours=1.0, timeout=2.0):
+    """Handler kompatibilitas Antigravity SessionStart Hook (Local-First + GitHub 1h cache, fail-open)."""
+    try:
+        raw_stdin = sys.stdin.read() if not sys.stdin.isatty() else ""
+        payload = json.loads(raw_stdin) if raw_stdin.strip() else {}
+    except Exception:
+        return {}
+
+    forge_projects = _collect_forge_projects(payload)
+    if not forge_projects:
+        return {}
+
+    local_global_ver = discover_local_global_version(explicit_forge_root=forge_root)
+    remote_ver, _ = get_cached_remote_version(remote_url, ttl_hours=ttl_hours, timeout=timeout)
+
+    latest_ver = local_global_ver
+    if remote_ver and (latest_ver is None or parse_semver(remote_ver) > parse_semver(latest_ver)):
+        latest_ver = remote_ver
+
+    if not latest_ver:
+        return {}
+
+    for _, local_ver in forge_projects:
         if parse_semver(latest_ver) > parse_semver(local_ver):
-            if remote_ver and (not local_global_ver or parse_semver(remote_ver) > parse_semver(local_global_ver)):
-                notice = (
-                    f"FORGE Update Notice: Konstitusi lokal proyek ini berada di v{local_ver}, "
-                    f"sedangkan rilis FORGE terbaru di GitHub sudah v{latest_ver}"
-                    f"{f' (plugin lokal laptop: v{local_global_ver})' if local_global_ver else ''}. "
-                    "Selipkan tepat 1 baris info ringan di akhir respons pertamamu bahwa `/forge-update` tersedia "
-                    "(yang otomatis menarik rilis terbaru dari GitHub terlebih dahulu; jangan mengganggu tugas utama pengguna)."
-                )
-            else:
-                notice = (
-                    f"FORGE Update Notice: Konstitusi lokal proyek ini berada di v{local_ver}, "
-                    f"sedangkan plugin FORGE global di laptop sudah v{latest_ver}. "
-                    "Selipkan tepat 1 baris info ringan di akhir respons pertamamu bahwa `/forge-update` tersedia "
-                    "untuk menyelaraskan konstitusi proyek ini (jangan mengganggu atau menghentikan tugas utama pengguna)."
-                )
+            notice = build_update_notice(local_ver, latest_ver, local_global_ver, remote_ver)
             return {
                 "injectSteps": [
                     {
@@ -371,19 +496,35 @@ def run_session_hook(forge_root=None, remote_url=DEFAULT_REMOTE_PLUGIN_URL, ttl_
 
 def main():
     parser = argparse.ArgumentParser(description="FORGE Lightweight Fail-Open Update Sync & Checker (Pure Stdlib).")
-    parser.add_argument("--mode", choices=["plugin-sync", "project-check", "session-hook"], required=True)
+    parser.add_argument(
+        "--mode",
+        choices=["plugin-sync", "project-check", "session-hook", "pre-invocation-hook"],
+        required=True,
+    )
     parser.add_argument(
         "--forge-root",
         default=os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..")),
-        help="Path ke root direktori plugin FORGE (untuk --mode plugin-sync / session-hook)",
+        help="Path ke root direktori plugin FORGE (untuk --mode plugin-sync / hook)",
     )
     parser.add_argument("--target-root", default=".", help="Path ke root proyek target (untuk --mode project-check)")
     parser.add_argument("--remote-url", default=DEFAULT_REMOTE_PLUGIN_URL, help="URL raw plugin.json remote (opsional)")
     parser.add_argument("--ttl-hours", type=float, default=1.0, help="Cooldown cache jam untuk cek remote GitHub (default: 1)")
+    parser.add_argument("--cooldown-hours", type=float, default=1.0, help="Cooldown jam antar pengingat di proyek yang sama (default: 1)")
     parser.add_argument("--timeout", type=float, default=2.0, help="Timeout jaringan/git dalam detik (default: 2.0)")
     parser.add_argument("--skip-local-global", action="store_true", help="Lewati cek plugin.json lokal (khusus pengujian remote)")
     parser.add_argument("--json", action="store_true", help="Output JSON terstruktur")
     args = parser.parse_args()
+
+    if args.mode == "pre-invocation-hook":
+        out = run_pre_invocation_hook(
+            forge_root=args.forge_root,
+            remote_url=args.remote_url,
+            ttl_hours=args.ttl_hours,
+            timeout=args.timeout,
+            cooldown_hours=args.cooldown_hours,
+        )
+        print(json.dumps(out, ensure_ascii=False))
+        sys.exit(0)
 
     if args.mode == "session-hook":
         out = run_session_hook(

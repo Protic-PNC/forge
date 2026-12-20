@@ -50,7 +50,12 @@ IDE MENTAH ➔ GATEWAY 1 (Hulu: /feature-spec) ➔ TIKET LEVEL 3 (GitHub Issue) 
 
 > 📚 **REFERENSI ON-DEMAND:**
 > - Panduan Detail Track A vs B, Formula Wawancara, Kartu Vertikal, & 2-Ketukan: `references/dual_track_protocol.md`
+<!-- TIER:PRODUCTION_START -->
 > - Format Lengkap Tiket Level 3 & 3 Varian Matriks (BE / UI / Toolchain): `references/ticket_variants.md`
+<!-- TIER:PRODUCTION_END -->
+<!-- TIER:ACADEMIC_START -->
+> - Format Ringkas Feature Spec 5 Pilar Akademik (ZPD-Friendly): `references/ticket_variants_academic.md`
+<!-- TIER:ACADEMIC_END -->
 > - Daftar 16 Anti-Pattern & Penjaga Kualitas: `references/anti_patterns.md`
 
 ---
@@ -124,11 +129,17 @@ AI WAJIB BERHENTI TOTAL dan bertanya:
 ---
 
 ### FASE 6 — Sintesis 1 Tiket Level 3 & Handover Gateway 2
+<!-- TIER:PRODUCTION_START -->
 1. **Cetak Tepat 1 Tiket Level 3:**
    AI WAJIB merujuk template dan memilih varian matriks yang sesuai di `references/ticket_variants.md`:
    - Varian A: Tiket Backend / Data Mutation (Policy Matrix & Service Pattern).
    - Varian B: Tiket Frontend/Mobile UI & Komponen (UI State Matrix & Platform Rendering Boundary).
    - Varian C: Tiket Track B Toolchain / Runtime (NFR Target Matrix & Auto-Verify).
+<!-- TIER:PRODUCTION_END -->
+<!-- TIER:ACADEMIC_START -->
+1. **Cetak Tepat 1 Feature Spec Ringkas (5 Pilar Akademik):**
+   AI WAJIB merujuk template `references/ticket_variants_academic.md` (Identitas & Branch, Skenario Akses/State Dasar, Validasi & Privasi Dasar, Langkah Implementasi Datar `Route → Controller → Model` / `Screen → Provider → ApiService`, serta DoD & Poin Presentasi).
+<!-- TIER:ACADEMIC_END -->
 2. **Penutupan Gerbang Wajib (4 Langkah Berurutan):**
    - **Tawarkan Otomasi GitHub Issue:** Tawarkan pembuatan Issue via MCP GitHub (`create_issue`).
    - **Cetak / Perbarui Prasasti Epik *(WAJIB jika Split-Story > 1 tiket)*:** Ikuti 100% skema YAML frontmatter (`epic_name`, `created_at`, `status: "IN_PROGRESS"`, `milestone`) & 4 seksi wajib dari `.agents/skills/project-epic-persistence/SKILL.md` pada `docs/epics/<nama-epik>.md`, termasuk mencatat utang teknis / handoff lintas fase (mis. *cutover* SMTP/env pada fase berikutnya).

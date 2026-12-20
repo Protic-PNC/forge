@@ -110,6 +110,17 @@ LEGACY_V2_TERM_RE = re.compile(
     r"(?:DEVELOPMENT_ROADMAP\.md|(?<![A-Za-z0-9_/-])/(?:edeate|grill-me|audit)(?![A-Za-z0-9_-]))"
 )
 UNRENDERED_TIER_RE = re.compile(r"<!--\s*TIER:(?:ACADEMIC|PRODUCTION)_(?:START|END)\s*-->")
+TIER_PROD_BLOCK_RE = re.compile(r"<!--\s*TIER:PRODUCTION_START\s*-->.*?<!--\s*TIER:PRODUCTION_END\s*-->", re.DOTALL)
+TIER_ACAD_TAG_RE = re.compile(r"<!--\s*TIER:ACADEMIC_(?:START|END)\s*-->")
+ACADEMIC_BLUEPRINT_FORBIDDEN_PATTERNS = [
+    ("Enterprise Code Standards", re.compile(r"Enterprise\s+Code\s+Standards", re.IGNORECASE)),
+    ("5 Enterprise Matrix", re.compile(r"5\s+Enterprise\s+Matrix", re.IGNORECASE)),
+    ("Policy Matrix & Service Pattern", re.compile(r"Policy\s+Matrix\s*&\s*Service\s+Pattern", re.IGNORECASE)),
+    ("predikat Enterprise", re.compile(r"predikat\s+Enterprise", re.IGNORECASE)),
+    ("docs/api/openapi.json", re.compile(r"docs/api/openapi\.json", re.IGNORECASE)),
+    ("concurrency lock", re.compile(r"concurrency\s+lock", re.IGNORECASE)),
+    ("references/ticket_variants.md", re.compile(r"references/ticket_variants\.md", re.IGNORECASE)),
+]
 FENCED_CODE_RE = re.compile(r"(?ms)^[ \t]*(`{3,4}|~{3,4}).*?^[ \t]*\1[ \t]*$")
 INLINE_CODE_RE = re.compile(r"`[^`\n]+`")
 INLINE_LATEX_RE = re.compile(
@@ -297,6 +308,12 @@ def validate_blueprints(forge_root):
         latex_hits = find_inline_latex(txt)
         if latex_hits:
             global_errors.append(f"INLINE_LATEX_IN_BLUEPRINT ({fn}): {latex_hits} — gunakan Unicode polos (→, ⇒, ≥, ≤, >).")
+        acad_stripped = TIER_ACAD_TAG_RE.sub("", TIER_PROD_BLOCK_RE.sub("", txt))
+        acad_leaks = [label for label, pat in ACADEMIC_BLUEPRINT_FORBIDDEN_PATTERNS if pat.search(acad_stripped)]
+        if acad_leaks:
+            global_errors.append(
+                f"ACADEMIC_TIER_LEAK_IN_BLUEPRINT ({fn}): Ditemukan frasa khusus production {acad_leaks} setelah strip blok TIER:PRODUCTION."
+            )
 
     ref_dir = os.path.join(bp_dir, "references")
     if os.path.isdir(ref_dir):
@@ -307,6 +324,12 @@ def validate_blueprints(forge_root):
                 latex_hits = find_inline_latex(txt)
                 if latex_hits:
                     global_errors.append(f"INLINE_LATEX_IN_BLUEPRINT (references/{fn}): {latex_hits} — gunakan Unicode polos (→, ⇒, ≥, ≤, >).")
+                if fn in ("ticket_variants_academic.md", "review_handoff_package.md"):
+                    ref_leaks = [label for label, pat in ACADEMIC_BLUEPRINT_FORBIDDEN_PATTERNS if pat.search(txt)]
+                    if ref_leaks:
+                        global_errors.append(
+                            f"ACADEMIC_TIER_LEAK_IN_BLUEPRINT (references/{fn}): Ditemukan frasa khusus production {ref_leaks}."
+                        )
 
     total_errors = len(global_errors) + sum(len(r["errors"]) for r in results)
     return {
@@ -408,6 +431,7 @@ def validate_project(target_root):
 
     if rigor_tier == "academic":
         prod_only_files = [
+            ".agents/skills/project-feature-spec/references/ticket_variants.md",
             ".agents/skills/project-plan/references/adversarial_review_lens.md",
             ".agents/skills/project-review/references/adversarial_review_lens.md",
             ".agents/skills/project-review/references/review_api_checklist.md",
@@ -419,6 +443,7 @@ def validate_project(target_root):
                     f"STALE_PRODUCTION_ASSET_IN_ACADEMIC: '{rel}' masih ada di disk pada proyek 'academic' (jalankan copy_static_assets.py untuk pruning otomatis)."
                 )
         for sk_name, forbidden_ref in [
+            ("project-feature-spec", "references/ticket_variants.md"),
             ("project-plan", "adversarial_review_lens.md"),
             ("project-review", "adversarial_review_lens.md"),
             ("project-review", "review_api_checklist.md"),
@@ -430,6 +455,15 @@ def validate_project(target_root):
                     global_errors.append(
                         f"ORPHAN_PRODUCTION_REF_IN_ACADEMIC: '{sk_name}/SKILL.md' masih merujuk '{forbidden_ref}'."
                     )
+        acad_required_assets = [
+            ".agents/skills/project-feature-spec/references/ticket_variants_academic.md",
+            ".agents/skills/project-review/scripts/academic_complexity_guard.py",
+        ]
+        for rel in acad_required_assets:
+            if not os.path.isfile(os.path.join(target_root, rel)):
+                global_warnings.append(
+                    f"MISSING_ACADEMIC_ASSET: '{rel}' belum ada pada proyek 'academic' (jalankan copy_static_assets.py atau /forge-update)."
+                )
 
     total_errors = len(global_errors) + sum(len(r["errors"]) for r in results)
     return {

@@ -1,7 +1,24 @@
 {
   "schema_version": "1.0",
-  "latest_version": "3.7.3",
+  "latest_version": "3.8.0",
   "releases": {
+    "3.8.0": {
+      "updated_blueprints": [
+        "master_rules.template.md",
+        "feature-spec.template.md",
+        "plan.template.md",
+        "prototype.template.md",
+        "execute.template.md",
+        "review.template.md",
+        "references/ticket_variants_academic.md",
+        "references/review_handoff_package.md",
+        "references/anti_slop_design_guide.md",
+        "references/pedagogy_review_lens.md",
+        "scripts/academic_complexity_guard.py",
+        "scripts/check_forge_update.py"
+      ],
+      "summary": "3-Lapis Penegakan Deterministik Batas Praktis `academic` vs `production` + Upgrade PreInvocation Periodic Prompt v3.8.0 (Pure Stdlib, 100% Menjaga Aset Upstream Lossless): (1) Lapis 1 — Nol Kebocoran Template: memisahkan `references/ticket_variants_academic.md` (5 Pilar Akademik bebas Enterprise/Policy Matrix/Service Pattern/DTO/Konkurensi/Hydration Islands) vs `ticket_variants.md` (`production`), membungkus seluruh kebocoran `Enterprise`/OpenAPI/`--level jago`/Anti-Enumeration pada `master_rules`, `feature-spec`, `plan`, `prototype`, `execute`, `review_handoff_package`, dan `anti_slop_design_guide`, serta menambahkan jangkar positif struktur datar (`Route → Filter/Auth → Controller → Model`, `Screen → Provider → ApiService`, `1–3` file/fitur) pada `pedagogy_review_lens.md` & `physical_injection_spec.md`; (2) Lapis 2 — Guard Manifest & Blueprint Deterministik: memperluas `validate_manifest.py` (penegakan direktif wajib sesuai `rigor_tier` + detektor `PRODUCTION_LEAK_IN_ACADEMIC_MANIFEST` sadar klausa negasi) dan `validate_constitution.py` (self-test `ACADEMIC_TIER_LEAK_IN_BLUEPRINT` di `--blueprint-mode`, deteksi stale `ticket_variants.md`, serta `MISSING_ACADEMIC_ASSET` di `--target-root`); (3) Lapis 3 — Academic Complexity Guard Deterministik: menambahkan skrip pure-stdlib `scripts/academic_complexity_guard.py` (disalin otomatis khusus tier `academic` ke `.agents/skills/project-review/scripts/` & dipanggil wajib di `/review`) untuk memblokir pola over-engineering produksi (`FOR UPDATE`/`lockForUpdate`, `flock()`/`Cache::lock`, `RateLimitFilter`/`throttle`, `idempotency_key`, `Interface`/`Repository`/`UseCase`/`DTO` tanpa alasan) serta memberi warning file > 350 baris / nesting dalam, lengkap dengan escape hatch `forge-academic-allow`; (4) Upgrade Hook Pengingat ke `PreInvocation` Berkala (Cooldown 1 Jam per Proyek di `%TEMP%`) + Dialog 1-Klik `ask_question` di `hooks.json` & `check_forge_update.py`: di-gate ketat `invocationNum == 0` (0 injeksi di tengah tool-loop), tetap mengingatkan berulang tiap 1 jam meski pengguna bertahan di thread panjang yang sama, anti-loop saat pengguna sudah mengetik `/forge-update`, otomatis membersihkan cooldown saat sudah mutakhir, dan fallback Callout Banner di baris #1."
+    },
     "3.7.3": {
       "updated_blueprints": [
         "feature-spec.template.md",

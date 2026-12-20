@@ -15,6 +15,7 @@ Memvalidasi integritas brankas fisik `.agents/forge_manifest.json`:
 import sys
 import os
 import json
+import re
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -62,6 +63,39 @@ STRUCTURAL_DIRECTIVES = [
     'AUDIT_EVALUATION_POINTS',
     'MANDATORY_TEST_SCOPE',
 ]
+
+NEGATION_PREFIX_RE = re.compile(
+    r"\b(?:dilarang|tanpa|hindari|bebas|jangan|tidak\s+(?:perlu|memakai|menggunakan|wajib|ada)|bukan|lewati|no|avoid|forbid|without)\b",
+    re.IGNORECASE,
+)
+
+ACADEMIC_MANIFEST_LEAK_PATTERNS = [
+    ("FOR UPDATE / row locking", re.compile(r"\b(?:SELECT\s+[^\n;]{0,40}\s+FOR\s+UPDATE|FOR\s+UPDATE|lockForUpdate)\b", re.IGNORECASE)),
+    ("flock() / Cache::lock", re.compile(r"\b(?:flock\s*\(|Cache::lock|Redis::lock)\b", re.IGNORECASE)),
+    ("RateLimitFilter / rate limiter infra", re.compile(r"\b(?:RateLimitFilter|RateLimiter|ratelimit:)\b", re.IGNORECASE)),
+    ("OpenAPI scorecard / api_scorecard.py", re.compile(r"\b(?:api_scorecard(?:\.py)?|OpenAPI\s+scorecard)\b", re.IGNORECASE)),
+    ("5 Dimensi / Enterprise Code Standards", re.compile(r"\b(?:5\s+Dimensi\s+Enterprise|5\s+Enterprise\s+Matrix|Enterprise\s+Code\s+Standards)\b", re.IGNORECASE)),
+    ("Clean Architecture / Repository Pattern", re.compile(r"\b(?:Clean\s+Architecture|Hexagonal\s+Architecture|Repository\s+Pattern|CQRS|Event\s+Sourcing)\b", re.IGNORECASE)),
+]
+
+
+def find_academic_manifest_leaks(text):
+    """Deteksi kebocoran pola production berat pada manifest academic, mengabaikan klausa larangan/negasi."""
+    hits = []
+    seen = set()
+    for line in str(text).splitlines():
+        for label, pattern in ACADEMIC_MANIFEST_LEAK_PATTERNS:
+            if label in seen:
+                continue
+            for m in pattern.finditer(line):
+                prefix = line[:m.start()]
+                last_clause = re.split(r"(?:(?<!\.)\.(?!\.)\s+|;\s+)", prefix)[-1]
+                if NEGATION_PREFIX_RE.search(last_clause):
+                    continue
+                seen.add(label)
+                hits.append(label)
+                break
+    return hits
 
 
 def find_manifest(target_path=None):
@@ -116,12 +150,15 @@ def validate_manifest(manifest_path, strict_markdown=False):
             issues.append(f"Missing root key: '{key}'")
 
     rigor_tier = data.get('rigor_tier')
+    resolved_tier = None
     if rigor_tier is None or not str(rigor_tier).strip():
         warnings.append("MISSING_RIGOR_TIER: Field 'rigor_tier' ('academic' | 'production') belum ditetapkan (manifest proyek legacy <= v3.5.0). Pilih tier saat /forge-update.")
     else:
         rt = str(rigor_tier).strip().lower()
         if rt not in VALID_TIERS:
             issues.append(f"INVALID_RIGOR_TIER: '{rigor_tier}' tidak valid (wajib 'academic' atau 'production').")
+        else:
+            resolved_tier = rt
 
     # 3. Periksa DNA Keys
     dna = data.get('dna', {})
@@ -143,6 +180,30 @@ def validate_manifest(manifest_path, strict_markdown=False):
                 dval = str(directives[dk])
                 if "\n" not in dval:
                     msg = f"FLAT_PARAGRAPH_DIRECTIVE: '{dk}' tidak mengandung newline ('\\n') — gunakan Rich Markdown (heading/bullet/tabel) agar hasil render_constitution.py rapi!"
+                    if strict_markdown:
+                        issues.append(msg)
+                    else:
+                        warnings.append(msg)
+
+        # 3c. Penegakan Direktif Wajib Sesuai rigor_tier & Guard Kebocoran Production di Manifest Academic
+        if resolved_tier == 'academic' and not str(directives.get('ACADEMIC_CODE_STANDARDS', '')).strip():
+            issues.append("MISSING_TIER_DIRECTIVE: Proyek tier 'academic' wajib mengisi 'directives.ACADEMIC_CODE_STANDARDS'.")
+        elif resolved_tier == 'production' and not str(directives.get('ENTERPRISE_CODE_STANDARDS', '')).strip():
+            issues.append("MISSING_TIER_DIRECTIVE: Proyek tier 'production' wajib mengisi 'directives.ENTERPRISE_CODE_STANDARDS'.")
+
+    if resolved_tier == 'academic':
+        for section_name, section_obj in (('dna', dna), ('directives', directives)):
+            if not isinstance(section_obj, dict):
+                continue
+            for sk, sval in section_obj.items():
+                if not sval:
+                    continue
+                leaks = find_academic_manifest_leaks(sval)
+                if leaks:
+                    msg = (
+                        f"PRODUCTION_LEAK_IN_ACADEMIC_MANIFEST: '{section_name}.{sk}' pada proyek tier 'academic' "
+                        f"menyebut pola produksi berat {leaks} tanpa konteks larangan — sederhanakan atau nyatakan sebagai larangan eksplisit."
+                    )
                     if strict_markdown:
                         issues.append(msg)
                     else:

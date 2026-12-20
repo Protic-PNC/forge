@@ -80,12 +80,13 @@ Jika otorisasi Tahap 4.5 diberikan, AI bertransformasi menjadi **"Deterministic 
      5. **Dimensi UX & Stabilitas Aplikasi:** (*Graceful Degradation*, zero blank screen, stabilitas frame/layout sesuai platform, & A11y).
      Output `production` tidak menoleransi arsitektur rapuh dan memprioritaskan ketahanan sistem produksi.
   2. **Jika `rigor_tier == "academic"` — Protokol Matriks Fundamental & Keterbacaan (`ZPD Guard`):**
-     AI **WAJIB** menjaga agar `ACADEMIC_CODE_STANDARDS`, `DYNAMIC_GRILL_QUESTIONS`, dan seluruh direktif tetap **sederhana, konkret, dan berada di dalam Zone of Proximal Development (ZPD) mahasiswa semester awal**:
-     1. **KISS & Anti Over-Abstraction:** Dilarang memaksakan `Interface`, `Factory`, `Trait`, atau lapisan Service-Repository rumit jika belum ada ≥ 2 implementasi nyata; utamakan alur linear yang mudah dibaca baris demi baris.
-     2. **Validasi & Keamanan Dasar:** Validasi input kosong/format salah, cek login & kepemilikan data di server, dan jaga agar password/token tidak bocor.
-     3. **Keterbacaan Ala CS50 (`Design & Style`):** Nama variabel/fungsi deskriptif, alur datar (*early return*), bebas *magic number*, dan dapat dijelaskan mahasiswa dalam 2 menit.
-     4. **Bebas Jargon Infrastruktur Produksi:** Jangan menyuntikkan *rate limiting, cache stampede, flock(), SELECT ... FOR UPDATE, idempotency,* atau *OpenAPI scorecard* ke `directives.*` proyek `academic`.
-     5. **UX Ramah Dasar:** Tangani state loading, data kosong, dan pesan error yang mudah dimengerti pengguna.
+     AI **WAJIB** menjaga agar `ACADEMIC_CODE_STANDARDS`, `EXECUTION_HIERARCHY`, `DYNAMIC_GRILL_QUESTIONS`, dan seluruh direktif tetap **sederhana, konkret, dan berada di dalam Zone of Proximal Development (ZPD) mahasiswa semester awal**:
+     1. **Jangkar Positif Struktur Datar (Wajib Dicontohkan di Manifest):** Backend memakai alur lurus `Route → Filter/Auth → Controller → Model` (tambah helper/service hanya bila logika benar-benar panjang); Client/Mobile memakai folder datar (`models/`, `services/`, `providers/`, `screens/`, `widgets/` — mis. `Provider`/`ChangeNotifier`, bukan Clean Architecture `datasource/repository_impl/usecase/entity` belasan file).
+     2. **KISS & Anti Over-Abstraction:** Dilarang memaksakan `Interface`, `Factory`, `Trait`, `DTO`, atau lapisan Repository rumit jika belum ada ≥ 2 implementasi nyata.
+     3. **Validasi & Keamanan Dasar:** Validasi input kosong/format salah, hash password, cek login & kepemilikan data (`user_id` dari sesi server), dan jaga agar `password_hash`/token tidak bocor.
+     4. **Keterbacaan Ala CS50 (`Design & Style`):** Nama variabel/fungsi deskriptif, alur datar (*early return*), bebas *magic number*, dan dapat dijelaskan mahasiswa dalam ≤ 2 menit.
+     5. **Bebas Jargon Infrastruktur Produksi:** DILARANG menyuntikkan `SELECT FOR UPDATE`, `flock()`, `Cache::lock`, *rate limiting*, *idempotency*, *Clean Architecture*, atau *OpenAPI scorecard* ke `dna.*` maupun `directives.*` proyek `academic` (akan dicegat otomatis oleh `validate_manifest.py`!).
+     6. **UX Ramah Dasar:** Tangani state loading, data kosong, dan pesan error yang mudah dimengerti pengguna.
 
 - **Protokol Kedisiplinan Ideasi Level 3 (The `/feature-spec` Golden Standard):**
   Saat menyuntikkan atau mengeksekusi `/feature-spec`, AI **WAJIB MUTLAK** mematuhi hukum integritas hulu berikut:

@@ -34,7 +34,8 @@ description: >-
 | `git_workflow.template.md` | `.agents/rules/GIT_WORKFLOW.md` |
 | `feature-spec.template.md` *(alias lama: `edeate.template.md`)* | `.agents/skills/project-feature-spec/SKILL.md` |
 | `references/dual_track_protocol.md` | `.agents/skills/project-feature-spec/references/dual_track_protocol.md` |
-| `references/ticket_variants.md` | `.agents/skills/project-feature-spec/references/ticket_variants.md` |
+| `references/ticket_variants.md` | `.agents/skills/project-feature-spec/references/ticket_variants.md` *(Khusus `production`)* |
+| `references/ticket_variants_academic.md` | `.agents/skills/project-feature-spec/references/ticket_variants_academic.md` *(Khusus `academic`)* |
 | `references/anti_patterns.md` | `.agents/skills/project-feature-spec/references/anti_patterns.md` |
 | `scripts/check_forge_update.py` | `.agents/skills/project-feature-spec/scripts/check_forge_update.py` |
 | `design-review.template.md` *(alias lama: `grill-me.template.md`)* | `.agents/skills/project-design-review/SKILL.md` |
@@ -56,6 +57,7 @@ description: >-
 | `references/review_visual_gate.md` | `.agents/skills/project-review/references/review_visual_gate.md` *(Khusus Proyek FE/Fullstack)* |
 | `references/review_api_checklist.md` | `.agents/skills/project-review/references/review_api_checklist.md` *(Khusus Proyek BE/Fullstack)* |
 | `scripts/classify_blast_radius.py` | `.agents/skills/project-review/scripts/classify_blast_radius.py` |
+| `scripts/academic_complexity_guard.py` | `.agents/skills/project-review/scripts/academic_complexity_guard.py` *(Khusus `academic`)* |
 | `scripts/api_linter.py` | `.agents/skills/project-review/scripts/api_linter.py` *(Khusus Proyek BE/Fullstack)* |
 | `scripts/breaking_change_detector.py` | `.agents/skills/project-review/scripts/breaking_change_detector.py` *(Khusus Proyek BE/Fullstack)* |
 | `scripts/api_scorecard.py` | `.agents/skills/project-review/scripts/api_scorecard.py` *(Khusus Proyek BE/Fullstack)* |

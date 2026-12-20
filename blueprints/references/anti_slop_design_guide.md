@@ -23,7 +23,7 @@
 * ❌ **DILARANG — Teks Palsu & CTA Malas:** `Lorem Ipsum`, `Contoh Judul`, `John Doe`, atau label tombol generik seperti `Submit` / `Klik di Sini` / `Click Here`.
 * ❌ **DILARANG — *Copy Leak* Teknis & *State Mixing*:** Membocorkan catatan implementasi ke teks layar pengguna (mis. `"(angka tabular)"`, `"(44x44)"`, `"BLoC state"`) atau mencampur 2 state bertentangan (*sebelum kirim* vs *sesudah kirim*) di 1 layar yang sama.
 * ✅ **WAJIB — Konkret, Membumi, & CTA Aksi Spesifik:** Sebutkan manfaat/angka/konteks nyata pengguna yang cocok dengan konstanta backend (`🟢 Verified`), misal: *"Pesan via WhatsApp"*, *"Simpan Perubahan Jadwal"*, *"Kode berlaku 10 menit"*.
-* ✅ **WAJIB — Pola Baku Copy Keamanan Auth (*Anti-Enumeration* OWASP):** Pada layar lupa kata sandi/OTP, gunakan kalimat netral seragam (*"Jika email terdaftar, kode OTP 6 digit telah dikirim. Cek kotak masuk atau folder spam."*) — jangan pernah membedakan pesan antara email terdaftar vs tidak terdaftar karena kalimat netral tersebut adalah perisai anti-*account enumeration*.
+* ✅ **WAJIB — Pola Copy Auth Aman:** Pada profil `production`, gunakan kalimat netral seragam *Anti-Enumeration* (*"Jika email terdaftar, kode OTP 6 digit telah dikirim..."*) agar penyerang tidak bisa memanen daftar email terdaftar. Pada profil `academic`, pastikan pesan error/konfirmasi auth tetap jelas dan tidak membocorkan detail teknis server.
 
 ---
 

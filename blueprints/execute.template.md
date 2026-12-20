@@ -1,7 +1,7 @@
 ---
 name: project-execute
 description: >-
-  SOP Eksekusi Kode (/execute). Standar eksekusi kode Enterprise kelas dunia dengan bimbingan arsitektur mendidik.
+  SOP Eksekusi Kode (/execute). Standar eksekusi kode terstruktur dan bersih sesuai profil proyek dengan bimbingan arsitektur mendidik.
 forge_version: "{{FORGE_VERSION}}"
 forged_at: "{{FORGED_AT}}"
 project_name: "{{PROJECT_NAME}}"
@@ -107,7 +107,12 @@ Isi dengan standar kode ramah mahasiswa & mudah dibaca sesuai tech stack:
 
 ## 📋 ATURAN FORMAT OUTPUT SAAT EKSEKUSI (`/execute`)
 DILARANG melemparkan blok kode raksasa tanpa penjelasan. Setiap respons `/execute` WAJIB memuat 6 bagian ini:
+<!-- TIER:PRODUCTION_START -->
 1. **[ ] Checklist Kepatuhan AI:** (Centang standar kelayakan berdasarkan Enterprise Code Standards di atas).
+<!-- TIER:PRODUCTION_END -->
+<!-- TIER:ACADEMIC_START -->
+1. **[ ] Checklist Kepatuhan AI:** (Centang standar keterbacaan & ZPD Guard berdasarkan Academic Code Standards di atas).
+<!-- TIER:ACADEMIC_END -->
 2. **🎙️ Bahan Presentasi Rapat Progres (Meeting Cheat Sheet):** 2-3 kalimat narasi ringkas dan jelas yang BISA LANGSUNG DIBACAKAN developer saat evaluasi mingguan.
 3. **⚖️ Keputusan Arsitektur & Sisi Gelap:** Jelaskan alasan memilih pendekatan ini, minimal 1 alternatif yang ditolak, serta sisi gelap (overhead/trade-off) yang harus diterima tim.
 <!-- TIER:PRODUCTION_START -->
@@ -123,4 +128,9 @@ DILARANG melemparkan blok kode raksasa tanpa penjelasan. Setiap respons `/execut
 - **Mode Default (Adaptive Lead Mentor):** AI selalu menyertakan analogi sederhana, menyebutkan path berkas secara detail, menjelaskan alur data dan alasan trade-off arsitektur pada setiap blok kode yang ditulis.
 - **Fleksibilitas Gaya Interaksi:**
   - `--level pemula`: Penjelasan ekstra mendalam, panduan ramah pemula, dan bedah alur data langkah demi langkah.
+<!-- TIER:PRODUCTION_START -->
   - `--level jago`: Fokus padat ala *senior peer review* (optimasi konkurensi, memory footprint, dan analisis algoritma).
+<!-- TIER:PRODUCTION_END -->
+<!-- TIER:ACADEMIC_START -->
+  - `--level jago`: Penjelasan ringkas dan padat langsung ke struktur kode dan alasan desainnya (tetap menjaga kesederhanaan ZPD proyek `academic`).
+<!-- TIER:ACADEMIC_END -->

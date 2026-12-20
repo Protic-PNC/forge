@@ -1,6 +1,6 @@
 ---
 trigger: always_on
-description: "Always-on engineering constitution (HOW) for {{PROJECT_NAME}}: Two-Gateway pipeline discipline, Four-Tier Quality Gate, Anti-Visual Blindness protocol, 5 Enterprise Matrix standards, MCP policy, and Level 3 GitHub Issue standard."
+description: "Always-on engineering constitution (HOW) for {{PROJECT_NAME}}: Two-Gateway pipeline discipline, Four-Tier Quality Gate, Anti-Visual Blindness protocol, scale-adaptive code quality standards, MCP policy, and GitHub Issue standard."
 ---
 <!-- forge_meta: version="{{FORGE_VERSION}}" forged_at="{{FORGED_AT}}" project="{{PROJECT_NAME}}" -->
 # MASTER RULES: {{PROJECT_NAME}}

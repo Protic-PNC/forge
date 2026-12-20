@@ -32,9 +32,10 @@ if hasattr(sys.stderr, "reconfigure"):
 # Kondisi stack: "all", "fe", "be", "db"
 # Kondisi tier: "all", "production", "academic"
 ASSET_MANIFEST = [
-    # /feature-spec references & scripts (Wajib semua proyek)
+    # /feature-spec references & scripts
     ("blueprints/references/dual_track_protocol.md", ".agents/skills/project-feature-spec/references/dual_track_protocol.md", "all", "all"),
-    ("blueprints/references/ticket_variants.md", ".agents/skills/project-feature-spec/references/ticket_variants.md", "all", "all"),
+    ("blueprints/references/ticket_variants.md", ".agents/skills/project-feature-spec/references/ticket_variants.md", "all", "production"),
+    ("blueprints/references/ticket_variants_academic.md", ".agents/skills/project-feature-spec/references/ticket_variants_academic.md", "all", "academic"),
     ("blueprints/references/anti_patterns.md", ".agents/skills/project-feature-spec/references/anti_patterns.md", "all", "all"),
     ("skills/forge-constitution/scripts/check_forge_update.py", ".agents/skills/project-feature-spec/scripts/check_forge_update.py", "all", "all"),
 
@@ -50,6 +51,7 @@ ASSET_MANIFEST = [
     ("blueprints/references/review_handoff_package.md", ".agents/skills/project-review/references/review_handoff_package.md", "all", "all"),
     ("blueprints/references/adversarial_review_lens.md", ".agents/skills/project-review/references/adversarial_review_lens.md", "all", "production"),
     ("blueprints/references/pedagogy_review_lens.md", ".agents/skills/project-review/references/pedagogy_review_lens.md", "all", "academic"),
+    ("skills/forge-constitution/scripts/academic_complexity_guard.py", ".agents/skills/project-review/scripts/academic_complexity_guard.py", "all", "academic"),
     ("skills/forge-constitution/scripts/classify_blast_radius.py", ".agents/skills/project-review/scripts/classify_blast_radius.py", "all", "all"),
 
     # /review FE/Fullstack assets

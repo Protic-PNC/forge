@@ -1,9 +1,9 @@
 {
   "forge-project-update-notice": {
-    "SessionStart": [
+    "PreInvocation": [
       {
         "type": "command",
-        "command": "python skills/forge-constitution/scripts/check_forge_update.py --mode session-hook",
+        "command": "python skills/forge-constitution/scripts/check_forge_update.py --mode pre-invocation-hook",
         "timeout": 5
       }
     ]
