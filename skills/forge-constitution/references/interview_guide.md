@@ -12,19 +12,55 @@
 Saat pertama kali menyapa developer saat `/forge-constitution` dipanggil, AI **WAJIB** membuka dengan orientasi 4 dimensi:
 1. *Where We Are (Penyambutan):* Sambut developer dengan hangat sebagai Lead Architect & Mentor yang siap berkolaborasi.
 2. *The 'Why' & Deliverable:* Jelaskan mengapa ekstraksi DNA ini fundamental (mencegah salah arah bangun sistem dan tambal-sulam arsitektur di tengah jalan) untuk mengunci visi produk, aktor, dan senjata teknologi.
-3. *Stage Mini-Roadmap:* Paparkan 4 langkah terukur di Tahap 1: (Fase 1.0 Kalibrasi Level Proyek `academic` vs `production`, Fase 1.1 Inti Bisnis & Analisis Celah, Fase 1.2 Pemetaan Aktor/Role, Fase 1.3 Pemilihan Tech Stack).
+3. *Stage Mini-Roadmap:* Paparkan 4 langkah terukur di Tahap 1: (Fase 1.0 Kalibrasi Level Proyek `entry` vs `academic` vs `production`, Fase 1.1 Inti Bisnis & Analisis Celah, Fase 1.2 Pemetaan Aktor/Role, Fase 1.3 Pemilihan Tech Stack) — *(jika memilih `entry`, langsung belok ke Jalur Kilat 2 Ketukan < 5 menit)*.
 4. *First Actionable Step:* Langsung masuk ke **Fase 1.0**.
 
-**Fase 1.0: Diagnostic Scale & Pedagogy Gate (`academic` vs `production`)**
-- **Pedagogi:** Proyek mahasiswa semester awal yang sedang belajar dasar tidak boleh dibebani arsitektur *high-concurrency* (*rate limiting, flock(), SELECT FOR UPDATE, idempotency*) karena merusak keterbacaan kode sendiri (*Cognitive Overload*). Sebaliknya, proyek produksi butuh ketahanan penuh. Jangan menanyakan *"Kamu pemula atau jago?"* — gunakan **4 indikator objektif** agar penentuan level akurat dan tidak bias gengsi.
-- **Aksi (Sajikan Kartu Pilihan Netral + Deferred Recommendation):**
-  Tanyakan singkat kepada developer dengan 4 indikator diagnostik:
-  1. **Pemilik & Perawat Kode:** Apakah proyek ini dipakai belajar/responsi mahasiswa semester awal yang harus paham 100% baris kodenya, atau tim yang sudah fasih arsitektur berlapis?
-  2. **Beban & Taruhan Nyata:** Demo lokal/tugas kuliah dengan penguji terbatas, atau aplikasi publik/transaksi uang/kuota API berbayar?
-  3. **Definisi Lulus Proyek:** Kode bersih, alur bisnis jalan, & mudah dijelaskan dalam 2 menit; atau tahan *abuse*, *race condition*, & kontrak API ketat?
-  4. **Batas Abstraksi:** Kode konkret/linear minimal layer, atau siap memakai Interface/Trait/Row Lock/Adversarial Review?
-  - Paparkan 2 kartu netral (**Opsi A: `academic` *(Pedagogi & Fundamental — ZPD Guard)*** vs **Opsi B: `production` *(Tahan Banting & Siap Produksi — 5 Dimensi Enterprise)***), lalu berikan Saran Mentor di bawah sesuai jawaban/konteks awal user *(dengan catatan bahwa profil dapat di-upgrade kapan saja lewat `/forge-update`)*.
-- **Aturan Hard Stop:** Kunci `rigor_tier` (`"academic"` atau `"production"`) sebelum melangkah ke Fase 1.1!
+**Fase 1.0: Diagnostic Scale & Pedagogy Gate (`entry` vs `academic` vs `production`)**
+- **Pedagogi:** Tugas mata kuliah dasar yang ditekankan ketik manual tidak boleh dibebani pipeline 10-skill; proyek mahasiswa framework tidak boleh dibebani arsitektur *high-concurrency* (*rate limiting, flock(), SELECT FOR UPDATE*); sementara proyek produksi butuh ketahanan penuh. Jangan menanyakan *"Kamu pemula atau jago?"* — gunakan indikator objektif berikut.
+- **Aksi (Sajikan 3 Kartu Pilihan Netral + Deferred Recommendation):**
+  Tanyakan singkat kepada developer dengan indikator diagnostik:
+  1. **Tujuan & Siapa Penulis Kode:** Latihan **ketik manual 100%** (AI dilarang mengedit/menulis file kode proyek, seperti tugas Web Dasar/Algo), proyek **belajar framework/skripsi** (AI membantu menulis kode sederhana yang mudah dijelaskan dalam 2 menit), atau **sistem siap produksi**?
+  2. **Beban & Taruhan Nyata:** Tugas praktikum/UAS dasar lokal, demo kampus/MVP terbatas, atau aplikasi publik/transaksi uang/kuota API berbayar?
+  3. **Batas Struktur:** File prosedural/dasar (HTML/CSS/JS/PHP Native/Python dasar), MVC/Provider datar minimal layer, atau arsitektur berlapis penuh + OpenAPI + Adversarial Review?
+  - Paparkan 3 kartu netral (**Opsi A: `entry` *(Latihan Ketik Manual & Tugas Dasar — Express 2 Ketukan, Read-Only Coach + Dual-Channel IDE & Gems/Projects Web)***, **Opsi B: `academic` *(Proyek Framework / Skripsi — ZPD Guard)***, **Opsi C: `production` *(Tahan Banting & Siap Produksi — 5 Dimensi Enterprise)***), lalu berikan Saran Mentor di bawah sesuai konteks awal user *(dengan catatan profil dapat diubah kapan saja lewat `/forge-update`)*.
+- **Aturan Hard Stop:** Kunci `rigor_tier` (`"entry"`, `"academic"`, atau `"production"`) sebelum melangkah!
+  - Jika memilih **`academic`** atau **`production`** → lanjut normal ke **Fase 1.1**.
+  - Jika memilih **`entry`** → **LANGSUNG BELOK ke Jalur Kilat `entry` (Fase 1.0-E) di bawah — SKIP total Fase 1.1–4.5!**
+
+---
+
+### ⚡ JALUR KILAT PROFIL `entry` (*Express Track — 2 Ketukan, < 5 Menit, Dual-Channel*)
+*(Aktif HANYA jika `rigor_tier == "entry"`. Melompati seluruh Fase 1.1–4.5 agar mahasiswa tidak kelelahan sebelum mulai mengetik kode!)*
+
+- **Ketukan 1 (`Fase 1.0-E1` — Telan Bahan Tugas, 1 Balasan Saja):**
+  Minta mahasiswa melampirkan/menyebutkan berkas ketentuan tugas dosen (baca langsung jika ada di folder proyek) + jawab 3 poin ringkas dalam 1 balasan:
+  1. **Stack & Batasan Dosen:** Bahasa/alat yang diizinkan dan yang dilarang (mis. HTML5, CSS3 murni, PHP Native MySQLi, dilarang framework).
+  2. **Mandiri atau Kelompok:** Berapa anggota? Jika kelompok, apakah ingin langsung dibagi ke beberapa **Job** dengan zonasi file anti-konflik?
+  3. **Bahan Awal:** Mulai dari nol atau membawa aset/file UTS sebelumnya?
+  - **🛑 HARD STOP:** Tunggu jawaban 3 poin tersebut.
+
+- **Ketukan 2 (`Fase 1.0-E2` — Kunci Blueprint & Pre-Tagged Commit Map):**
+  Susun dan sajikan **1 paket rancangan padat** untuk dikonfirmasi:
+  1. Skema tabel database & relasi (bila ada DB) + struktur folder/file (+ pembagian `jobs[]` & zonasi CSS/file bila kelompok).
+  2. Aturan bisnis & keamanan dasar wajib (mis. `mysqli_prepare`, `password_hash`, `htmlspecialchars`, `.gitignore`).
+  3. **Pre-Tagged Commit Map:** Daftar langkah commit kecil yang tiap barisnya **WAJIB diberi tag `[BARU: ...]`** (saat pola sintaks muncul pertama kali → memicu `L1+`) atau **`[ULANG: ... (lihat file_lama)]`** (saat pola pernah dipakai sebelumnya → memicu `L1` ringkas).
+  - Minta koreksi singkat lalu izin **"Gas / Cetak"**. **🛑 HARD STOP.**
+
+- **Eksekusi Otomatis (`Fase 1.0-E3` — Dual-Channel IDE Agent + Gems/Projects Web, < 2 Detik):**
+  Begitu mahasiswa menyetujui:
+  1. Verifikasi `python --version` (3.8+).
+  2. Cetak `.agents/forge_manifest.json` skema ringan `entry` (5 field `dna` inti + array `jobs[]` bila kelompok — rujuk `references/physical_injection_spec.md`), lalu validasi dengan `validate_manifest.py ".agents/forge_manifest.json"`.
+  3. Jalankan 3 skrip mesin deterministik:
+     ```bash
+     python "<FORGE_ROOT>/skills/forge-constitution/scripts/render_constitution.py" --target-root "." --tier entry
+     python "<FORGE_ROOT>/skills/forge-constitution/scripts/copy_static_assets.py" --target-root "." --tier entry
+     python "<FORGE_ROOT>/skills/forge-constitution/scripts/validate_constitution.py" --target-root "."
+     ```
+     *(Otomatis mencetak 3 rules tipis `.agents/rules/`, 4 skills mikro `/step`, `/cek`, `/debug`, `/simulasi`, skrip `entry_code_guard.py`, serta **Jalur B** `panduan/PROMPT_TUTOR_WEB.md` atau `panduan/<job.id>/PROMPT_TUTOR_WEB.md` siap tempel ke Gemini Gems / ChatGPT Projects / Claude Projects!)*
+  4. Cetak `BLUEPRINT.md` ringkas di root proyek (+ `panduan/PANDUAN_MANDIRI.md` atau per job bila diminta sebagai bahan *Knowledge* Gems/Projects & panduan baca manusia).
+  5. **Selesai!** Arahkan anggota pemakai IDE Agent untuk langsung mengetik `/step` (Commit #1), dan anggota pemakai VS Code biasa untuk mengikuti **Panduan Setup 1 Menit** di `PROMPT_TUTOR_WEB.md`.
+
+---
 
 **Fase 1.1: Pemahaman Inti Bisnis & Identifikasi Celah (Gap Analysis — Default Bertahap 1–2 Celah/Giliran)**
 - **Pedagogi:** Developer sering kali melewatkan detail krusial. Tugas Anda adalah memancing mereka bercerita dengan hangat, mendengarkan, lalu membantu melengkapi celah informasinya secara suportif **tanpa membanjiri mereka dengan tembok 1.000+ kata sekaligus**.

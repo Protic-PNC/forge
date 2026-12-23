@@ -19,7 +19,7 @@ Jika otorisasi Tahap 4.5 diberikan, AI bertransformasi menjadi **"Deterministic 
   Format wajib `.agents/forge_manifest.json`:
   ```json
   {
-    "forge_version": "3.6.0",
+    "forge_version": "3.9.0",
     "forged_at": "YYYY-MM-DD",
     "project_name": "{{PROJECT_NAME}}",
     "rigor_tier": "academic | production",
@@ -87,6 +87,39 @@ Jika otorisasi Tahap 4.5 diberikan, AI bertransformasi menjadi **"Deterministic 
      4. **Keterbacaan Ala CS50 (`Design & Style`):** Nama variabel/fungsi deskriptif, alur datar (*early return*), bebas *magic number*, dan dapat dijelaskan mahasiswa dalam ≤ 2 menit.
      5. **Bebas Jargon Infrastruktur Produksi:** DILARANG menyuntikkan `SELECT FOR UPDATE`, `flock()`, `Cache::lock`, *rate limiting*, *idempotency*, *Clean Architecture*, atau *OpenAPI scorecard* ke `dna.*` maupun `directives.*` proyek `academic` (akan dicegat otomatis oleh `validate_manifest.py`!).
      6. **UX Ramah Dasar:** Tangani state loading, data kosong, dan pesan error yang mudah dimengerti pengguna.
+
+  3. **Jika `rigor_tier == "entry"` — Skema Ringan Dual-Channel (*Guided Manual-Typing*):**
+     Proyek `entry` **TIDAK** membutuhkan 12 DNA enterprise maupun 14 `directives`. Cukup isi 5 field `dna` inti + array opsional `jobs[]` (jika dikerjakan kelompok agar `render_constitution.py` otomatis mencetak `panduan/<job.id>/PROMPT_TUTOR_WEB.md` untuk teman yang memakai Gemini Gems / ChatGPT Projects / Claude Projects):
+     ```json
+     {
+       "forge_version": "3.9.0",
+       "forged_at": "YYYY-MM-DD",
+       "project_name": "{{PROJECT_NAME}}",
+       "rigor_tier": "entry",
+       "dna": {
+         "TASK_SUMMARY": "...",
+         "ALLOWED_STACK_AND_LIMITS": "...",
+         "DB_AND_FILE_CONTRACT": "...",
+         "BUSINESS_RULES_AND_SECURITY": "...",
+         "PRE_TAGGED_COMMIT_MAP": "- Commit #1 (...): [BARU: ...]\n- Commit #2 (...): [ULANG: ... (lihat ...)]"
+       },
+       "jobs": [
+         {
+           "id": "job-1-fondasi",
+           "title": "Job 1 — Fondasi DB & Transaksi",
+           "owned_files": "...",
+           "rules_summary": "...",
+           "commit_map": "- Commit #1 (...): [BARU: ...]"
+         }
+       ]
+     }
+     ```
+     Lalu jalankan 3 skrip deterministik dengan `--tier entry` (tanpa perlu `--profile` atau `.agents/mcp_config.example.json` / `ONBOARDING.md`):
+     ```bash
+     python "<FORGE_ROOT>/skills/forge-constitution/scripts/render_constitution.py" --target-root "." --tier entry
+     python "<FORGE_ROOT>/skills/forge-constitution/scripts/copy_static_assets.py" --target-root "." --tier entry
+     python "<FORGE_ROOT>/skills/forge-constitution/scripts/validate_constitution.py" --target-root "."
+     ```
 
 - **Protokol Kedisiplinan Ideasi Level 3 (The `/feature-spec` Golden Standard):**
   Saat menyuntikkan atau mengeksekusi `/feature-spec`, AI **WAJIB MUTLAK** mematuhi hukum integritas hulu berikut:

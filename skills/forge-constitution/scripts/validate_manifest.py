@@ -23,7 +23,22 @@ if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 REQUIRED_ROOT_KEYS = ['forge_version', 'project_name', 'dna', 'directives']
-VALID_TIERS = ('academic', 'production')
+ENTRY_REQUIRED_ROOT_KEYS = ['forge_version', 'project_name', 'rigor_tier', 'dna']
+VALID_TIERS = ('entry', 'academic', 'production')
+
+REQUIRED_ENTRY_DNA_KEYS = [
+    'TASK_SUMMARY',
+    'ALLOWED_STACK_AND_LIMITS',
+    'DB_AND_FILE_CONTRACT',
+    'BUSINESS_RULES_AND_SECURITY',
+    'PRE_TAGGED_COMMIT_MAP',
+]
+
+ENTRY_CORE_CONSTITUTION_FILES = [
+    '00-router.md',
+    'MENTOR_ENTRY.md',
+    'PROJECT_CONTRACT.md',
+]
 
 REQUIRED_DNA_KEYS = [
     'BUSINESS_DOMAIN_SUMMARY',
@@ -145,51 +160,69 @@ def validate_manifest(manifest_path, strict_markdown=False):
         }
 
     # 2. Periksa Root Keys & rigor_tier
-    for key in REQUIRED_ROOT_KEYS:
-        if key not in data:
-            issues.append(f"Missing root key: '{key}'")
-
     rigor_tier = data.get('rigor_tier')
     resolved_tier = None
     if rigor_tier is None or not str(rigor_tier).strip():
-        warnings.append("MISSING_RIGOR_TIER: Field 'rigor_tier' ('academic' | 'production') belum ditetapkan (manifest proyek legacy <= v3.5.0). Pilih tier saat /forge-update.")
+        warnings.append("MISSING_RIGOR_TIER: Field 'rigor_tier' ('entry' | 'academic' | 'production') belum ditetapkan (manifest proyek legacy <= v3.5.0). Pilih tier saat /forge-update.")
     else:
         rt = str(rigor_tier).strip().lower()
         if rt not in VALID_TIERS:
-            issues.append(f"INVALID_RIGOR_TIER: '{rigor_tier}' tidak valid (wajib 'academic' atau 'production').")
+            issues.append(f"INVALID_RIGOR_TIER: '{rigor_tier}' tidak valid (wajib 'entry', 'academic', atau 'production').")
         else:
             resolved_tier = rt
+
+    root_keys_to_check = ENTRY_REQUIRED_ROOT_KEYS if resolved_tier == 'entry' else REQUIRED_ROOT_KEYS
+    for key in root_keys_to_check:
+        if key not in data:
+            issues.append(f"Missing root key: '{key}'")
 
     # 3. Periksa DNA Keys
     dna = data.get('dna', {})
     if not isinstance(dna, dict):
         issues.append("'dna' field harus berupa object/dictionary")
     else:
-        for k in REQUIRED_DNA_KEYS:
+        dna_keys_to_check = REQUIRED_ENTRY_DNA_KEYS if resolved_tier == 'entry' else REQUIRED_DNA_KEYS
+        for k in dna_keys_to_check:
             val = dna.get(k, '')
             if not val or not str(val).strip():
                 issues.append(f"Missing or empty DNA key: '{k}'")
 
-    # 3b. Rich-Markdown Guard pada Directives (mencegah paragraf datar saat render_constitution.py)
-    directives = data.get('directives', {})
-    if not isinstance(directives, dict):
-        issues.append("'directives' field harus berupa object/dictionary")
-    else:
-        for dk in STRUCTURAL_DIRECTIVES:
-            if dk in directives and str(directives[dk]).strip():
-                dval = str(directives[dk])
-                if "\n" not in dval:
-                    msg = f"FLAT_PARAGRAPH_DIRECTIVE: '{dk}' tidak mengandung newline ('\\n') — gunakan Rich Markdown (heading/bullet/tabel) agar hasil render_constitution.py rapi!"
-                    if strict_markdown:
-                        issues.append(msg)
-                    else:
-                        warnings.append(msg)
+    # 3a. Validasi khusus jobs[] pada manifest entry (opsional untuk proyek kelompok)
+    if resolved_tier == 'entry' and 'jobs' in data and data['jobs'] is not None:
+        jobs = data['jobs']
+        if not isinstance(jobs, list):
+            issues.append("'jobs' field pada manifest 'entry' harus berupa list/array")
+        else:
+            for idx, job in enumerate(jobs, start=1):
+                if not isinstance(job, dict):
+                    issues.append(f"Entry jobs[{idx}] harus berupa object/dictionary")
+                    continue
+                if not str(job.get('id') or '').strip():
+                    issues.append(f"Entry jobs[{idx}] wajib memiliki key 'id' non-kosong")
+                if not str(job.get('title') or '').strip():
+                    issues.append(f"Entry jobs[{idx}] wajib memiliki key 'title' non-kosong")
 
-        # 3c. Penegakan Direktif Wajib Sesuai rigor_tier & Guard Kebocoran Production di Manifest Academic
-        if resolved_tier == 'academic' and not str(directives.get('ACADEMIC_CODE_STANDARDS', '')).strip():
-            issues.append("MISSING_TIER_DIRECTIVE: Proyek tier 'academic' wajib mengisi 'directives.ACADEMIC_CODE_STANDARDS'.")
-        elif resolved_tier == 'production' and not str(directives.get('ENTERPRISE_CODE_STANDARDS', '')).strip():
-            issues.append("MISSING_TIER_DIRECTIVE: Proyek tier 'production' wajib mengisi 'directives.ENTERPRISE_CODE_STANDARDS'.")
+    # 3b. Rich-Markdown Guard pada Directives (untuk academic/production; opsional di entry)
+    directives = data.get('directives', {})
+    if resolved_tier != 'entry':
+        if not isinstance(directives, dict):
+            issues.append("'directives' field harus berupa object/dictionary")
+        else:
+            for dk in STRUCTURAL_DIRECTIVES:
+                if dk in directives and str(directives[dk]).strip():
+                    dval = str(directives[dk])
+                    if "\n" not in dval:
+                        msg = f"FLAT_PARAGRAPH_DIRECTIVE: '{dk}' tidak mengandung newline ('\\n') — gunakan Rich Markdown (heading/bullet/tabel) agar hasil render_constitution.py rapi!"
+                        if strict_markdown:
+                            issues.append(msg)
+                        else:
+                            warnings.append(msg)
+
+            # 3c. Penegakan Direktif Wajib Sesuai rigor_tier & Guard Kebocoran Production di Manifest Academic
+            if resolved_tier == 'academic' and not str(directives.get('ACADEMIC_CODE_STANDARDS', '')).strip():
+                issues.append("MISSING_TIER_DIRECTIVE: Proyek tier 'academic' wajib mengisi 'directives.ACADEMIC_CODE_STANDARDS'.")
+            elif resolved_tier == 'production' and not str(directives.get('ENTERPRISE_CODE_STANDARDS', '')).strip():
+                issues.append("MISSING_TIER_DIRECTIVE: Proyek tier 'production' wajib mengisi 'directives.ENTERPRISE_CODE_STANDARDS'.")
 
     if resolved_tier == 'academic':
         for section_name, section_obj in (('dna', dna), ('directives', directives)):
@@ -216,8 +249,9 @@ def validate_manifest(manifest_path, strict_markdown=False):
 
     existing_rules = []
     missing_rules = []
+    expected_rule_files = ENTRY_CORE_CONSTITUTION_FILES if resolved_tier == 'entry' else CORE_CONSTITUTION_FILES
     if os.path.isdir(rules_dir):
-        for rule_file in CORE_CONSTITUTION_FILES:
+        for rule_file in expected_rule_files:
             full_path = os.path.join(rules_dir, rule_file)
             if os.path.isfile(full_path):
                 existing_rules.append(rule_file)

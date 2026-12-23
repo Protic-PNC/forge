@@ -1,7 +1,21 @@
 {
   "schema_version": "1.0",
-  "latest_version": "3.8.0",
+  "latest_version": "3.9.0",
   "releases": {
+    "3.9.0": {
+      "updated_blueprints": [
+        "entry/00-router.template.md",
+        "entry/mentor_entry.template.md",
+        "entry/project_contract.template.md",
+        "entry/step.template.md",
+        "entry/cek.template.md",
+        "entry/debug.template.md",
+        "entry/simulasi.template.md",
+        "entry/prompt_tutor_web.template.md",
+        "scripts/entry_code_guard.py"
+      ],
+      "summary": "Peluncuran Profil `entry` (*Guided Manual-Typing*, Dual-Channel: IDE Agent + Gems/Projects Web Tutor) v3.9.0 (Pure Stdlib, 0 Sentuhan ke 18 Blueprint `academic`/`production`, 100% Menjaga Aset Upstream Lossless): (1) Jalur Kilat `/forge-constitution` Khusus `entry` (2 Ketukan, < 5 Menit) di `interview_guide.md` & `physical_injection_spec.md` — melompati Fase 1.1–4.5 berat, memakai manifest ringan 5 field `dna` + opsional `jobs[]` per anggota kelompok; (2) 8 Template Terisolasi di `blueprints/entry/`: 3 rules tipis (`00-router`, `MENTOR_ENTRY` dengan Hukum Besi Read-Only Coach 0% Edit Kode + Tangga Bantuan 1-Tangga-per-Respons `L1+`/`L1`/`L2`/`L3` berpagar anti-dikte, & `PROJECT_CONTRACT`), 4 skills mikro (`/step`, `/cek`, `/debug`, `/simulasi`), serta generator Jalur B `prompt_tutor_web.template.md` siap tempel ke Gemini Gems / ChatGPT Projects / Claude Projects lengkap dengan Panduan Setup 1 Menit; (3) Skrip Read-Only Pure-Stdlib `entry_code_guard.py`: syntax checker otomatis (`php -l`, `node --check`, Python `compile()`), guard keamanan dasar level pemula (SQLi raw `$_POST`/`$_GET`, secret key, plaintext password, raw echo), dan `--scan-patterns` untuk memori faktual Adaptive Fading (`[BARU]` → `L1+` vs `[ULANG]` → `L1`); (4) Pembaruan `render_constitution.py`, `copy_static_assets.py`, `validate_manifest.py`, & `validate_constitution.py` mendukung 3 tier (`entry` | `academic` | `production`) dengan auto-pruning bersih saat berpindah tier."
+    },
     "3.8.0": {
       "updated_blueprints": [
         "master_rules.template.md",

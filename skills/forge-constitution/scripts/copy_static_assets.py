@@ -75,7 +75,11 @@ ASSET_MANIFEST = [
     ("skills/forge-constitution/scripts/state_matrix_checker.py", ".agents/skills/project-prototype/scripts/state_matrix_checker.py", "fe", "all"),
 ]
 
-VALID_TIERS = ("academic", "production")
+ENTRY_ASSET_MANIFEST = [
+    ("skills/forge-constitution/scripts/entry_code_guard.py", ".agents/skills/entry-cek/scripts/entry_code_guard.py", "all", "entry"),
+]
+
+VALID_TIERS = ("entry", "academic", "production")
 
 
 def sha256_file(path):
@@ -124,6 +128,43 @@ def copy_assets(forge_root, target_root, profile, has_db, dry_run=False, cli_tie
     results = []
     pruned = []
     errors = []
+
+    if tier == "entry":
+        for src_rel, dst_rel, tag, tier_tag in ENTRY_ASSET_MANIFEST:
+            src = os.path.join(forge_root, src_rel)
+            dst = os.path.join(target_root, dst_rel)
+            if not os.path.isfile(src):
+                errors.append(f"SOURCE_NOT_FOUND: {src}")
+                continue
+            src_hash = sha256_file(src)
+            if dry_run:
+                results.append({"file": dst_rel, "status": "DRY_RUN", "sha256": src_hash[:16]})
+                continue
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copy2(src, dst)
+            dst_hash = sha256_file(dst)
+            if src_hash != dst_hash:
+                errors.append(f"SHA256_MISMATCH: {dst_rel}")
+            else:
+                results.append({"file": dst_rel, "status": "SHA256_VERIFIED", "bytes": os.path.getsize(dst), "sha256": dst_hash[:16]})
+
+        # Bersihkan seluruh aset academic/production bila ada (mis. saat berpindah ke tier entry)
+        for _, dst_rel, _, _ in ASSET_MANIFEST:
+            dst = os.path.join(target_root, dst_rel)
+            if os.path.isfile(dst):
+                if not dry_run:
+                    os.remove(dst)
+                pruned.append(dst_rel)
+
+        return {"ok": len(errors) == 0, "profile": profile, "tier": tier, "copied": len(results), "results": results, "pruned": pruned, "errors": errors}
+
+    # Bersihkan aset khusus entry jika beralih ke academic/production
+    for _, dst_rel, _, _ in ENTRY_ASSET_MANIFEST:
+        dst = os.path.join(target_root, dst_rel)
+        if os.path.isfile(dst):
+            if not dry_run:
+                os.remove(dst)
+            pruned.append(dst_rel)
 
     for src_rel, dst_rel, tag, tier_tag in ASSET_MANIFEST:
         dst = os.path.join(target_root, dst_rel)
@@ -183,10 +224,10 @@ def main():
     parser.add_argument("--forge-root", default=os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..")),
                         help="Path ke root direktori repositori FORGE global")
     parser.add_argument("--target-root", required=True, help="Path ke root direktori proyek target")
-    parser.add_argument("--profile", choices=["fe", "be", "fullstack", "minimal"], required=True,
-                        help="Profil stack proyek: fe (Frontend statis), be (Pure Backend), fullstack, atau minimal")
+    parser.add_argument("--profile", choices=["fe", "be", "fullstack", "minimal"], default="minimal",
+                        help="Profil stack proyek: fe (Frontend statis), be (Pure Backend), fullstack, atau minimal (default: minimal)")
     parser.add_argument("--tier", choices=list(VALID_TIERS), default=None,
-                        help="Tier kompleksitas konstitusi: academic atau production (default: baca forge_manifest.json)")
+                        help="Tier kompleksitas konstitusi: entry, academic, atau production (default: baca forge_manifest.json)")
     parser.add_argument("--has-db", action="store_true", help="Paksa salin checklist DB (otomatis aktif pada be/fullstack)")
     parser.add_argument("--dry-run", action="store_true", help="Pratinjau daftar file yang akan disalin tanpa menulis ke disk")
     parser.add_argument("--json", action="store_true", help="Output dalam format JSON")
