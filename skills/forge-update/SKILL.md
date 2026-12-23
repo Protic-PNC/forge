@@ -16,8 +16,46 @@ description: >-
 > 2. **Targeted Invalidation (Hemat Token 85%+):** AI HANYA merender berkas blueprint yang terdaftar di rentang `releases` dalam `releases.json` Forge global menggunakan `--only`.
 > 3. **Deterministic Python Engine (`render_constitution.py` + `copy_static_assets.py` + `validate_constitution.py`):** Seluruh penulisan ulang berkas blueprint, preservasi zona kustom (`ADR_LOG`/`DDR_LOG`), dan penyalinan aset statis SHA-256 dieksekusi oleh mesin Python dalam `< 1 detik` (**0% *summarization bias*, 0× mengetik `"lanjut"` berpuluh kali!**). AI **DILARANG** mengetik ulang blueprint secara manual via `write_file`. Biarkan Git yang menyajikan diff!
 >
-> 🛑 **HARD STOP MACRO:** Di setiap akhir respons Anda (setiap kali selesai merender 1 fase/aksi), Anda WAJIB mencetak persis kalimat ini:
+> 🛑 **HARD STOP MACRO (Khusus Mode Interaktif di Root Conversation):** Di setiap akhir fase mode interaktif, Anda WAJIB mencetak persis kalimat ini:
 > `[TUGAS AI BERHENTI DI SINI. DILARANG MERENDER FASE SELANJUTNYA SEBELUM ADA BALASAN USER]`
+
+---
+
+## 🚀 FAST-PATH DEFAULT: MODE SIDE-QUEST (SUBAGENT TERISOLASI — ANTI-KOTOR ROOT CONVERSATION)
+
+Setiap kali `/forge-update` dipanggil (baik secara manual oleh pengguna maupun melalui klik dialog `ask_question` dari hook `PreInvocation`), **jika lingkungan ini menyediakan tool subagent (`invoke_subagent`) dan pengguna tidak secara eksplisit meminta `--interactive` / `--here`**, AI di percakapan utama **WAJIB langsung mendelegasikannya ke 1 subagent *Side Quest*** agar log pembaruan tidak mengotori *context window* percakapan utama!
+
+### A. Tugas AI di Percakapan Utama (*Parent / Root Conversation*)
+1. Luncurkan 1 subagent via `invoke_subagent`:
+   - `TypeName`: `"self"`
+   - `Workspace`: `"inherit"` *(agar langsung menyinkronkan `.agents/` pada workspace proyek saat ini)*
+   - `Role`: `"FORGE Update Runner"`
+   - `Prompt`: Instruksikan subagent menjalankan **Prosedur Side-Quest (Bagian B di bawah)** pada root proyek ini (teruskan argumen `--force` bila pengguna memintanya) dan mengembalikan ringkasan akhir maks. 4 baris.
+2. Setelah subagent selesai:
+   - Jika status **`UPDATED`** atau **`UP_TO_DATE`**: tampilkan tepat 2–4 baris ringkasan (versi lama → baru, status validasi, & saran `git diff` bila ingin meninjau), lalu lanjutkan percakapan utama tanpa bising.
+   - Jika status **`NEEDS_INTERACTIVE`**: baru jalankan alur interaktif Fase 0–4 di bawah sesuai alasan yang dilaporkan subagent.
+
+### B. Prosedur di Dalam Subagent (*Non-Interaktif + 3 Safety Gate*)
+*(Subagent tidak menjalankan HARD STOP dialog ke user; seluruh langkah berjalan deterministik dalam 1 sesi isolasi.)*
+1. **Pre-Flight Sync Plugin Global:**
+   ```bash
+   python "<FORGE_ROOT>/skills/forge-constitution/scripts/check_forge_update.py" --mode plugin-sync --forge-root "<FORGE_ROOT>"
+   ```
+2. **Cek Manifest & Versi:** Baca `.agents/forge_manifest.json` lokal dan `plugin.json` + `releases.json` global.
+   - Jika `forge_manifest.json` tidak ada → kembalikan `NEEDS_INTERACTIVE: MANIFEST_NOT_FOUND`.
+   - Jika `local_version == global_version` dan bukan `--force` → kembalikan `UP_TO_DATE (v<ver>)`.
+3. **3 Safety Gate Wajib (Fail-Closed sebelum Menulis Disk):**
+   - **Gate 1 (`rigor_tier` Terisi):** Jika field `rigor_tier` belum ada (proyek legacy `<= v3.5.0`) → **STOP tanpa menulis**, kembalikan `NEEDS_INTERACTIVE: MISSING_RIGOR_TIER`.
+   - **Gate 2 (`.agents/` Bersih di Git):** Jalankan `git status --porcelain -- .agents/`. Jika ada modifikasi *uncommitted* pada `.agents/` dan pengguna tidak memberi `--force` → **STOP tanpa menulis**, kembalikan `NEEDS_INTERACTIVE: DIRTY_AGENTS_DIR` (minta commit/stash `.agents/` dulu).
+   - **Gate 3 (`dry-run` Lulus 0 Field Kurang):** Tentukan `<PROFILE>` (`fe`/`be`/`fullstack`/`minimal`, diabaikan pada `practice`) dan target `--only` dari rentang `releases.json` (atau full render bila `--force`). Jalankan `render_constitution.py --target-root "." --profile <PROFILE> --update --dry-run ...`. Jika Exit != 0 (`MISSING_MANIFEST_FIELDS`) → **STOP tanpa menulis**, kembalikan `NEEDS_INTERACTIVE: MISSING_MANIFEST_FIELDS (<daftar field>)`.
+4. **Eksekusi Deterministik (< 1 Detik, 0 Auto-Commit):**
+   - Jalankan `render_constitution.py` (mode `--update`) + `copy_static_assets.py`.
+   - Perbarui `forge_version` ke `global_version` dan `last_updated_at` ke tanggal hari ini di `.agents/forge_manifest.json`.
+   - Jalankan `validate_constitution.py --target-root "."` (**Wajib Exit 0**).
+   - **DILARANG** menjalankan `git commit` otomatis agar pengguna tetap punya kendali penuh lewat `git diff`.
+5. **Kembalikan Laporan Ringkas (3–4 Baris):** `UPDATED: v<lama> → v<baru> | <N> berkas dirender | validate_constitution PASS | jalankan git diff & git commit bila sudah sesuai.`
+
+*(Jika lingkungan tidak memiliki tool subagent, lewati bagian ini dan langsung jalankan **Fase 0 s.d. Fase 4** interaktif di bawah.)*
 
 ---
 

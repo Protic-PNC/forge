@@ -1,7 +1,13 @@
 {
   "schema_version": "1.0",
-  "latest_version": "3.9.1",
+  "latest_version": "3.9.2",
   "releases": {
+    "3.9.2": {
+      "updated_blueprints": [
+        "scripts/check_forge_update.py"
+      ],
+      "summary": "Mode Side-Quest Subagent untuk `/forge-update` & `PreInvocation` Prompt v3.9.2 (Anti-Kotor Root Conversation): (1) Menambahkan Fast-Path default Mode Side-Quest di `skills/forge-update/SKILL.md` — baik pemanggilan `/forge-update` manual maupun pilihan update dari `ask_question` kini didelegasikan ke subagent terisolasi (`invoke_subagent`, `TypeName: 'self'`, `Workspace: 'inherit'`) sehingga percakapan utama hanya menerima ringkasan 2–4 baris; (2) Menambahkan 3 Safety Gate fail-closed pada subagent (wajib `rigor_tier` terisi, `.agents/` bersih di Git, & `render_constitution.py --dry-run` Exit 0; otomatis fallback ke mode interaktif bila butuh keputusan user, dan tidak pernah auto `git commit`); (3) Memperbarui teks `build_update_notice()` di `check_forge_update.py` agar pilihan `ask_question` langsung memicu Side Quest."
+    },
     "3.9.1": {
       "updated_blueprints": [
         "practice/00-router.template.md",
