@@ -55,27 +55,28 @@ BLUEPRINT_MAP = [
     ("ship.template.md", ".agents/skills/project-ship/SKILL.md", "all", "skill"),
 ]
 
-# Pemetaan khusus tier `entry` (Guided Manual-Typing — 3 Rules tipis + 4 Skills mikro + Jalur B Web Tutor)
-ENTRY_BLUEPRINT_MAP = [
-    ("entry/00-router.template.md", ".agents/rules/00-router.md", "all", "rule"),
-    ("entry/mentor_entry.template.md", ".agents/rules/MENTOR_ENTRY.md", "all", "rule"),
-    ("entry/project_contract.template.md", ".agents/rules/PROJECT_CONTRACT.md", "all", "rule"),
-    ("entry/step.template.md", ".agents/skills/entry-step/SKILL.md", "all", "skill"),
-    ("entry/cek.template.md", ".agents/skills/entry-cek/SKILL.md", "all", "skill"),
-    ("entry/debug.template.md", ".agents/skills/entry-debug/SKILL.md", "all", "skill"),
-    ("entry/simulasi.template.md", ".agents/skills/entry-simulasi/SKILL.md", "all", "skill"),
+# Pemetaan khusus tier `practice` (Guided Manual-Typing — 3 Rules tipis + 4 Skills mikro + Jalur B Web Tutor)
+PRACTICE_BLUEPRINT_MAP = [
+    ("practice/00-router.template.md", ".agents/rules/00-router.md", "all", "rule"),
+    ("practice/mentor_practice.template.md", ".agents/rules/MENTOR_PRACTICE.md", "all", "rule"),
+    ("practice/project_contract.template.md", ".agents/rules/PROJECT_CONTRACT.md", "all", "rule"),
+    ("practice/step.template.md", ".agents/skills/practice-step/SKILL.md", "all", "skill"),
+    ("practice/cek.template.md", ".agents/skills/practice-cek/SKILL.md", "all", "skill"),
+    ("practice/debug.template.md", ".agents/skills/practice-debug/SKILL.md", "all", "skill"),
+    ("practice/simulasi.template.md", ".agents/skills/practice-simulasi/SKILL.md", "all", "skill"),
 ]
-ENTRY_WEB_PROMPT_BP = "entry/prompt_tutor_web.template.md"
+PRACTICE_WEB_PROMPT_BP = "practice/prompt_tutor_web.template.md"
 
-NON_ENTRY_RULES = [
+NON_PRACTICE_RULES = [
     ".agents/rules/MASTER_RULES.md",
     ".agents/rules/PERSONA_MENTOR.md",
     ".agents/rules/META_RULES.md",
     ".agents/rules/ARCHITECTURE.md",
     ".agents/rules/DESIGN.md",
     ".agents/rules/GIT_WORKFLOW.md",
+    ".agents/rules/MENTOR_ENTRY.md",
 ]
-NON_ENTRY_SKILL_DIRS = [
+NON_PRACTICE_SKILL_DIRS = [
     ".agents/skills/project-feature-spec",
     ".agents/skills/project-design-review",
     ".agents/skills/project-plan",
@@ -87,12 +88,21 @@ NON_ENTRY_SKILL_DIRS = [
     ".agents/skills/project-epic-persistence",
     ".agents/skills/project-explore",
     ".agents/skills/project-ship",
+    ".agents/skills/entry-step",
+    ".agents/skills/entry-cek",
+    ".agents/skills/entry-debug",
+    ".agents/skills/entry-simulasi",
 ]
-ENTRY_ONLY_RULES = [
+PRACTICE_ONLY_RULES = [
+    ".agents/rules/MENTOR_PRACTICE.md",
     ".agents/rules/MENTOR_ENTRY.md",
     ".agents/rules/PROJECT_CONTRACT.md",
 ]
-ENTRY_ONLY_SKILL_DIRS = [
+PRACTICE_ONLY_SKILL_DIRS = [
+    ".agents/skills/practice-step",
+    ".agents/skills/practice-cek",
+    ".agents/skills/practice-debug",
+    ".agents/skills/practice-simulasi",
     ".agents/skills/entry-step",
     ".agents/skills/entry-cek",
     ".agents/skills/entry-debug",
@@ -118,7 +128,7 @@ PRESERVED_ZONES = {
     "design.template.md": [("<!-- DDR_LOG_START -->", "<!-- DDR_LOG_END -->")],
 }
 
-VALID_TIERS = ("entry", "academic", "production")
+VALID_TIERS = ("practice", "academic", "production")
 TIER_BLOCK_RE = re.compile(
     r"<!--\s*TIER:(ACADEMIC|PRODUCTION)_START\s*-->(.*?)<!--\s*TIER:\1_END\s*-->",
     re.DOTALL,
@@ -322,11 +332,11 @@ def render_single(bp_name, bp_path, dst_path, kind, manifest, global_version, up
     return rendered, sorted(set(missing_vars)), sorted(set(missing_dirs)), preserved
 
 
-def render_entry_web_prompts(forge_root, target_root, manifest, global_version, today, dry_run=False):
-    """Render Jalur B (panduan/PROMPT_TUTOR_WEB.md atau panduan/<job.id>/PROMPT_TUTOR_WEB.md) dari manifest entry."""
-    bp_path = os.path.join(forge_root, "blueprints", ENTRY_WEB_PROMPT_BP)
+def render_practice_web_prompts(forge_root, target_root, manifest, global_version, today, dry_run=False):
+    """Render Jalur B (panduan/PROMPT_TUTOR_WEB.md atau panduan/<job.id>/PROMPT_TUTOR_WEB.md) dari manifest practice."""
+    bp_path = os.path.join(forge_root, "blueprints", PRACTICE_WEB_PROMPT_BP)
     if not os.path.isfile(bp_path):
-        return [], [{"blueprint": ENTRY_WEB_PROMPT_BP, "error": f"BLUEPRINT_NOT_FOUND: {bp_path}"}]
+        return [], [{"blueprint": PRACTICE_WEB_PROMPT_BP, "error": f"BLUEPRINT_NOT_FOUND: {bp_path}"}]
 
     template = open(bp_path, "r", encoding="utf-8").read().replace("\r\n", "\n")
     dna = manifest.get("dna") or {}
@@ -384,9 +394,9 @@ def render_entry_web_prompts(forge_root, target_root, manifest, global_version, 
         if not rendered.endswith("\n"):
             rendered += "\n"
         if missing_vars:
-            missing_report.append({"blueprint": f"{ENTRY_WEB_PROMPT_BP} -> {dst_rel}", "missing_dna": sorted(set(missing_vars)), "missing_directives": []})
+            missing_report.append({"blueprint": f"{PRACTICE_WEB_PROMPT_BP} -> {dst_rel}", "missing_dna": sorted(set(missing_vars)), "missing_directives": []})
         else:
-            staged.append((ENTRY_WEB_PROMPT_BP, dst_rel, os.path.join(target_root, dst_rel), "web_prompt", rendered, []))
+            staged.append((PRACTICE_WEB_PROMPT_BP, dst_rel, os.path.join(target_root, dst_rel), "web_prompt", rendered, []))
     return staged, missing_report
 
 
@@ -417,13 +427,13 @@ def render_all(forge_root, target_root, profile, manifest_path=None, only=None, 
     only_set = {LEGACY_BLUEPRINT_ALIASES.get(x, x) for x in only} if only else None
     today = datetime.date.today().isoformat()
 
-    active_bp_map = ENTRY_BLUEPRINT_MAP if tier == "entry" else BLUEPRINT_MAP
+    active_bp_map = PRACTICE_BLUEPRINT_MAP if tier == "practice" else BLUEPRINT_MAP
 
     staged = []
     missing_report = []
 
     for bp_name, dst_rel, tag, kind in active_bp_map:
-        if tier != "entry" and tag not in tags:
+        if tier != "practice" and tag not in tags:
             continue
         if only_set is not None and bp_name not in only_set:
             continue
@@ -445,9 +455,9 @@ def render_all(forge_root, target_root, profile, manifest_path=None, only=None, 
         else:
             staged.append((bp_name, dst_rel, dst_path, kind, rendered, preserved))
 
-    # Jalur B otomatis untuk tier `entry`: render panduan/PROMPT_TUTOR_WEB.md (atau per job)
-    if tier == "entry" and (only_set is None or ENTRY_WEB_PROMPT_BP in only_set):
-        web_staged, web_missing = render_entry_web_prompts(
+    # Jalur B otomatis untuk tier `practice`: render panduan/PROMPT_TUTOR_WEB.md (atau per job)
+    if tier == "practice" and (only_set is None or PRACTICE_WEB_PROMPT_BP in only_set):
+        web_staged, web_missing = render_practice_web_prompts(
             forge_root, target_root, manifest, global_version, today, dry_run=dry_run
         )
         staged.extend(web_staged)
@@ -487,35 +497,35 @@ def render_all(forge_root, target_root, profile, manifest_path=None, only=None, 
                     shutil.rmtree(abs_dir)
                 removed_legacy.append(rel_dir)
 
-    # Pembersihan otomatis rule/skill tier lawan bila terjadi perpindahan tier entry <-> academic/production
-    if tier == "entry":
-        for rel_f in NON_ENTRY_RULES:
+    # Pembersihan otomatis rule/skill tier lawan bila terjadi perpindahan tier practice <-> academic/production
+    if tier == "practice":
+        for rel_f in NON_PRACTICE_RULES:
             abs_f = os.path.join(target_root, rel_f)
             if os.path.isfile(abs_f):
                 if not dry_run:
                     os.remove(abs_f)
                 removed_legacy.append(rel_f)
-        for rel_d in NON_ENTRY_SKILL_DIRS:
+        for rel_d in NON_PRACTICE_SKILL_DIRS:
             abs_d = os.path.join(target_root, rel_d)
             if os.path.isdir(abs_d):
                 if not dry_run:
                     shutil.rmtree(abs_d)
                 removed_legacy.append(rel_d)
     else:
-        for rel_f in ENTRY_ONLY_RULES:
+        for rel_f in PRACTICE_ONLY_RULES:
             abs_f = os.path.join(target_root, rel_f)
             if os.path.isfile(abs_f):
                 if not dry_run:
                     os.remove(abs_f)
                 removed_legacy.append(rel_f)
-        for rel_d in ENTRY_ONLY_SKILL_DIRS:
+        for rel_d in PRACTICE_ONLY_SKILL_DIRS:
             abs_d = os.path.join(target_root, rel_d)
             if os.path.isdir(abs_d):
                 if not dry_run:
                     shutil.rmtree(abs_d)
                 removed_legacy.append(rel_d)
 
-    gitignore_guard = None if tier == "entry" else ensure_gitignore_mcp_config(target_root, dry_run=dry_run)
+    gitignore_guard = None if tier == "practice" else ensure_gitignore_mcp_config(target_root, dry_run=dry_run)
 
     return {
         "ok": True,
@@ -544,13 +554,13 @@ def main():
         "--profile",
         choices=["fe", "be", "fullstack", "minimal"],
         default="minimal",
-        help="Profil stack proyek: fe, be, fullstack, atau minimal (default: minimal; diabaikan pada tier entry)",
+        help="Profil stack proyek: fe, be, fullstack, atau minimal (default: minimal; diabaikan pada tier practice)",
     )
     parser.add_argument(
         "--tier",
         choices=list(VALID_TIERS),
         default=None,
-        help="Tier kompleksitas konstitusi: entry (Guided Manual-Typing), academic (ZPD/pedagogi), atau production (Enterprise). Default membaca manifest['rigor_tier'].",
+        help="Tier kompleksitas konstitusi: practice (Guided Manual-Typing), academic (ZPD/pedagogi), atau production (Enterprise). Default membaca manifest['rigor_tier'].",
     )
     parser.add_argument("--manifest", help="Path kustom ke forge_manifest.json (opsional)")
     parser.add_argument(

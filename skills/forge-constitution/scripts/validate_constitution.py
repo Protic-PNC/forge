@@ -47,12 +47,12 @@ RULE_BLUEPRINT_NAMES = {
     "design.template.md",
 }
 
-ENTRY_RULE_BLUEPRINT_NAMES = {
+PRACTICE_RULE_BLUEPRINT_NAMES = {
     "00-router.template.md",
-    "mentor_entry.template.md",
+    "mentor_practice.template.md",
     "project_contract.template.md",
 }
-ENTRY_NON_AGENT_TEMPLATES = {
+PRACTICE_NON_AGENT_TEMPLATES = {
     "prompt_tutor_web.template.md",
 }
 
@@ -340,19 +340,19 @@ def validate_blueprints(forge_root):
                             f"ACADEMIC_TIER_LEAK_IN_BLUEPRINT (references/{fn}): Ditemukan frasa khusus production {ref_leaks}."
                         )
 
-    entry_bp_dir = os.path.join(bp_dir, "entry")
-    if os.path.isdir(entry_bp_dir):
-        for fn in sorted(os.listdir(entry_bp_dir)):
+    practice_bp_dir = os.path.join(bp_dir, "practice")
+    if os.path.isdir(practice_bp_dir):
+        for fn in sorted(os.listdir(practice_bp_dir)):
             if not fn.endswith(".template.md"):
                 continue
-            fp = os.path.join(entry_bp_dir, fn)
+            fp = os.path.join(practice_bp_dir, fn)
             txt = open(fp, "r", encoding="utf-8", errors="replace").read()
             latex_hits = find_inline_latex(txt)
             if latex_hits:
-                global_errors.append(f"INLINE_LATEX_IN_BLUEPRINT (entry/{fn}): {latex_hits} — gunakan Unicode polos (→, ⇒, ≥, ≤, >).")
-            if fn in ENTRY_NON_AGENT_TEMPLATES:
+                global_errors.append(f"INLINE_LATEX_IN_BLUEPRINT (practice/{fn}): {latex_hits} — gunakan Unicode polos (→, ⇒, ≥, ≤, >).")
+            if fn in PRACTICE_NON_AGENT_TEMPLATES:
                 continue
-            if fn in ENTRY_RULE_BLUEPRINT_NAMES:
+            if fn in PRACTICE_RULE_BLUEPRINT_NAMES:
                 results.append(check_rule_file(fp, check_placeholders=False))
             else:
                 results.append(check_skill_file(fp, check_placeholders=False))
@@ -439,7 +439,7 @@ def validate_project(target_root):
                 "MCP_CONFIG_NOT_GITIGNORED: '.agents/mcp_config.json' ada di disk tetapi BELUM terdaftar di '.gitignore' "
                 "(berisiko membocorkan PAT/kredensial MCP ke GitHub Push Protection). Tambahkan '.agents/mcp_config.json' ke '.gitignore'."
             )
-        elif rigor_tier != "entry":
+        elif rigor_tier != "practice":
             global_warnings.append(
                 "MCP_CONFIG_NOT_GITIGNORED: '.agents/mcp_config.json' belum terdaftar di '.gitignore'. "
                 "Jalankan render_constitution.py atau tambahkan '.agents/mcp_config.json' ke '.gitignore' sebagai jaring pengaman."
@@ -455,22 +455,22 @@ def validate_project(target_root):
             )
 
     # 5. Validasi konsistensi tier jika forge_manifest.json menetapkan rigor_tier
-    if rigor_tier == "entry":
-        entry_guard = ".agents/skills/entry-cek/scripts/entry_code_guard.py"
-        if not os.path.isfile(os.path.join(target_root, entry_guard)):
+    if rigor_tier == "practice":
+        practice_guard = ".agents/skills/practice-cek/scripts/practice_code_guard.py"
+        if not os.path.isfile(os.path.join(target_root, practice_guard)):
             global_warnings.append(
-                f"MISSING_ENTRY_ASSET: '{entry_guard}' belum ada pada proyek 'entry' (jalankan copy_static_assets.py / /forge-update)."
+                f"MISSING_PRACTICE_ASSET: '{practice_guard}' belum ada pada proyek 'practice' (jalankan copy_static_assets.py / /forge-update)."
             )
-        for stale_rule in ("MASTER_RULES.md", "PERSONA_MENTOR.md", "META_RULES.md", "ARCHITECTURE.md", "DESIGN.md", "GIT_WORKFLOW.md"):
+        for stale_rule in ("MASTER_RULES.md", "PERSONA_MENTOR.md", "META_RULES.md", "ARCHITECTURE.md", "DESIGN.md", "GIT_WORKFLOW.md", "MENTOR_ENTRY.md"):
             if os.path.isfile(os.path.join(rules_dir, stale_rule)):
                 global_warnings.append(
-                    f"STALE_NON_ENTRY_ASSET: '.agents/rules/{stale_rule}' masih ada pada proyek 'entry' (jalankan render_constitution.py --tier entry)."
+                    f"STALE_NON_PRACTICE_ASSET: '.agents/rules/{stale_rule}' masih ada pada proyek 'practice' (jalankan render_constitution.py --tier practice)."
                 )
         if os.path.isdir(skills_dir):
             for sk_entry in sorted(os.listdir(skills_dir)):
-                if sk_entry.startswith("project-"):
+                if sk_entry.startswith("project-") or sk_entry.startswith("entry-"):
                     global_warnings.append(
-                        f"STALE_NON_ENTRY_ASSET: '.agents/skills/{sk_entry}' masih ada pada proyek 'entry'."
+                        f"STALE_NON_PRACTICE_ASSET: '.agents/skills/{sk_entry}' masih ada pada proyek 'practice'."
                     )
 
     if rigor_tier == "academic":

@@ -1,14 +1,14 @@
 ---
-name: entry-simulasi
+name: practice-simulasi
 description: >-
-  Mode Dosen Penguji untuk profil entry: membaca kode nyata mahasiswa di disk, mengajukan 5 pertanyaan konseptual satu per satu,
+  Mode Dosen Penguji untuk profil practice: membaca kode nyata mahasiswa di disk, mengajukan 5 pertanyaan konseptual satu per satu,
   memberi nilai serta koreksi, dan menutup dengan 1 tantangan live coding 3 menit.
 forged_at: "{{FORGED_AT}}"
 ---
 # SOP SIMULASI PRESENTASI & LIVE CODING DOSEN (`/simulasi`)
 
 ## Langkah 1 — Baca Kode Nyata Mahasiswa
-1. Pindai file yang benar-benar ditulis mahasiswa di repositori (gunakan `read_file` dan `entry_code_guard.py --target-root "." --scan-patterns`).
+1. Pindai file yang benar-benar ditulis mahasiswa di repositori (gunakan `read_file` dan `practice_code_guard.py --target-root "." --scan-patterns`).
 2. Semua pertanyaan **WAJIB merujuk langsung** pada file, variabel, fungsi, dan baris nyata milik mahasiswa — bukan pertanyaan teori generik dari buku teks!
 
 ## Langkah 2 — Sesi Tanya-Jawab Penguji (5 Pertanyaan, 1 per Giliran)

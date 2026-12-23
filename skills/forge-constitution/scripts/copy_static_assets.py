@@ -75,11 +75,11 @@ ASSET_MANIFEST = [
     ("skills/forge-constitution/scripts/state_matrix_checker.py", ".agents/skills/project-prototype/scripts/state_matrix_checker.py", "fe", "all"),
 ]
 
-ENTRY_ASSET_MANIFEST = [
-    ("skills/forge-constitution/scripts/entry_code_guard.py", ".agents/skills/entry-cek/scripts/entry_code_guard.py", "all", "entry"),
+PRACTICE_ASSET_MANIFEST = [
+    ("skills/forge-constitution/scripts/practice_code_guard.py", ".agents/skills/practice-cek/scripts/practice_code_guard.py", "all", "practice"),
 ]
 
-VALID_TIERS = ("entry", "academic", "production")
+VALID_TIERS = ("practice", "academic", "production")
 
 
 def sha256_file(path):
@@ -129,8 +129,8 @@ def copy_assets(forge_root, target_root, profile, has_db, dry_run=False, cli_tie
     pruned = []
     errors = []
 
-    if tier == "entry":
-        for src_rel, dst_rel, tag, tier_tag in ENTRY_ASSET_MANIFEST:
+    if tier == "practice":
+        for src_rel, dst_rel, tag, tier_tag in PRACTICE_ASSET_MANIFEST:
             src = os.path.join(forge_root, src_rel)
             dst = os.path.join(target_root, dst_rel)
             if not os.path.isfile(src):
@@ -148,7 +148,7 @@ def copy_assets(forge_root, target_root, profile, has_db, dry_run=False, cli_tie
             else:
                 results.append({"file": dst_rel, "status": "SHA256_VERIFIED", "bytes": os.path.getsize(dst), "sha256": dst_hash[:16]})
 
-        # Bersihkan seluruh aset academic/production bila ada (mis. saat berpindah ke tier entry)
+        # Bersihkan seluruh aset academic/production bila ada (mis. saat berpindah ke tier practice)
         for _, dst_rel, _, _ in ASSET_MANIFEST:
             dst = os.path.join(target_root, dst_rel)
             if os.path.isfile(dst):
@@ -158,8 +158,8 @@ def copy_assets(forge_root, target_root, profile, has_db, dry_run=False, cli_tie
 
         return {"ok": len(errors) == 0, "profile": profile, "tier": tier, "copied": len(results), "results": results, "pruned": pruned, "errors": errors}
 
-    # Bersihkan aset khusus entry jika beralih ke academic/production
-    for _, dst_rel, _, _ in ENTRY_ASSET_MANIFEST:
+    # Bersihkan aset khusus practice jika beralih ke academic/production
+    for _, dst_rel, _, _ in PRACTICE_ASSET_MANIFEST:
         dst = os.path.join(target_root, dst_rel)
         if os.path.isfile(dst):
             if not dry_run:
@@ -227,7 +227,7 @@ def main():
     parser.add_argument("--profile", choices=["fe", "be", "fullstack", "minimal"], default="minimal",
                         help="Profil stack proyek: fe (Frontend statis), be (Pure Backend), fullstack, atau minimal (default: minimal)")
     parser.add_argument("--tier", choices=list(VALID_TIERS), default=None,
-                        help="Tier kompleksitas konstitusi: entry, academic, atau production (default: baca forge_manifest.json)")
+                        help="Tier kompleksitas konstitusi: practice, academic, atau production (default: baca forge_manifest.json)")
     parser.add_argument("--has-db", action="store_true", help="Paksa salin checklist DB (otomatis aktif pada be/fullstack)")
     parser.add_argument("--dry-run", action="store_true", help="Pratinjau daftar file yang akan disalin tanpa menulis ke disk")
     parser.add_argument("--json", action="store_true", help="Output dalam format JSON")

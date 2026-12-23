@@ -23,10 +23,10 @@ if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 REQUIRED_ROOT_KEYS = ['forge_version', 'project_name', 'dna', 'directives']
-ENTRY_REQUIRED_ROOT_KEYS = ['forge_version', 'project_name', 'rigor_tier', 'dna']
-VALID_TIERS = ('entry', 'academic', 'production')
+PRACTICE_REQUIRED_ROOT_KEYS = ['forge_version', 'project_name', 'rigor_tier', 'dna']
+VALID_TIERS = ('practice', 'academic', 'production')
 
-REQUIRED_ENTRY_DNA_KEYS = [
+REQUIRED_PRACTICE_DNA_KEYS = [
     'TASK_SUMMARY',
     'ALLOWED_STACK_AND_LIMITS',
     'DB_AND_FILE_CONTRACT',
@@ -34,9 +34,9 @@ REQUIRED_ENTRY_DNA_KEYS = [
     'PRE_TAGGED_COMMIT_MAP',
 ]
 
-ENTRY_CORE_CONSTITUTION_FILES = [
+PRACTICE_CORE_CONSTITUTION_FILES = [
     '00-router.md',
-    'MENTOR_ENTRY.md',
+    'MENTOR_PRACTICE.md',
     'PROJECT_CONTRACT.md',
 ]
 
@@ -163,15 +163,15 @@ def validate_manifest(manifest_path, strict_markdown=False):
     rigor_tier = data.get('rigor_tier')
     resolved_tier = None
     if rigor_tier is None or not str(rigor_tier).strip():
-        warnings.append("MISSING_RIGOR_TIER: Field 'rigor_tier' ('entry' | 'academic' | 'production') belum ditetapkan (manifest proyek legacy <= v3.5.0). Pilih tier saat /forge-update.")
+        warnings.append("MISSING_RIGOR_TIER: Field 'rigor_tier' ('practice' | 'academic' | 'production') belum ditetapkan (manifest proyek legacy <= v3.5.0). Pilih tier saat /forge-update.")
     else:
         rt = str(rigor_tier).strip().lower()
         if rt not in VALID_TIERS:
-            issues.append(f"INVALID_RIGOR_TIER: '{rigor_tier}' tidak valid (wajib 'entry', 'academic', atau 'production').")
+            issues.append(f"INVALID_RIGOR_TIER: '{rigor_tier}' tidak valid (wajib 'practice', 'academic', atau 'production').")
         else:
             resolved_tier = rt
 
-    root_keys_to_check = ENTRY_REQUIRED_ROOT_KEYS if resolved_tier == 'entry' else REQUIRED_ROOT_KEYS
+    root_keys_to_check = PRACTICE_REQUIRED_ROOT_KEYS if resolved_tier == 'practice' else REQUIRED_ROOT_KEYS
     for key in root_keys_to_check:
         if key not in data:
             issues.append(f"Missing root key: '{key}'")
@@ -181,30 +181,30 @@ def validate_manifest(manifest_path, strict_markdown=False):
     if not isinstance(dna, dict):
         issues.append("'dna' field harus berupa object/dictionary")
     else:
-        dna_keys_to_check = REQUIRED_ENTRY_DNA_KEYS if resolved_tier == 'entry' else REQUIRED_DNA_KEYS
+        dna_keys_to_check = REQUIRED_PRACTICE_DNA_KEYS if resolved_tier == 'practice' else REQUIRED_DNA_KEYS
         for k in dna_keys_to_check:
             val = dna.get(k, '')
             if not val or not str(val).strip():
                 issues.append(f"Missing or empty DNA key: '{k}'")
 
-    # 3a. Validasi khusus jobs[] pada manifest entry (opsional untuk proyek kelompok)
-    if resolved_tier == 'entry' and 'jobs' in data and data['jobs'] is not None:
+    # 3a. Validasi khusus jobs[] pada manifest practice (opsional untuk proyek kelompok)
+    if resolved_tier == 'practice' and 'jobs' in data and data['jobs'] is not None:
         jobs = data['jobs']
         if not isinstance(jobs, list):
-            issues.append("'jobs' field pada manifest 'entry' harus berupa list/array")
+            issues.append("'jobs' field pada manifest 'practice' harus berupa list/array")
         else:
             for idx, job in enumerate(jobs, start=1):
                 if not isinstance(job, dict):
-                    issues.append(f"Entry jobs[{idx}] harus berupa object/dictionary")
+                    issues.append(f"Practice jobs[{idx}] harus berupa object/dictionary")
                     continue
                 if not str(job.get('id') or '').strip():
-                    issues.append(f"Entry jobs[{idx}] wajib memiliki key 'id' non-kosong")
+                    issues.append(f"Practice jobs[{idx}] wajib memiliki key 'id' non-kosong")
                 if not str(job.get('title') or '').strip():
-                    issues.append(f"Entry jobs[{idx}] wajib memiliki key 'title' non-kosong")
+                    issues.append(f"Practice jobs[{idx}] wajib memiliki key 'title' non-kosong")
 
-    # 3b. Rich-Markdown Guard pada Directives (untuk academic/production; opsional di entry)
+    # 3b. Rich-Markdown Guard pada Directives (untuk academic/production; opsional di practice)
     directives = data.get('directives', {})
-    if resolved_tier != 'entry':
+    if resolved_tier != 'practice':
         if not isinstance(directives, dict):
             issues.append("'directives' field harus berupa object/dictionary")
         else:
@@ -249,7 +249,7 @@ def validate_manifest(manifest_path, strict_markdown=False):
 
     existing_rules = []
     missing_rules = []
-    expected_rule_files = ENTRY_CORE_CONSTITUTION_FILES if resolved_tier == 'entry' else CORE_CONSTITUTION_FILES
+    expected_rule_files = PRACTICE_CORE_CONSTITUTION_FILES if resolved_tier == 'practice' else CORE_CONSTITUTION_FILES
     if os.path.isdir(rules_dir):
         for rule_file in expected_rule_files:
             full_path = os.path.join(rules_dir, rule_file)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-entry_code_guard.py
-Pengaman Ringan Read-Only & Pemindai Pola Sintaks untuk FORGE Profil `entry` (Pure Stdlib, 0 pip install).
+practice_code_guard.py
+Pengaman Ringan Read-Only & Pemindai Pola Sintaks untuk FORGE Profil `practice` (Pure Stdlib, 0 pip install).
 
 Dua mode kegunaan:
 1. Mode Audit Ketikan Manual (default — dipakai di `/cek` & `/debug`):
@@ -16,10 +16,10 @@ Dua mode kegunaan:
    - Menjadi dasar Adaptive Fading (`[BARU]` -> `L1+` vs `[ULANG]` -> `L1` menunjuk file milik mahasiswa sendiri).
 
 Contoh Pemakaian:
-  python entry_code_guard.py --target-root "."
-  python entry_code_guard.py --target-root "." --all
-  python entry_code_guard.py --target-root "." --files admin/login.php
-  python entry_code_guard.py --target-root "." --scan-patterns
+  python practice_code_guard.py --target-root "."
+  python practice_code_guard.py --target-root "." --all
+  python practice_code_guard.py --target-root "." --files admin/login.php
+  python practice_code_guard.py --target-root "." --scan-patterns
 """
 
 import argparse
@@ -41,7 +41,7 @@ SKIP_DIRS = {
     ".venv", "venv", "panduan", "docs", "images", "img", "fonts",
 }
 
-ALLOW_RE = re.compile(r"forge-entry-allow\s*:\s*([a-z0-9_,\s-]+)", re.IGNORECASE)
+ALLOW_RE = re.compile(r"forge-(?:practice|entry)-allow\s*:\s*([a-z0-9_,\s-]+)", re.IGNORECASE)
 PLACEHOLDER_HINTS = ("your_", "your-", "isi_", "placeholder", "example", "ganti_", "xxx", "changeme", "<")
 
 SECRET_PATTERNS = [
@@ -298,7 +298,7 @@ def scan_patterns(target_root):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="FORGE Entry Code Guard & Pattern Scanner (Read-Only, Pure Stdlib).")
+    parser = argparse.ArgumentParser(description="FORGE Practice Code Guard & Pattern Scanner (Read-Only, Pure Stdlib).")
     parser.add_argument("--target-root", default=".", help="Path root proyek mahasiswa")
     parser.add_argument("--all", action="store_true", help="Pindai seluruh file kode sumber proyek")
     parser.add_argument("--files", nargs="+", help="Pindai hanya daftar file tertentu (relatif terhadap target-root)")
@@ -368,7 +368,7 @@ def main():
 
     tools_str = ", ".join(k for k, v in report["tools_detected"].items() if v)
     verdict = "✅ PASS — SINTAKS & KEAMANAN DASAR AMAN" if report["ok"] else "🔴 PERLU PERBAIKAN — ADA ERROR SINTAKS / KEAMANAN DASAR"
-    print(f"**Vonis Entry Code Guard ({scope}): {verdict}**")
+    print(f"**Vonis Practice Code Guard ({scope}): {verdict}**")
     print(f"- Berkas Dipindai: {report['files_scanned']} | Block: {len(blocks)} | Warn: {len(warns)} | Checker aktif: {tools_str}\n")
 
     if blocks:

@@ -1,7 +1,21 @@
 {
   "schema_version": "1.0",
-  "latest_version": "3.9.0",
+  "latest_version": "3.9.1",
   "releases": {
+    "3.9.1": {
+      "updated_blueprints": [
+        "practice/00-router.template.md",
+        "practice/mentor_practice.template.md",
+        "practice/project_contract.template.md",
+        "practice/step.template.md",
+        "practice/cek.template.md",
+        "practice/debug.template.md",
+        "practice/simulasi.template.md",
+        "practice/prompt_tutor_web.template.md",
+        "scripts/practice_code_guard.py"
+      ],
+      "summary": "Rename Profil Latihan Ketik Manual `entry` → `practice` v3.9.1 agar langsung mencerminkan karakter Read-Only Coach (0% AI edit kode, 100% ketik manual): memindahkan `blueprints/entry/` → `blueprints/practice/`, `mentor_entry.template.md` → `mentor_practice.template.md`, `entry_code_guard.py` → `practice_code_guard.py` (tetap mendukung alias escape hatch `forge-entry-allow` maupun `forge-practice-allow`), skill `.agents/skills/practice-{step,cek,debug,simulasi}/`, serta auto-pruning artefak `entry` lama di `render_constitution.py`."
+    },
     "3.9.0": {
       "updated_blueprints": [
         "entry/00-router.template.md",

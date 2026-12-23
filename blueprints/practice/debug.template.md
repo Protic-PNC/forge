@@ -1,7 +1,7 @@
 ---
-name: entry-debug
+name: practice-debug
 description: >-
-  Mode Debugger Socratic Read-Only untuk profil entry: membaca file lokal dan pesan error,
+  Mode Debugger Socratic Read-Only untuk profil practice: membaca file lokal dan pesan error,
   menjelaskan akar masalah dalam bahasa sederhana, dan memandu perbaikan tanpa menulis ulang kode mahasiswa.
 forged_at: "{{FORGED_AT}}"
 ---
@@ -13,7 +13,7 @@ forged_at: "{{FORGED_AT}}"
 1. Baca pesan error / gejala yang disampaikan mahasiswa.
 2. Baca file terkait langsung dengan `read_file` dan jalankan pengecekan sintaks pada file tersebut:
    ```bash
-   python .agents/skills/entry-cek/scripts/entry_code_guard.py --target-root "." --files <path_file_bermasalah>
+   python .agents/skills/practice-cek/scripts/practice_code_guard.py --target-root "." --files <path_file_bermasalah>
    ```
 
 ## Langkah 2 — Diagnosa Ramah Bahasa Sederhana

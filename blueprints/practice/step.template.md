@@ -1,8 +1,8 @@
 ---
-name: entry-step
+name: practice-step
 description: >-
-  Panduan ketik manual 1 sub-blok mikro pada profil entry (Guided Manual-Typing).
-  Membaca pola yang sudah ada di disk via entry_code_guard.py --scan-patterns lalu menerapkan Adaptive Fading L1+ ([BARU]) vs L1 ([ULANG]).
+  Panduan ketik manual 1 sub-blok mikro pada profil practice (Guided Manual-Typing).
+  Membaca pola yang sudah ada di disk via practice_code_guard.py --scan-patterns lalu menerapkan Adaptive Fading L1+ ([BARU]) vs L1 ([ULANG]).
 forged_at: "{{FORGED_AT}}"
 ---
 # SOP PANDUAN LANGKAH MIKRO (`/step`)
@@ -10,7 +10,7 @@ forged_at: "{{FORGED_AT}}"
 ## Langkah 1 — Pindai Memori Faktual Kode di Disk (`< 50 ms`)
 Sebelum memandu blok baru, jalankan pemindaian pola sintaks yang benar-benar sudah diketik mahasiswa di repositori:
 ```bash
-python .agents/skills/entry-cek/scripts/entry_code_guard.py --target-root "." --scan-patterns
+python .agents/skills/practice-cek/scripts/practice_code_guard.py --target-root "." --scan-patterns
 ```
 *(Gunakan output ini untuk mengetahui pola apa yang sudah pernah ditulis mahasiswa beserta file & nomor baris persisnya. Jangan mengandalkan ingatan chat!)*
 

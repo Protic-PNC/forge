@@ -1,6 +1,6 @@
 # PROMPT TUTOR WEB (GEMS / PROJECTS) — {{JOB_TITLE}} ({{PROJECT_NAME}})
 
-> **Jalur B — Web Chat Portabel (FORGE `v{{FORGE_VERSION}}` | Tier `entry`)**  
+> **Jalur B — Web Chat Portabel (FORGE `v{{FORGE_VERSION}}` | Tier `practice`)**  
 > Khusus anggota tim yang bekerja memakai **VS Code biasa + Gemini Gems / ChatGPT Projects / Claude Projects (semuanya tersedia di akun gratis)**.
 
 ---

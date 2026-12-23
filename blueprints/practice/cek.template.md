@@ -1,8 +1,8 @@
 ---
-name: entry-cek
+name: practice-cek
 description: >-
-  Verifikasi otomatis hasil ketikan manual mahasiswa di profil entry (Read-Only):
-  membaca file langsung di disk, menjalankan entry_code_guard.py (sintaks & keamanan dasar), mencocokkan kontrak, auto-eskalasi L1->L2->L3, dan gerbang 2 pertanyaan sebelum git commit.
+  Verifikasi otomatis hasil ketikan manual mahasiswa di profil practice (Read-Only):
+  membaca file langsung di disk, menjalankan practice_code_guard.py (sintaks & keamanan dasar), mencocokkan kontrak, auto-eskalasi L1->L2->L3, dan gerbang 2 pertanyaan sebelum git commit.
 forged_at: "{{FORGED_AT}}"
 ---
 # SOP VERIFIKASI KETIKAN MANUAL (`/cek`)
@@ -13,9 +13,9 @@ forged_at: "{{FORGED_AT}}"
 1. Identifikasi file yang sedang dikerjakan mahasiswa (`git status --short` / `git diff` atau file target sub-blok aktif).
 2. Baca isi file tersebut langsung memakai `read_file`.
 
-## Langkah 2 — Jalankan Pengaman Deterministik (`entry_code_guard.py`)
+## Langkah 2 — Jalankan Pengaman Deterministik (`practice_code_guard.py`)
 ```bash
-python .agents/skills/entry-cek/scripts/entry_code_guard.py --target-root "."
+python .agents/skills/practice-cek/scripts/practice_code_guard.py --target-root "."
 ```
 *(Otomatis menjalankan syntax check lokal bila tersedia — `php -l`, `node --check`, `python -m py_compile` — serta mengecek keamanan dasar seperti SQLi langsung pada query, password polos, dan kebocoran secret key.)*
 

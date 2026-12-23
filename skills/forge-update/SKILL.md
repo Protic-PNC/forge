@@ -66,15 +66,15 @@ description: >-
 | `explore.template.md` | `.agents/skills/project-explore/SKILL.md` |
 | `ship.template.md` | `.agents/skills/project-ship/SKILL.md` |
 | `scripts/changelog_generator.py` | `.agents/skills/project-ship/scripts/changelog_generator.py` |
-| `entry/00-router.template.md` | `.agents/rules/00-router.md` *(Khusus `entry`)* |
-| `entry/mentor_entry.template.md` | `.agents/rules/MENTOR_ENTRY.md` *(Khusus `entry`)* |
-| `entry/project_contract.template.md` | `.agents/rules/PROJECT_CONTRACT.md` *(Khusus `entry`)* |
-| `entry/step.template.md` | `.agents/skills/entry-step/SKILL.md` *(Khusus `entry`)* |
-| `entry/cek.template.md` | `.agents/skills/entry-cek/SKILL.md` *(Khusus `entry`)* |
-| `entry/debug.template.md` | `.agents/skills/entry-debug/SKILL.md` *(Khusus `entry`)* |
-| `entry/simulasi.template.md` | `.agents/skills/entry-simulasi/SKILL.md` *(Khusus `entry`)* |
-| `entry/prompt_tutor_web.template.md` | `panduan/PROMPT_TUTOR_WEB.md` atau `panduan/<job.id>/PROMPT_TUTOR_WEB.md` *(Khusus `entry` — Jalur B Web Tutor)* |
-| `scripts/entry_code_guard.py` | `.agents/skills/entry-cek/scripts/entry_code_guard.py` *(Khusus `entry`)* |
+| `practice/00-router.template.md` | `.agents/rules/00-router.md` *(Khusus `practice`)* |
+| `practice/mentor_practice.template.md` | `.agents/rules/MENTOR_PRACTICE.md` *(Khusus `practice`)* |
+| `practice/project_contract.template.md` | `.agents/rules/PROJECT_CONTRACT.md` *(Khusus `practice`)* |
+| `practice/step.template.md` | `.agents/skills/practice-step/SKILL.md` *(Khusus `practice`)* |
+| `practice/cek.template.md` | `.agents/skills/practice-cek/SKILL.md` *(Khusus `practice`)* |
+| `practice/debug.template.md` | `.agents/skills/practice-debug/SKILL.md` *(Khusus `practice`)* |
+| `practice/simulasi.template.md` | `.agents/skills/practice-simulasi/SKILL.md` *(Khusus `practice`)* |
+| `practice/prompt_tutor_web.template.md` | `panduan/PROMPT_TUTOR_WEB.md` atau `panduan/<job.id>/PROMPT_TUTOR_WEB.md` *(Khusus `practice` — Jalur B Web Tutor)* |
+| `scripts/practice_code_guard.py` | `.agents/skills/practice-cek/scripts/practice_code_guard.py` *(Khusus `practice`)* |
 
 ---
 

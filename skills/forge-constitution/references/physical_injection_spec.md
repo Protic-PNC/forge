@@ -88,14 +88,14 @@ Jika otorisasi Tahap 4.5 diberikan, AI bertransformasi menjadi **"Deterministic 
      5. **Bebas Jargon Infrastruktur Produksi:** DILARANG menyuntikkan `SELECT FOR UPDATE`, `flock()`, `Cache::lock`, *rate limiting*, *idempotency*, *Clean Architecture*, atau *OpenAPI scorecard* ke `dna.*` maupun `directives.*` proyek `academic` (akan dicegat otomatis oleh `validate_manifest.py`!).
      6. **UX Ramah Dasar:** Tangani state loading, data kosong, dan pesan error yang mudah dimengerti pengguna.
 
-  3. **Jika `rigor_tier == "entry"` — Skema Ringan Dual-Channel (*Guided Manual-Typing*):**
-     Proyek `entry` **TIDAK** membutuhkan 12 DNA enterprise maupun 14 `directives`. Cukup isi 5 field `dna` inti + array opsional `jobs[]` (jika dikerjakan kelompok agar `render_constitution.py` otomatis mencetak `panduan/<job.id>/PROMPT_TUTOR_WEB.md` untuk teman yang memakai Gemini Gems / ChatGPT Projects / Claude Projects):
+  3. **Jika `rigor_tier == "practice"` — Skema Ringan Dual-Channel (*Guided Manual-Typing*):**
+     Proyek `practice` **TIDAK** membutuhkan 12 DNA enterprise maupun 14 `directives`. Cukup isi 5 field `dna` inti + array opsional `jobs[]` (jika dikerjakan kelompok agar `render_constitution.py` otomatis mencetak `panduan/<job.id>/PROMPT_TUTOR_WEB.md` untuk teman yang memakai Gemini Gems / ChatGPT Projects / Claude Projects):
      ```json
      {
-       "forge_version": "3.9.0",
+       "forge_version": "3.9.1",
        "forged_at": "YYYY-MM-DD",
        "project_name": "{{PROJECT_NAME}}",
-       "rigor_tier": "entry",
+       "rigor_tier": "practice",
        "dna": {
          "TASK_SUMMARY": "...",
          "ALLOWED_STACK_AND_LIMITS": "...",
@@ -114,10 +114,10 @@ Jika otorisasi Tahap 4.5 diberikan, AI bertransformasi menjadi **"Deterministic 
        ]
      }
      ```
-     Lalu jalankan 3 skrip deterministik dengan `--tier entry` (tanpa perlu `--profile` atau `.agents/mcp_config.example.json` / `ONBOARDING.md`):
+     Lalu jalankan 3 skrip deterministik dengan `--tier practice` (tanpa perlu `--profile` atau `.agents/mcp_config.example.json` / `ONBOARDING.md`):
      ```bash
-     python "<FORGE_ROOT>/skills/forge-constitution/scripts/render_constitution.py" --target-root "." --tier entry
-     python "<FORGE_ROOT>/skills/forge-constitution/scripts/copy_static_assets.py" --target-root "." --tier entry
+     python "<FORGE_ROOT>/skills/forge-constitution/scripts/render_constitution.py" --target-root "." --tier practice
+     python "<FORGE_ROOT>/skills/forge-constitution/scripts/copy_static_assets.py" --target-root "." --tier practice
      python "<FORGE_ROOT>/skills/forge-constitution/scripts/validate_constitution.py" --target-root "."
      ```
 

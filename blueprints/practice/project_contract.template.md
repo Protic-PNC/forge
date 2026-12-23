@@ -1,8 +1,8 @@
 ---
 trigger: always_on
-description: "Kontrak tunggal proyek profil entry: ringkasan tugas, stack diizinkan, skema DB & zonasi file, aturan bisnis/keamanan dasar, serta Pre-Tagged Commit Map [BARU]/[ULANG]."
+description: "Kontrak tunggal proyek profil practice: ringkasan tugas, stack diizinkan, skema DB & zonasi file, aturan bisnis/keamanan dasar, serta Pre-Tagged Commit Map [BARU]/[ULANG]."
 ---
-<!-- forge_meta: version="{{FORGE_VERSION}}" forged_at="{{FORGED_AT}}" tier="entry" -->
+<!-- forge_meta: version="{{FORGE_VERSION}}" forged_at="{{FORGED_AT}}" tier="practice" -->
 # PROJECT CONTRACT — {{PROJECT_NAME}}
 
 Berkas ini adalah **Sumber Kebenaran Tunggal (*Single Source of Truth*)** yang dirujuk pada setiap `/step`, `/cek`, `/debug`, dan `/simulasi`.
