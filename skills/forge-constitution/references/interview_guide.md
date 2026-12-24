@@ -39,26 +39,26 @@ Saat pertama kali menyapa developer saat `/forge-constitution` dipanggil, AI **W
   3. **Bahan Awal:** Mulai dari nol atau membawa aset/file UTS sebelumnya?
   - **🛑 HARD STOP:** Tunggu jawaban 3 poin tersebut.
 
-- **Ketukan 2 (`Fase 1.0-P2` — Kunci Blueprint & Pre-Tagged Commit Map):**
+- **Ketukan 2 (`Fase 1.0-P2` — Kunci Blueprint, Matriks Jobdesk, & Pre-Tagged Commit Map):**
   Susun dan sajikan **1 paket rancangan padat** untuk dikonfirmasi:
-  1. Skema tabel database & relasi (bila ada DB) + struktur folder/file (+ pembagian `jobs[]` & zonasi CSS/file bila kelompok).
-  2. Aturan bisnis & keamanan dasar wajib (mis. `mysqli_prepare`, `password_hash`, `htmlspecialchars`, `.gitignore`).
-  3. **Pre-Tagged Commit Map:** Daftar langkah commit kecil yang tiap barisnya **WAJIB diberi tag `[BARU: ...]`** (saat pola sintaks muncul pertama kali → memicu `L1+`) atau **`[ULANG: ... (lihat file_lama)]`** (saat pola pernah dipakai sebelumnya → memicu `L1` ringkas).
+  1. **Matriks Pembagian Jobdesk & Zonasi Anti-Konflik** *(jika kelompok > 1 orang: siapa pegang Fondasi/Epik 0 dulu, siapa pegang modul paralel, nama branch, prasyarat `depends_on`, & area file eksklusif 0% konflik!)*.
+  2. Skema tabel database & relasi (bila ada DB) + peta struktur folder/file.
+  3. Aturan bisnis & keamanan dasar wajib (mis. `mysqli_prepare`, `password_hash`, `htmlspecialchars`, `.gitignore`).
+  4. **Roadmap & Pre-Tagged Commit Map:** Daftar langkah commit kecil per Job memakai **Heading Markdown murni (`### Commit #N — ...`, DILARANG memakai tag `<details>`)** yang tiap commitnya memuat tag **`[BARU: ...]`** / **`[ULANG: ... (lihat file_lama)]`**, Target File, Subgoal Berlabel (0% kode jadi), Checklist Uji Mandiri, Perintah Git, & 1–2 pertanyaan Cek Pemahaman.
   - Minta koreksi singkat lalu izin **"Gas / Cetak"**. **🛑 HARD STOP.**
 
 - **Eksekusi Otomatis (`Fase 1.0-P3` — Dual-Channel IDE Agent + Gems/Projects Web, < 2 Detik):**
   Begitu mahasiswa menyetujui:
   1. Verifikasi `python --version` (3.8+).
-  2. Cetak `.agents/forge_manifest.json` skema ringan `practice` (5 field `dna` inti + array `jobs[]` bila kelompok — rujuk `references/physical_injection_spec.md`), lalu validasi dengan `validate_manifest.py ".agents/forge_manifest.json"`.
-  3. Jalankan 3 skrip mesin deterministik:
+  2. Cetak `.agents/forge_manifest.json` skema ringan `practice` (5 field `dna` inti + array `jobs[]` lengkap dengan `pic`, `branch`, `depends_on`, `owned_files`, `commit_map`, & `steps_markdown` — rujuk `references/physical_injection_spec.md`), lalu validasi dengan `validate_manifest.py ".agents/forge_manifest.json"`.
+  3. Jalankan 3 skrip mesin deterministik *(tambahkan `--skip-docs` bila proyek sudah punya `BLUEPRINT_BERSAMA.md` / `F1_PANDUAN_MANDIRI.md` sendiri yang tidak ingin ditimpa)*:
      ```bash
      python "<FORGE_ROOT>/skills/forge-constitution/scripts/render_constitution.py" --target-root "." --tier practice
      python "<FORGE_ROOT>/skills/forge-constitution/scripts/copy_static_assets.py" --target-root "." --tier practice
      python "<FORGE_ROOT>/skills/forge-constitution/scripts/validate_constitution.py" --target-root "."
      ```
-     *(Otomatis mencetak 3 rules tipis `.agents/rules/`, 4 skills mikro `/step`, `/cek`, `/debug`, `/simulasi`, skrip `practice_code_guard.py`, serta **Jalur B** `panduan/PROMPT_TUTOR_WEB.md` atau `panduan/<job.id>/PROMPT_TUTOR_WEB.md` siap tempel ke Gemini Gems / ChatGPT Projects / Claude Projects!)*
-  4. Cetak `BLUEPRINT.md` ringkas di root proyek (+ `panduan/PANDUAN_MANDIRI.md` atau per job bila diminta sebagai bahan *Knowledge* Gems/Projects & panduan baca manusia).
-  5. **Selesai!** Arahkan anggota pemakai IDE Agent untuk langsung mengetik `/step` (Commit #1), dan anggota pemakai VS Code biasa untuk mengikuti **Panduan Setup 1 Menit** di `PROMPT_TUTOR_WEB.md`.
+     *(Otomatis mencetak 3 rules tipis `.agents/rules/`, 4 skills mikro `/step`, `/cek`, `/debug`, `/simulasi`, skrip `practice_code_guard.py`, **`BLUEPRINT.md`** di root, **`panduan/(<job.id>/)PANDUAN_MANDIRI.md`** tanpa `<details>`, serta **Jalur B** `panduan/(<job.id>/)PROMPT_TUTOR_WEB.md` siap tempel ke Gemini Gems / ChatGPT Projects / Claude Projects!)*
+  4. **Selesai!** Arahkan anggota pemakai IDE Agent untuk langsung mengetik `/step` (otomatis deteksi Job via branch & cek prasyarat di disk), dan anggota pemakai VS Code biasa untuk mengikuti **Panduan Setup 1 Menit** di `PROMPT_TUTOR_WEB.md`.
 
 ---
 

@@ -20,9 +20,9 @@ python .agents/skills/practice-cek/scripts/practice_code_guard.py --target-root 
 *(Otomatis menjalankan syntax check lokal bila tersedia — `php -l`, `node --check`, `python -m py_compile` — serta mengecek keamanan dasar seperti SQLi langsung pada query, password polos, dan kebocoran secret key.)*
 
 ## Langkah 3 — Cek Kontrak & Aturan Proyek
-Cocokkan kode mahasiswa terhadap `.agents/rules/PROJECT_CONTRACT.md`:
+Cocokkan kode mahasiswa terhadap `.agents/rules/PROJECT_CONTRACT.md`, `BLUEPRINT.md`, dan `panduan/(<job.id>/)PANDUAN_MANDIRI.md`:
 - Kecocokan nama tabel, kolom SQL, `name="..."` form vs `$_POST`/`$_GET`, variabel koneksi, dan path relatif (`../`).
-- Kepatuhan batasan stack dosen (tidak memakai fungsi/library terlarang).
+- Kepatuhan batasan stack dosen & zonasi file eksklusif Job (tidak mengedit file milik Job lain tanpa izin).
 - Kerapian struktur dasar & tidak ada typo variabel.
 
 ## Langkah 4 — Beri Umpan Balik (Auto-Eskalasi jika Salah, atau Lanjut jika Benar)

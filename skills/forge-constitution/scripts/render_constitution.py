@@ -66,6 +66,8 @@ PRACTICE_BLUEPRINT_MAP = [
     ("practice/simulasi.template.md", ".agents/skills/practice-simulasi/SKILL.md", "all", "skill"),
 ]
 PRACTICE_WEB_PROMPT_BP = "practice/prompt_tutor_web.template.md"
+PRACTICE_BLUEPRINT_DOC_BP = "practice/blueprint_bersama.template.md"
+PRACTICE_GUIDE_DOC_BP = "practice/panduan_mandiri.template.md"
 
 NON_PRACTICE_RULES = [
     ".agents/rules/MASTER_RULES.md",
@@ -332,75 +334,154 @@ def render_single(bp_name, bp_path, dst_path, kind, manifest, global_version, up
     return rendered, sorted(set(missing_vars)), sorted(set(missing_dirs)), preserved
 
 
-def render_practice_web_prompts(forge_root, target_root, manifest, global_version, today, dry_run=False):
-    """Render Jalur B (panduan/PROMPT_TUTOR_WEB.md atau panduan/<job.id>/PROMPT_TUTOR_WEB.md) dari manifest practice."""
-    bp_path = os.path.join(forge_root, "blueprints", PRACTICE_WEB_PROMPT_BP)
-    if not os.path.isfile(bp_path):
-        return [], [{"blueprint": PRACTICE_WEB_PROMPT_BP, "error": f"BLUEPRINT_NOT_FOUND: {bp_path}"}]
+def build_team_job_matrix(jobs):
+    if not isinstance(jobs, list) or len(jobs) == 0:
+        return "Proyek dikerjakan secara **mandiri (1 developer)** — seluruh berkas pada peta struktur di bawah dikerjakan berurutan pada satu repositori."
+    lines = [
+        "| Paket Job | PIC | Branch Git | Prasyarat Lintas-Job | Area File Eksklusif |",
+        "| :--- | :--- | :--- | :--- | :--- |",
+    ]
+    for idx, job in enumerate(jobs, start=1):
+        if not isinstance(job, dict):
+            continue
+        title = str(job.get("title") or f"Job {idx}").strip().replace("|", "\\|")
+        pic = str(job.get("pic") or f"[Isi Nama PIC Job {idx}]").strip().replace("|", "\\|")
+        branch = str(job.get("branch") or f"feat/{job.get('id') or f'job-{idx}'}").strip().replace("|", "\\|")
+        dep = str(job.get("depends_on") or "Tidak ada (dapat mulai langsung)").strip().replace("|", "\\|")
+        files = str(job.get("owned_files") or "Lihat peta folder").strip().replace("|", "\\|")
+        lines.append(f"| **{title}** | {pic} | `{branch}` | {dep} | {files} |")
+    return "\n".join(lines)
 
+
+def _render_var_template(bp_rel, bp_path, dst_rel, dst_path, kind, vmap):
+    if not os.path.isfile(bp_path):
+        return None, {"blueprint": bp_rel, "error": f"BLUEPRINT_NOT_FOUND: {bp_path}"}
     template = open(bp_path, "r", encoding="utf-8").read().replace("\r\n", "\n")
+    missing_vars = []
+
+    def _repl(m):
+        vn = m.group(1)
+        val = vmap.get(vn)
+        if val is None or not str(val).strip():
+            missing_vars.append(vn)
+            return m.group(0)
+        return str(val)
+
+    rendered = VAR_RE.sub(_repl, template)
+    if not rendered.endswith("\n"):
+        rendered += "\n"
+    if missing_vars:
+        return None, {"blueprint": f"{bp_rel} -> {dst_rel}", "missing_dna": sorted(set(missing_vars)), "missing_directives": []}
+    return (bp_rel, dst_rel, dst_path, kind, rendered, []), None
+
+
+def render_practice_docs_and_web(forge_root, target_root, manifest, global_version, today, only_set=None, skip_docs=False):
+    """Render BLUEPRINT.md, PANDUAN_MANDIRI.md, dan PROMPT_TUTOR_WEB.md dari manifest practice."""
     dna = manifest.get("dna") or {}
+    jobs = manifest.get("jobs")
     base_vars = {
         "FORGE_VERSION": global_version or str(manifest.get("forge_version", "")),
         "FORGED_AT": str(manifest.get("forged_at") or today),
         "PROJECT_NAME": str(manifest.get("project_name") or ""),
+        "TASK_SUMMARY": str(dna.get("TASK_SUMMARY") or ""),
         "ALLOWED_STACK_AND_LIMITS": str(dna.get("ALLOWED_STACK_AND_LIMITS") or ""),
+        "DB_AND_FILE_CONTRACT": str(dna.get("DB_AND_FILE_CONTRACT") or ""),
+        "BUSINESS_RULES_AND_SECURITY": str(dna.get("BUSINESS_RULES_AND_SECURITY") or ""),
+        "PRE_TAGGED_COMMIT_MAP": str(dna.get("PRE_TAGGED_COMMIT_MAP") or ""),
+        "TEAM_JOB_MATRIX": build_team_job_matrix(jobs),
     }
 
-    jobs = manifest.get("jobs")
-    targets = []
+    staged = []
+    missing_report = []
+
+    # 1. BLUEPRINT.md di root proyek (kecuali --skip-docs)
+    if not skip_docs and (only_set is None or PRACTICE_BLUEPRINT_DOC_BP in only_set):
+        bp_path = os.path.join(forge_root, "blueprints", PRACTICE_BLUEPRINT_DOC_BP)
+        item, err = _render_var_template(
+            PRACTICE_BLUEPRINT_DOC_BP, bp_path, "BLUEPRINT.md",
+            os.path.join(target_root, "BLUEPRINT.md"), "blueprint_doc", base_vars,
+        )
+        if err:
+            missing_report.append(err)
+        elif item:
+            staged.append(item)
+
+    # Kumpulkan daftar target job (kelompok atau mandiri)
+    job_entries = []
     if isinstance(jobs, list) and len(jobs) > 0:
         for idx, job in enumerate(jobs, start=1):
             if not isinstance(job, dict):
                 continue
             raw_id = str(job.get("id") or f"job-{idx}").strip()
             safe_id = re.sub(r"[^A-Za-z0-9._-]+", "-", raw_id).strip("-") or f"job-{idx}"
-            targets.append((
-                f"panduan/{safe_id}/PROMPT_TUTOR_WEB.md",
+            commit_map = str(job.get("commit_map") or dna.get("PRE_TAGGED_COMMIT_MAP") or "").strip()
+            steps_md = str(job.get("steps_markdown") or commit_map).strip()
+            job_entries.append((
+                f"panduan/{safe_id}",
+                "../../BLUEPRINT.md",
                 {
                     **base_vars,
                     "JOB_TITLE": str(job.get("title") or f"Job {idx}").strip(),
+                    "JOB_PIC": str(job.get("pic") or f"[Isi Nama PIC Job {idx}]").strip(),
+                    "JOB_BRANCH": str(job.get("branch") or f"feat/{safe_id}").strip(),
+                    "JOB_DEPENDS_ON": str(job.get("depends_on") or "Tidak ada (dapat mulai langsung)").strip(),
                     "OWNED_FILES": str(job.get("owned_files") or "Lihat pembagian file pada BLUEPRINT.md").strip(),
                     "JOB_RULES_SUMMARY": str(job.get("rules_summary") or dna.get("BUSINESS_RULES_AND_SECURITY") or "").strip(),
-                    "JOB_COMMIT_MAP": str(job.get("commit_map") or dna.get("PRE_TAGGED_COMMIT_MAP") or "").strip(),
+                    "JOB_COMMIT_MAP": commit_map,
+                    "JOB_STEPS_MARKDOWN": steps_md,
                 },
             ))
     else:
-        targets.append((
-            "panduan/PROMPT_TUTOR_WEB.md",
+        commit_map = str(dna.get("PRE_TAGGED_COMMIT_MAP") or "").strip()
+        job_entries.append((
+            "panduan",
+            "../BLUEPRINT.md",
             {
                 **base_vars,
                 "JOB_TITLE": "Mandiri",
+                "JOB_PIC": "Developer Mandiri",
+                "JOB_BRANCH": "main",
+                "JOB_DEPENDS_ON": "Tidak ada (proyek mandiri)",
                 "OWNED_FILES": "Seluruh berkas proyek sesuai BLUEPRINT.md",
                 "JOB_RULES_SUMMARY": str(dna.get("BUSINESS_RULES_AND_SECURITY") or "").strip(),
-                "JOB_COMMIT_MAP": str(dna.get("PRE_TAGGED_COMMIT_MAP") or "").strip(),
+                "JOB_COMMIT_MAP": commit_map,
+                "JOB_STEPS_MARKDOWN": str(dna.get("STEPS_MARKDOWN") or commit_map).strip(),
             },
         ))
 
-    staged = []
-    missing_report = []
-    for dst_rel, vmap in targets:
-        missing_vars = []
+    # 2. PANDUAN_MANDIRI.md per job (kecuali --skip-docs)
+    if not skip_docs and (only_set is None or PRACTICE_GUIDE_DOC_BP in only_set):
+        guide_bp_path = os.path.join(forge_root, "blueprints", PRACTICE_GUIDE_DOC_BP)
+        for out_dir, bp_rel_link, vmap in job_entries:
+            dst_rel = f"{out_dir}/PANDUAN_MANDIRI.md"
+            item, err = _render_var_template(
+                PRACTICE_GUIDE_DOC_BP, guide_bp_path, dst_rel,
+                os.path.join(target_root, dst_rel), "guide_doc",
+                {**vmap, "BLUEPRINT_REL_PATH": bp_rel_link},
+            )
+            if err:
+                missing_report.append(err)
+            elif item:
+                staged.append(item)
 
-        def _repl(m):
-            vn = m.group(1)
-            val = vmap.get(vn)
-            if val is None or not str(val).strip():
-                missing_vars.append(vn)
-                return m.group(0)
-            return str(val)
+    # 3. PROMPT_TUTOR_WEB.md per job (Jalur B Gems/Projects)
+    if only_set is None or PRACTICE_WEB_PROMPT_BP in only_set:
+        web_bp_path = os.path.join(forge_root, "blueprints", PRACTICE_WEB_PROMPT_BP)
+        for out_dir, _, vmap in job_entries:
+            dst_rel = f"{out_dir}/PROMPT_TUTOR_WEB.md"
+            item, err = _render_var_template(
+                PRACTICE_WEB_PROMPT_BP, web_bp_path, dst_rel,
+                os.path.join(target_root, dst_rel), "web_prompt", vmap,
+            )
+            if err:
+                missing_report.append(err)
+            elif item:
+                staged.append(item)
 
-        rendered = VAR_RE.sub(_repl, template)
-        if not rendered.endswith("\n"):
-            rendered += "\n"
-        if missing_vars:
-            missing_report.append({"blueprint": f"{PRACTICE_WEB_PROMPT_BP} -> {dst_rel}", "missing_dna": sorted(set(missing_vars)), "missing_directives": []})
-        else:
-            staged.append((PRACTICE_WEB_PROMPT_BP, dst_rel, os.path.join(target_root, dst_rel), "web_prompt", rendered, []))
     return staged, missing_report
 
 
-def render_all(forge_root, target_root, profile, manifest_path=None, only=None, update_mode=False, dry_run=False, cli_tier=None):
+def render_all(forge_root, target_root, profile, manifest_path=None, only=None, update_mode=False, dry_run=False, cli_tier=None, skip_docs=False):
     mpath = manifest_path or os.path.join(target_root, ".agents", "forge_manifest.json")
     if not os.path.isfile(mpath):
         return {"ok": False, "error": f"MANIFEST_NOT_FOUND: {mpath}", "rendered": [], "missing": []}
@@ -455,13 +536,13 @@ def render_all(forge_root, target_root, profile, manifest_path=None, only=None, 
         else:
             staged.append((bp_name, dst_rel, dst_path, kind, rendered, preserved))
 
-    # Jalur B otomatis untuk tier `practice`: render panduan/PROMPT_TUTOR_WEB.md (atau per job)
-    if tier == "practice" and (only_set is None or PRACTICE_WEB_PROMPT_BP in only_set):
-        web_staged, web_missing = render_practice_web_prompts(
-            forge_root, target_root, manifest, global_version, today, dry_run=dry_run
+    # Dokumen BLUEPRINT.md, PANDUAN_MANDIRI.md, & Jalur B PROMPT_TUTOR_WEB.md untuk tier `practice`
+    if tier == "practice":
+        doc_staged, doc_missing = render_practice_docs_and_web(
+            forge_root, target_root, manifest, global_version, today, only_set=only_set, skip_docs=skip_docs
         )
-        staged.extend(web_staged)
-        missing_report.extend(web_missing)
+        staged.extend(doc_staged)
+        missing_report.extend(doc_missing)
 
     # Strict Fail-Fast: JANGAN menulis berkas setengah jadi jika ada variabel/directive kurang!
     if missing_report:
@@ -574,6 +655,7 @@ def main():
         help="Mode /forge-update: sisipkan timestamp updated_at secara aman & preservasi ADR/DDR log",
     )
     parser.add_argument("--dry-run", action="store_true", help="Validasi & simulasi render tanpa menulis ke disk")
+    parser.add_argument("--skip-docs", action="store_true", help="Khusus tier practice: jangan menimpa BLUEPRINT.md & PANDUAN_MANDIRI.md (untuk proyek yang sudah punya panduan sendiri)")
     parser.add_argument("--json", action="store_true", help="Output format JSON")
     args = parser.parse_args()
 
@@ -583,9 +665,10 @@ def main():
         profile=args.profile,
         manifest_path=args.manifest,
         only=args.only,
-        update_mode=args.update,
+        update_mode=args.update_mode if hasattr(args, "update_mode") else args.update,
         dry_run=args.dry_run,
         cli_tier=args.tier,
+        skip_docs=args.skip_docs,
     )
 
     if args.json:

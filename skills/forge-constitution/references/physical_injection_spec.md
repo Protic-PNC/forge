@@ -107,13 +107,18 @@ Jika otorisasi Tahap 4.5 diberikan, AI bertransformasi menjadi **"Deterministic 
          {
            "id": "job-1-fondasi",
            "title": "Job 1 — Fondasi DB & Transaksi",
+           "pic": "Nama Anggota 1",
+           "branch": "feat/job1-fondasi",
+           "depends_on": "Tidak ada (Epik 0 — kerjakan lebih dulu)",
            "owned_files": "...",
            "rules_summary": "...",
-           "commit_map": "- Commit #1 (...): [BARU: ...]"
+           "commit_map": "- Commit #1 (...): [BARU: ...]",
+           "steps_markdown": "### Commit #1 — ...\n\n- **Tag Pola:** `[BARU: ...]`\n- **Target File:** ...\n- **Subgoal Berlabel:** ...\n- **Uji Mandiri:** ...\n- **Perintah Git:** ...\n- **Cek Pemahaman:** ..."
          }
        ]
      }
      ```
+     *(Catatan: `steps_markdown` wajib memakai Heading Markdown murni `### Commit #N — ...` tanpa tag `<details>`. Tambahkan `--skip-docs` pada `render_constitution.py` jika proyek sudah memiliki dokumen `BLUEPRINT`/`F1` lama yang tidak ingin ditimpa.)*
      Lalu jalankan 3 skrip deterministik dengan `--tier practice` (tanpa perlu `--profile` atau `.agents/mcp_config.example.json` / `ONBOARDING.md`):
      ```bash
      python "<FORGE_ROOT>/skills/forge-constitution/scripts/render_constitution.py" --target-root "." --tier practice

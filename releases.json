@@ -1,7 +1,16 @@
 {
   "schema_version": "1.0",
-  "latest_version": "3.9.2",
+  "latest_version": "3.9.3",
   "releases": {
+    "3.9.3": {
+      "updated_blueprints": [
+        "practice/blueprint_bersama.template.md",
+        "practice/panduan_mandiri.template.md",
+        "practice/step.template.md",
+        "practice/cek.template.md"
+      ],
+      "summary": "Auto-Generator `BLUEPRINT.md` + `PANDUAN_MANDIRI.md` (Heading Murni Tanpa `<details>`) & Multi-Job Aware `/step` v3.9.3: (1) Menambahkan `blueprints/practice/blueprint_bersama.template.md` (otomatis membangkitkan tabel Matriks Pembagian Jobdesk, Branch Git, Prasyarat Lintas-Job, & Zonasi File Anti-Konflik dari `jobs[]`) serta `panduan_mandiri.template.md` (adopsi Harvard CS50 Spec + Margulieux Subgoals + Self-Explanation dengan Heading Markdown murni `### Commit #N` tanpa `<details>` agar posisi baca di VS Code tidak pernah ter-reset saat pindah tab); (2) Menambahkan flag `--skip-docs` di `render_constitution.py` agar proyek yang sudah punya dokumen panduan/F1 sendiri tidak tertimpa; (3) Meng-upgrade `practice/step.template.md` & `cek.template.md` agar mendeteksi identitas Job via `git branch`, menegakkan *Dependency Gate* lintas-job di disk, membaca langkah dari `PANDUAN_MANDIRI.md` (bukan `PROMPT_TUTOR_WEB.md`), dan menentukan commit aktif secara faktual dari `git log` + file disk."
+    },
     "3.9.2": {
       "updated_blueprints": [
         "scripts/check_forge_update.py"

@@ -54,6 +54,8 @@ PRACTICE_RULE_BLUEPRINT_NAMES = {
 }
 PRACTICE_NON_AGENT_TEMPLATES = {
     "prompt_tutor_web.template.md",
+    "blueprint_bersama.template.md",
+    "panduan_mandiri.template.md",
 }
 
 

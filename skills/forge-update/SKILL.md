@@ -111,6 +111,8 @@ Setiap kali `/forge-update` dipanggil (baik secara manual oleh pengguna maupun m
 | `practice/cek.template.md` | `.agents/skills/practice-cek/SKILL.md` *(Khusus `practice`)* |
 | `practice/debug.template.md` | `.agents/skills/practice-debug/SKILL.md` *(Khusus `practice`)* |
 | `practice/simulasi.template.md` | `.agents/skills/practice-simulasi/SKILL.md` *(Khusus `practice`)* |
+| `practice/blueprint_bersama.template.md` | `BLUEPRINT.md` *(Khusus `practice` — Roadmap, Matriks Jobdesk, & Zonasi File; lewati dengan `--skip-docs`)* |
+| `practice/panduan_mandiri.template.md` | `panduan/PANDUAN_MANDIRI.md` atau `panduan/<job.id>/PANDUAN_MANDIRI.md` *(Khusus `practice` — Heading murni tanpa `<details>`; lewati dengan `--skip-docs`)* |
 | `practice/prompt_tutor_web.template.md` | `panduan/PROMPT_TUTOR_WEB.md` atau `panduan/<job.id>/PROMPT_TUTOR_WEB.md` *(Khusus `practice` — Jalur B Web Tutor)* |
 | `scripts/practice_code_guard.py` | `.agents/skills/practice-cek/scripts/practice_code_guard.py` *(Khusus `practice`)* |
 
