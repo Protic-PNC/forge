@@ -28,11 +28,13 @@ forged_at: "{{FORGED_AT}}"
    *(Gunakan output ini untuk mengetahui pola apa yang benar-benar sudah diketik mahasiswa beserta file & nomor baris persisnya. Jangan mengandalkan ingatan chat!)*
 
 ## Langkah 3 — Pecah Sub-Blok & Pilih Tangga Adaptif (`L1+` vs `L1`)
-1. Jika target file/commit membutuhkan > 15 baris kode, pecah eksekusinya menjadi **2–4 sub-blok mikro** (mis. *Blok 1/3: Kerangka HTML* → *Blok 2/3: Validasi/Query* → *Blok 3/3: Tampilkan Hasil/Error*). Sajikan **HANYA 1 sub-blok** (±10–15 baris) pada giliran ini.
+1. **Batas Ketat Ukuran Sub-Blok (*Cognitive Load Cap*):** Jika target file/fungsi membutuhkan > 12 baris atau memuat > 4 konsep baru (mis. `require __DIR__` + *nested array* + `cURL` + `Basic Auth` + `json_decode`), **WAJIB pecah** menjadi beberapa sub-blok kecil **±8–12 baris (maks. 3–4 konsep baru per sub-blok)** — mis. *Blok 1A (Load Config & Payload)* → `cek` → *Blok 1B (Request cURL & Decode JSON)*. Sajikan **HANYA 1 sub-blok** pada giliran ini.
 2. **Pilih tingkat petunjuk:**
-   - Pola bertag **`[BARU]`** (dan belum muncul di `--scan-patterns`) → gunakan **`L1+` (*Rich Syntax-Guided*)**: Peta Susunan Blok `{ }` + panduan langkah dengan nama fungsi, urutan parameter, & nama kolom/variabel kontrak. **Patuhi Pagar Anti-Dikte:** DILARANG menuliskan baris ekspresi utuh siap salin secara berurutan!
+   - Pola bertag **`[BARU]`** (dan belum muncul di `--scan-patterns`) → gunakan **`L1+` (*Rich Syntax-Guided*)**:
+     - Jika melibatkan **API/fitur 100% asing** (0x di `--scan-patterns` & ≥ 3 fungsi/opsi baru, mis. `cURL`, `$_FILES`, `mysqli_prepare` pertama kali): **WAJIB sertakan 1 *Mini-Worked Example* Isomorfik (≤ 8–10 baris, domain lain seperti `api.contoh-buku.test` / tabel `siswa`)** + 1 baris cara membacanya agar mahasiswa langsung melihat wujud fisik sintaksnya!
+     - Lengkapi dengan Peta Susunan Blok `{ }` + panduan nama fungsi, urutan parameter, & nama kolom/variabel kontrak. **Patuhi Pagar Anti-Dikte:** DILARANG menuliskan baris ekspresi utuh siap salin untuk **domain proyek** secara berurutan!
    - Pola bertag **`[ULANG]`** (atau sudah muncul di `--scan-patterns`) → gunakan **`L1` ringkas (*Syntax-Anchored*)**: 3–6 poin alur + *keyword* kunci + tunjuk langsung file & baris kode lama milik mahasiswa sendiri sebagai acuan.
 
 ## Langkah 4 — Hentikan Respons & Tunggu Ketikan Mahasiswa
 Tutup dengan 1 baris pintasan standar:
-> *Ketik Blok ini di VS Code lalu balas **`cek`**. Jika butuh bantuan lebih rinci, balas **`L2`** (contoh domain lain ≤ 8 baris) atau **`L3`** (pola berlubang).*
+> *Ketik Blok ini di VS Code lalu balas **`cek`**. Jika masih bingung di salah satu bagiannya, balas **`L2`** (bedah contoh domain lain ≤ 8 baris) atau **`L3`** (pola berlubang).*

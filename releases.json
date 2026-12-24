@@ -1,7 +1,15 @@
 {
   "schema_version": "1.0",
-  "latest_version": "3.9.3",
+  "latest_version": "3.9.4",
   "releases": {
+    "3.9.4": {
+      "updated_blueprints": [
+        "practice/mentor_practice.template.md",
+        "practice/step.template.md",
+        "practice/prompt_tutor_web.template.md"
+      ],
+      "summary": "Kalibrasi Empiris `L1+` Profil `practice` untuk Konsep 100% Asing (Berbasis Sweller Worked Example Effect & PRIMM) v3.9.4: (1) Memperketat ukuran sub-blok mikro pada `mentor_practice.template.md`, `step.template.md`, & `prompt_tutor_web.template.md` menjadi ±8–12 baris (maks. 3–4 konsep baru per sub-blok — melarang menumpuk 1 fungsi besar ±25–30 baris sekaligus); (2) Mewajibkan `L1+` langsung menyertakan 1 *Mini-Worked Example* Isomorfik (≤ 8–10 baris memakai domain lain, BUKAN domain proyek) ketika pola `[BARU]` muncul 0x di `--scan-patterns` dan melibatkan API/fitur asing (≥ 3 fungsi/opsi baru seperti `cURL`, `$_FILES`, `mysqli_prepare` pertama kali) agar mahasiswa langsung melihat wujud fisik sintaks sebelum merakit kode proyeknya sendiri; (3) Menyelaraskan `L2` menjadi bedah fokus & contoh variasi domain lain."
+    },
     "3.9.3": {
       "updated_blueprints": [
         "practice/blueprint_bersama.template.md",
